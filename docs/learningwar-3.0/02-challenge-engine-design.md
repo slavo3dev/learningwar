@@ -36,4 +36,4 @@ Future edits must preserve historical task and event snapshots. New routine revi
 
 ## Status
 
-The pure helpers and database operations for creation, manual status changes, task generation, and task events exist and have isolated tests. Goal/routine editing, server actions, application UI, and end-to-end Supabase verification are not implemented. The operations migration is not deployed.
+The pure helpers, database operations, and authenticated server actions for creation, manual status changes, task generation, and task events exist. Challenge, Today, and calendar interfaces are available to authenticated users when the required database schema is installed. Tests cover a disposable PostgreSQL instance and a separate local Supabase stack with real authenticated JWTs; a limited authenticated browser journey was also checked. Goal/routine editing and comprehensive browser coverage remain incomplete. The operations migration is not deployed.

@@ -40,16 +40,16 @@ export function UserRoleManager({
 	}
 
 	return (
-		<div className='flex flex-col divide-y divide-gray-200'>
+		<div className='flex flex-col divide-y divide-academy-border'>
 			{users.map((u) => (
 				<div
 					key={u.id}
 					className='flex flex-wrap items-center justify-between gap-3 py-3'>
 					<div className='min-w-[160px] flex-1'>
-						<p className='text-sm font-medium text-gray-900'>
+						<p className='text-sm font-medium text-academy-text'>
 							{u.full_name ?? u.username}
 						</p>
-						<p className='text-xs text-gray-500'>@{u.username}</p>
+						<p className='text-xs text-academy-muted'>@{u.username}</p>
 					</div>
 
 					<select
@@ -58,7 +58,7 @@ export function UserRoleManager({
 						onChange={(e) =>
 							handleRoleChange(u.id, e.target.value as UserRole)
 						}
-						className='rounded-md border border-gray-300 px-2 py-1 text-sm'>
+						className='rounded-md border border-academy-border px-2 py-1 text-sm'>
 						{ROLES.map((r) => (
 							<option key={r} value={r}>
 								{r}
@@ -73,7 +73,7 @@ export function UserRoleManager({
 							onChange={(e) =>
 								handleMentorAssign(u.id, e.target.value)
 							}
-							className='rounded-md border border-gray-300 px-2 py-1 text-sm'>
+							className='rounded-md border border-academy-border px-2 py-1 text-sm'>
 							<option value=''>No mentor</option>
 							{mentors.map((m) => (
 								<option key={m.id} value={m.id}>

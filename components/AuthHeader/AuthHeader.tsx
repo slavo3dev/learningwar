@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import { DocumentLink } from '@/components/DocumentLink/DocumentLink';
+import { AcademyMark } from '@/components/AcademyMark/AcademyMark';
 
 interface AuthHeaderProps {
 	title: string;
@@ -8,11 +9,12 @@ interface AuthHeaderProps {
 export function AuthHeader({ title, subtitle }: AuthHeaderProps) {
 	return (
 		<div className='mb-8 text-center'>
-			<Link href='/' className='inline-block'>
+			<DocumentLink href='/' className='inline-flex items-center gap-2'>
+				<AcademyMark size={38} />
 				<span className='text-2xl font-bold text-primary tracking-tight'>
 					LearningWar
 				</span>
-			</Link>
+			</DocumentLink>
 			<p className='mt-1 text-sm text-muted-foreground'>{subtitle}</p>
 			<p className='mt-3 text-lg font-semibold text-foreground'>
 				{title}

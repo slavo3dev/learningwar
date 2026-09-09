@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import { DocumentLink } from '@/components/DocumentLink/DocumentLink';
+import { AnalyticsConsent } from '@/components/AnalyticsConsent/AnalyticsConsent';
 import { AuthHeader, SignUpForm } from '@/components';
 import { AuthBackground } from '@/components/AuthBackground/AuthBackground';
 import { SIGN_UP_TAGLINES, pickTagline } from '@/lib/authTaglines';
@@ -16,13 +17,14 @@ export default function SignUpPage() {
 
 				<p className='mt-6 text-center text-sm text-muted-foreground'>
 					Already have an account?{' '}
-					<Link
+					<DocumentLink
 						href='/auth/sign-in'
 						className='text-primary hover:underline font-medium'>
 						Sign in
-					</Link>
+					</DocumentLink>
 				</p>
 			</div>
+			<AnalyticsConsent />
 		</div>
 	);
 }

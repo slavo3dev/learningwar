@@ -24,7 +24,7 @@ export default async function ProfilePage() {
 		.single();
 
 	if (!profile) {
-		return <p className='p-8 text-sm text-gray-500'>Profile not found.</p>;
+		return <p className='p-8 text-sm text-academy-muted'>Profile not found.</p>;
 	}
 
 	const { data: posts } = await supabase
@@ -41,10 +41,10 @@ export default async function ProfilePage() {
 	return (
 		<div className='max-w-6xl p-8'>
 			<div className='mb-6'>
-				<h1 className='mb-1 text-2xl font-bold text-gray-900'>
+				<h1 className='mb-1 text-2xl font-bold text-academy-text'>
 					Your profile
 				</h1>
-				<p className='text-sm text-gray-500'>
+				<p className='text-sm text-academy-muted'>
 					This is how you&apos;ll appear on your porch updates.
 				</p>
 			</div>

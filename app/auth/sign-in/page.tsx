@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { DocumentLink } from '@/components/DocumentLink/DocumentLink';
 import { AuthHeader, SignInForm } from '@/components';
 import { AuthBackground } from '@/components/AuthBackground/AuthBackground';
 import { SIGN_IN_TAGLINES, pickTagline } from '@/lib/authTaglines';
@@ -21,11 +21,11 @@ export default async function SignInPage({
 
 				<p className='mt-6 text-center text-sm text-muted-foreground'>
 					No account yet?{' '}
-					<Link
+					<DocumentLink
 						href='/auth/sign-up'
 						className='text-primary hover:underline font-medium'>
 						Create one free
-					</Link>
+					</DocumentLink>
 				</p>
 			</div>
 		</div>

@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
@@ -8,6 +7,7 @@ import {
 	BookOpenCheck,
 	CalendarDays,
 	Home,
+	Target,
 	LogOut,
 	Menu,
 	MessageCircle,
@@ -17,12 +17,14 @@ import {
 	X,
 } from 'lucide-react';
 import { createBrowserSupabaseClient } from '@/lib/supabase/client';
+import { AcademyMark } from '@/components/AcademyMark/AcademyMark';
 
 const groups = [
 	{
 		label: 'My journey',
 		items: [
 			{ label: 'Today', href: '/dashboard', icon: Home },
+			{ label: 'Challenges', href: '/dashboard/challenges', icon: Target },
 			{ label: 'Calendar', href: '/dashboard/calendar', icon: CalendarDays },
 		],
 	},
@@ -49,8 +51,8 @@ const groups = [
 const mobileItems = [
 	groups[0].items[0],
 	groups[0].items[1],
+	groups[0].items[2],
 	groups[2].items[0],
-	groups[1].items[0],
 ];
 
 function isActive(pathname: string, href: string) {
@@ -115,7 +117,7 @@ export function Sidebar({ userEmail }: { userEmail: string }) {
 		<>
 			<aside className='academy-sidebar'>
 				<Link href='/dashboard' className='academy-brand'>
-					<Image src='/icons/icon-192.png' alt='' width={44} height={44} className='rounded-lg' />
+					<AcademyMark />
 					<span><strong>LearningWar</strong><small>Knowledge. Discipline. Mastery.</small></span>
 				</Link>
 				{navigation()}
@@ -136,7 +138,10 @@ export function Sidebar({ userEmail }: { userEmail: string }) {
 
 			<dialog ref={drawerRef} aria-labelledby='academy-drawer-title' className='academy-drawer'>
 				<div className='academy-drawer-header'>
-					<h2 id='academy-drawer-title'>Explore the academy</h2>
+					<div className='flex items-center gap-2'>
+						<AcademyMark size={36} />
+						<h2 id='academy-drawer-title'>Explore the academy</h2>
+					</div>
 					<button type='button' onClick={() => drawerRef.current?.close()} aria-label='Close navigation'>
 						<X size={22} aria-hidden='true' />
 					</button>

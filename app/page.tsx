@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { MarketingHome } from '@/components';
+import { AnalyticsConsent } from '@/components/AnalyticsConsent/AnalyticsConsent';
 
 export const metadata: Metadata = {
 	title: 'Master Your Mind. Build Your Future.',
@@ -34,5 +35,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-	return <MarketingHome />;
+	return <><MarketingHome /><AnalyticsConsent /></>;
 }

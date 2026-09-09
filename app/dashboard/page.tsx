@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpenCheck, MessageCircle, Swords } from 'lucide-react';
 import { createServerSupabaseClient } from '@/lib';
 import { LearningCalendar } from '@/components/LearningCalendar/LearningCalendar';
+import { ChallengeToday } from '@/components/ChallengeToday/ChallengeToday';
 
 const activities = [
 	{ title: 'Reflect on the Porch', description: 'Capture what you learned and what comes next.', href: '/dashboard/porch', icon: MessageCircle },
@@ -20,6 +21,8 @@ export default async function DashboardPage() {
 				<h1>Today&apos;s mission</h1>
 				<p>Make space for deliberate practice, reflection, and steady progress.</p>
 			</header>
+
+			<ChallengeToday />
 
 			<section aria-labelledby='practice-heading' className='academy-section'>
 				<div className='academy-section-heading'>

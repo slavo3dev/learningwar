@@ -60,7 +60,7 @@ export function MessageThread({
 		<div className='flex flex-col gap-4'>
 			<div className='flex flex-col gap-3'>
 				{messages.length === 0 && (
-					<p className='text-sm text-gray-500'>
+					<p className='text-sm text-academy-muted'>
 						No messages yet. Say hello!
 					</p>
 				)}
@@ -76,8 +76,8 @@ export function MessageThread({
 							<div
 								className={`max-w-[75%] rounded-lg px-3 py-2 text-sm ${
 									isMine
-										? 'bg-[#1a6fca] text-white'
-										: 'bg-gray-100 text-gray-900'
+										? 'bg-academy-accent text-academy-on-accent'
+										: 'bg-academy-surface-muted text-academy-text'
 								}`}>
 								{!isMine && isMentor && (
 									<p className='mb-1 text-xs font-semibold opacity-70'>
@@ -86,7 +86,7 @@ export function MessageThread({
 								)}
 								<p>{m.body}</p>
 							</div>
-							<span suppressHydrationWarning className='mt-1 text-xs text-gray-400'>
+							<span suppressHydrationWarning className='mt-1 text-xs text-academy-muted'>
 								{new Date(m.created_at).toLocaleString()}
 							</span>
 						</div>
@@ -94,18 +94,18 @@ export function MessageThread({
 				})}
 			</div>
 
-			<div className='flex items-center gap-2 border-t border-gray-200 pt-3'>
+			<div className='flex items-center gap-2 border-t border-academy-border pt-3'>
 				<textarea
 					value={draft}
 					onChange={(e) => setDraft(e.target.value)}
 					placeholder='Write a message...'
 					rows={2}
-					className='flex-1 resize-none rounded-md border border-gray-300 px-3 py-2 text-sm'
+					className='flex-1 resize-none rounded-md border border-academy-border px-3 py-2 text-sm'
 				/>
 				<button
 					onClick={handleSend}
 					disabled={isPending || !draft.trim()}
-					className='rounded-md bg-[#1a6fca] px-4 py-2 text-sm font-medium text-white disabled:opacity-50'>
+					className='rounded-md bg-academy-accent px-4 py-2 text-sm font-medium text-academy-on-accent disabled:opacity-50'>
 					Send
 				</button>
 			</div>

@@ -38,45 +38,45 @@ export async function ProfileHeader({ userId }: { userId: string }) {
 	);
 
 	return (
-		<div className='rounded-xl border border-gray-200 bg-white p-6 shadow-sm'>
+		<div className='rounded-xl border border-academy-border bg-academy-surface p-6 shadow-sm'>
 			<div className='flex items-start gap-4'>
-				<div className='flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-[#1a6fca] text-xl font-semibold text-white'>
+				<div className='flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-academy-accent text-xl font-semibold text-academy-on-accent'>
 					{initials}
 				</div>
 
 				<div className='min-w-0 flex-1'>
 					<div className='flex flex-wrap items-center gap-2'>
-						<h2 className='text-lg font-semibold text-gray-900'>
+						<h2 className='text-lg font-semibold text-academy-text'>
 							{displayName}
 						</h2>
-						<span className='rounded-full bg-[#1a6fca]/10 px-2 py-0.5 text-xs font-semibold text-[#1a6fca]'>
+						<span className='rounded-full bg-academy-accent/10 px-2 py-0.5 text-xs font-semibold text-academy-accent'>
 							{level.name}
 							{level.level > 0 && ` · Lv.${level.level}`}
 						</span>
 					</div>
-					<p className='text-sm text-gray-500'>@{profile.username}</p>
+					<p className='text-sm text-academy-muted'>@{profile.username}</p>
 					{profile.bio && (
-						<p className='mt-2 text-sm text-gray-700'>
+						<p className='mt-2 text-sm text-academy-text'>
 							{profile.bio}
 						</p>
 					)}
-					<p className='mt-2 text-xs text-gray-400'>
+					<p className='mt-2 text-xs text-academy-muted'>
 						Member since {memberSince}
 					</p>
 				</div>
 
 				<div className='flex gap-4 text-right'>
 					<div>
-						<p className='text-lg font-bold text-[#1a6fca]'>
+						<p className='text-lg font-bold text-academy-accent'>
 							{current}
 						</p>
-						<p className='text-xs text-gray-500'>day streak</p>
+						<p className='text-xs text-academy-muted'>day streak</p>
 					</div>
 					<div>
-						<p className='text-lg font-bold text-gray-900'>
+						<p className='text-lg font-bold text-academy-text'>
 							{longest}
 						</p>
-						<p className='text-xs text-gray-500'>longest</p>
+						<p className='text-xs text-academy-muted'>longest</p>
 					</div>
 				</div>
 			</div>

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { DocumentLink } from '@/components/DocumentLink/DocumentLink';
 import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { trackMarketingEvent } from '@/lib/marketingAnalytics';
@@ -15,7 +15,7 @@ export function MarketingCTA({
 	className?: string;
 }) {
 	return (
-		<Link
+		<DocumentLink
 			href='/auth/sign-up'
 			onClick={() =>
 				trackMarketingEvent({
@@ -23,9 +23,9 @@ export function MarketingCTA({
 					placement,
 				})
 			}
-			className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#efbf73] px-6 py-3 text-sm font-bold text-[#18212b] shadow-lg shadow-black/10 transition hover:bg-[#f5cd8e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efbf73] ${className}`}>
+			className={`inline-flex items-center justify-center gap-2 rounded-full bg-academy-highlight px-6 py-3 text-sm font-bold text-academy-text shadow-lg shadow-black/10 transition hover:bg-academy-highlight-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-highlight ${className}`}>
 			{children}
 			<ArrowRight aria-hidden='true' size={17} />
-		</Link>
+		</DocumentLink>
 	);
 }

@@ -26,7 +26,7 @@ export default async function InboxPage() {
 	if (isMentorOrAdmin) {
 		return (
 			<div className='p-6'>
-				<h1 className='mb-6 text-xl font-semibold text-gray-900'>
+				<h1 className='mb-6 text-xl font-semibold text-academy-text'>
 					Mentor Inbox
 				</h1>
 				<MentorStudentList />
@@ -41,7 +41,7 @@ export default async function InboxPage() {
 
 	return (
 		<div className='p-6'>
-			<h1 className='mb-4 text-xl font-semibold text-gray-900'>
+			<h1 className='mb-4 text-xl font-semibold text-academy-text'>
 				Mentor Inbox
 			</h1>
 			<MentorCard mentor={mentor} />

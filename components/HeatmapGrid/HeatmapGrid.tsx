@@ -7,8 +7,6 @@ type ActivityDay = { date: string; count: number };
 const CELL_SIZE = 11;
 const CELL_GAP = 3;
 const WEEK_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const EMPTY_COLOR = '#ebedf0';
-const FILLED_COLOR = '#1a6fca';
 
 export function HeatmapGrid({ data }: { data: ActivityDay[] }) {
 	const [hovered, setHovered] = useState<{
@@ -77,10 +75,11 @@ export function HeatmapGrid({ data }: { data: ActivityDay[] }) {
 	const gridWidth = weeks.length * (CELL_SIZE + CELL_GAP);
 
 	return (
-		<div className='relative overflow-x-auto'>
+		<div className='min-w-0'>
+		<div className='relative overflow-x-auto' tabIndex={0} aria-label='Scrollable learning activity calendar'>
 			<div className='flex'>
 				{/* Day-of-week labels */}
-				<div className='mr-2 mt-4 flex flex-col gap-[3px] text-xs text-gray-500'>
+				<div className='mr-2 mt-4 flex flex-col gap-[3px] text-xs text-[var(--academy-muted)]'>
 					{WEEK_DAYS.map((day, i) => (
 						<div
 							key={day}
@@ -93,7 +92,7 @@ export function HeatmapGrid({ data }: { data: ActivityDay[] }) {
 
 				<div style={{ width: gridWidth, minWidth: gridWidth }}>
 					{/* Month labels */}
-					<div className='relative mb-1 h-4 text-xs text-gray-500'>
+					<div className='relative mb-1 h-4 text-xs text-[var(--academy-muted)]'>
 						{monthLabels.map(({ weekIndex, label }) => (
 							<span
 								key={`${label}-${weekIndex}`}
@@ -112,6 +111,7 @@ export function HeatmapGrid({ data }: { data: ActivityDay[] }) {
 								{week.map((day) => (
 									<div
 										key={day.date}
+										title={`${day.date}: ${day.count} ${day.count === 1 ? 'entry' : 'entries'}`}
 										onMouseEnter={(e) => {
 											const rect =
 												e.currentTarget.getBoundingClientRect();
@@ -123,14 +123,10 @@ export function HeatmapGrid({ data }: { data: ActivityDay[] }) {
 											});
 										}}
 										onMouseLeave={() => setHovered(null)}
-										className='rounded-sm'
+										className={day.count > 0 ? 'academy-heatmap-active rounded-sm' : 'academy-heatmap-empty rounded-sm'}
 										style={{
 											width: CELL_SIZE,
 											height: CELL_SIZE,
-											backgroundColor:
-												day.count > 0
-													? FILLED_COLOR
-													: EMPTY_COLOR,
 										}}
 									/>
 								))}
@@ -142,7 +138,7 @@ export function HeatmapGrid({ data }: { data: ActivityDay[] }) {
 
 			{hovered && (
 				<div
-					className='pointer-events-none fixed z-50 rounded bg-gray-900 px-2 py-1 text-xs text-white shadow-lg'
+					className='academy-heatmap-tooltip pointer-events-none fixed z-50 rounded px-2 py-1 text-xs shadow-lg'
 					style={{ left: hovered.x, top: hovered.y - 32 }}>
 					{hovered.count} {hovered.count === 1 ? 'entry' : 'entries'}{' '}
 					on{' '}
@@ -156,6 +152,11 @@ export function HeatmapGrid({ data }: { data: ActivityDay[] }) {
 					)}
 				</div>
 			)}
+		</div>
+		<div className='academy-heatmap-legend'>
+			<span><i className='academy-heatmap-empty' /> No activity</span>
+			<span><i className='academy-heatmap-active' /> Activity</span>
+		</div>
 		</div>
 	);
 }

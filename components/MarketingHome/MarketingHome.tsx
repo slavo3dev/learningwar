@@ -142,10 +142,10 @@ const structuredData = {
 
 export function MarketingHome() {
 	return (
-		<div id='top' className='min-h-screen bg-[#f8f6f1] text-[#17212b]'>
+		<div id='top' className='min-h-screen bg-academy-background text-academy-text'>
 			<MarketingSiteHeader />
 			<main>
-				<section className='relative isolate overflow-hidden bg-[#111923] text-white'>
+				<section className='relative isolate overflow-hidden bg-academy-deep text-white'>
 					<div className='absolute inset-y-0 right-0 w-full lg:w-[58%]'>
 						<Image
 							src='/images/auth-signin-warrior.webp'
@@ -155,20 +155,20 @@ export function MarketingHome() {
 							sizes='(max-width: 1024px) 100vw, 58vw'
 							className='object-cover object-[52%_center] opacity-75'
 						/>
-						<div className='absolute inset-0 bg-gradient-to-r from-[#111923] via-[#111923]/80 to-[#111923]/35 lg:via-[#111923]/35' />
-						<div className='absolute inset-0 bg-gradient-to-t from-[#111923] via-transparent to-[#111923]/20 lg:from-[#111923]/35' />
+						<div className='absolute inset-0 bg-gradient-to-r from-academy-deep via-academy-deep/80 to-academy-deep/35 lg:via-academy-deep/35' />
+						<div className='absolute inset-0 bg-gradient-to-t from-academy-deep via-transparent to-academy-deep/20 lg:from-academy-deep/35' />
 					</div>
 
 					<div className='relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-24'>
 						<div className='max-w-2xl'>
-							<p className='mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#efbf73]'>
-								<span className='h-px w-8 bg-[#efbf73]' />
+							<p className='mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-academy-highlight'>
+								<span className='h-px w-8 bg-academy-highlight' />
 								Knowledge. Discipline. Mastery.
 							</p>
 							<h1 														className='text-4xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-6xl xl:text-7xl'>
 								Master Your Mind.
 								<br />
-								<span className='text-[#efbf73]'>
+								<span className='text-academy-highlight'>
 									Build Your Future.
 								</span>
 							</h1>
@@ -184,7 +184,7 @@ export function MarketingHome() {
 								</MarketingCTA>
 								<a
 									href='#how-it-works'
-									className='inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/60 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efbf73]'>
+									className='inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/60 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-highlight'>
 									How It Works
 									<ArrowDown aria-hidden='true' size={16} />
 								</a>
@@ -198,7 +198,7 @@ export function MarketingHome() {
 						<div className='flex items-end justify-start lg:justify-end'>
 							<div
 								aria-label='Illustrative preview of a planned personalized learning mission'
-								className='w-full max-w-sm rounded-2xl border border-white/15 bg-[#111923]/80 p-5 shadow-2xl backdrop-blur-md sm:p-6'>
+								className='w-full max-w-sm rounded-2xl border border-white/15 bg-academy-deep/80 p-5 shadow-2xl backdrop-blur-md sm:p-6'>
 								<div className='flex items-start justify-between gap-4'>
 									<div>
 										<p className='text-xs font-semibold uppercase tracking-[0.15em] text-white/55'>
@@ -208,7 +208,7 @@ export function MarketingHome() {
 											A path shaped around you
 										</h2>
 									</div>
-									<span className='rounded-full border border-[#efbf73]/35 bg-[#efbf73]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#efbf73]'>
+									<span className='rounded-full border border-academy-highlight/35 bg-academy-highlight/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-academy-highlight'>
 										Planned
 									</span>
 								</div>
@@ -221,7 +221,7 @@ export function MarketingHome() {
 										<div
 											key={step}
 											className='flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-3'>
-											<span className='flex size-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-[#efbf73]'>
+											<span className='flex size-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-academy-highlight'>
 												{index + 1}
 											</span>
 											<span className='text-sm text-white/80'>
@@ -241,10 +241,10 @@ export function MarketingHome() {
 
 				<section
 					aria-labelledby='problem-title'
-					className='bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
+					className='bg-academy-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
 					<div className='mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center'>
 						<div>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#a06e32]'>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>
 								The challenge
 							</p>
 							<h2
@@ -255,7 +255,7 @@ export function MarketingHome() {
 								for more.
 							</h2>
 						</div>
-						<div className='max-w-2xl text-base leading-7 text-[#68727d]'>
+						<div className='max-w-2xl text-base leading-7 text-academy-muted'>
 							<p>
 								Reading and watching can introduce an idea. To
 								make it your own, you also need to retrieve it,
@@ -278,7 +278,7 @@ export function MarketingHome() {
 					className='scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
 					<div className='mx-auto max-w-7xl'>
 						<div className='mx-auto max-w-2xl text-center'>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#a06e32]'>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>
 								The LearningWar method
 							</p>
 							<h2
@@ -286,7 +286,7 @@ export function MarketingHome() {
 								className='mt-4 text-3xl font-semibold tracking-tight sm:text-4xl'>
 								A cycle that moves learning forward
 							</h2>
-							<p className='mt-4 text-base leading-7 text-[#68727d]'>
+							<p className='mt-4 text-base leading-7 text-academy-muted'>
 								Build an active learning practice with six
 								repeatable moves.
 							</p>
@@ -297,22 +297,22 @@ export function MarketingHome() {
 								return (
 									<article
 										key={step.number}
-										className='rounded-2xl border border-[#e7e2d9] bg-white p-6'>
+										className='rounded-2xl border border-academy-border bg-academy-surface p-6'>
 										<div className='flex items-center justify-between'>
-											<span className='inline-flex size-10 items-center justify-center rounded-xl bg-[#f3eee5] text-[#9a6a2c]'>
+											<span className='inline-flex size-10 items-center justify-center rounded-xl bg-academy-surface-muted text-academy-accent'>
 												<Icon
 													aria-hidden='true'
 													size={20}
 												/>
 											</span>
-											<span className='text-xs font-bold tracking-[0.14em] text-[#a8a39b]'>
+											<span className='text-xs font-bold tracking-[0.14em] text-academy-muted'>
 												{step.number}
 											</span>
 										</div>
 										<h3 className='mt-5 text-lg font-semibold'>
 											{step.title}
 										</h3>
-										<p className='mt-2 text-sm leading-6 text-[#68727d]'>
+										<p className='mt-2 text-sm leading-6 text-academy-muted'>
 											{step.description}
 										</p>
 									</article>
@@ -324,10 +324,10 @@ export function MarketingHome() {
 
 				<section
 					aria-labelledby='mission-title'
-					className='overflow-hidden bg-[#18232e] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10'>
+					className='overflow-hidden bg-academy-deep px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10'>
 					<div className='mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center'>
 						<div>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#efbf73]'>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-highlight'>
 								Where we are headed
 							</p>
 							<h2
@@ -342,7 +342,7 @@ export function MarketingHome() {
 								with Knowledge Checks, Prep practice, and your
 								Daily Porch.
 							</p>
-							<div className='mt-6 inline-flex items-center gap-2 rounded-full border border-[#efbf73]/35 bg-[#efbf73]/10 px-3 py-1.5 text-xs font-semibold text-[#efbf73]'>
+							<div className='mt-6 inline-flex items-center gap-2 rounded-full border border-academy-highlight/35 bg-academy-highlight/10 px-3 py-1.5 text-xs font-semibold text-academy-highlight'>
 								<Lightbulb aria-hidden='true' size={14} />
 								Planned, not available yet
 							</div>
@@ -382,7 +382,7 @@ export function MarketingHome() {
 									<div
 										key={item.step}
 										className='flex gap-4 rounded-2xl bg-white/[0.06] p-4'>
-										<span className='pt-0.5 text-xs font-bold text-[#efbf73]'>
+										<span className='pt-0.5 text-xs font-bold text-academy-highlight'>
 											{item.step}
 										</span>
 										<div>
@@ -403,10 +403,10 @@ export function MarketingHome() {
 				<section
 					id='features'
 					aria-labelledby='features-title'
-					className='scroll-mt-8 bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
+					className='scroll-mt-8 bg-academy-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
 					<div className='mx-auto max-w-7xl'>
 						<div className='max-w-2xl'>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#a06e32]'>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>
 								Tools for deliberate learning
 							</p>
 							<h2
@@ -414,7 +414,7 @@ export function MarketingHome() {
 								className='mt-4 text-3xl font-semibold tracking-tight sm:text-4xl'>
 								Everything you need to keep showing up
 							</h2>
-							<p className='mt-4 text-base leading-7 text-[#68727d]'>
+							<p className='mt-4 text-base leading-7 text-academy-muted'>
 								Explore what is available today. Planned
 								capabilities are labeled clearly.
 							</p>
@@ -448,7 +448,7 @@ export function MarketingHome() {
 					<div className='mx-auto max-w-7xl'>
 						<div className='grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end'>
 							<div>
-								<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#a06e32]'>
+								<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>
 									Choose a place to begin
 								</p>
 								<h2
@@ -457,7 +457,7 @@ export function MarketingHome() {
 									Learn across topics and practice tracks
 								</h2>
 							</div>
-							<p className='max-w-2xl text-base leading-7 text-[#68727d]'>
+							<p className='max-w-2xl text-base leading-7 text-academy-muted'>
 								Knowledge Checks can be generated for a topic
 								you choose. Prep Runner currently focuses on
 								three practical communication tracks. Structured
@@ -489,39 +489,39 @@ export function MarketingHome() {
 							].map((category) => (
 								<article
 									key={category.title}
-									className='rounded-2xl border border-[#e7e2d9] bg-white p-5'>
-									<span className='text-xs font-semibold uppercase tracking-wider text-[#a06e32]'>
+									className='rounded-2xl border border-academy-border bg-academy-surface p-5'>
+									<span className='text-xs font-semibold uppercase tracking-wider text-academy-accent'>
 										{category.label}
 									</span>
 									<h3 className='mt-8 min-h-14 text-lg font-semibold leading-6'>
 										{category.title}
 									</h3>
-									<p className='mt-3 flex items-center gap-2 text-xs font-medium text-[#68727d]'>
+									<p className='mt-3 flex items-center gap-2 text-xs font-medium text-academy-muted'>
 										<Check
 											aria-hidden='true'
 											size={14}
-											className='text-[#28704a]'
+											className='text-academy-success'
 										/>
 										{category.note}
 									</p>
 								</article>
 							))}
 						</div>
-						<div className='mt-4 flex flex-col gap-2 rounded-2xl border border-dashed border-[#cfc5b5] bg-[#f3eee5]/60 p-5 sm:flex-row sm:items-center sm:justify-between'>
+						<div className='mt-4 flex flex-col gap-2 rounded-2xl border border-dashed border-academy-border bg-academy-surface-muted/60 p-5 sm:flex-row sm:items-center sm:justify-between'>
 							<div className='flex items-center gap-3'>
-								<span className='inline-flex size-9 items-center justify-center rounded-xl bg-white text-[#9a6a2c]'>
+								<span className='inline-flex size-9 items-center justify-center rounded-xl bg-academy-surface text-academy-accent'>
 									<BookOpen aria-hidden='true' size={18} />
 								</span>
 								<div>
 									<p className='text-sm font-semibold'>
 										Structured learning curricula
 									</p>
-									<p className='text-xs text-[#68727d]'>
+									<p className='text-xs text-academy-muted'>
 										Planned for a future release
 									</p>
 								</div>
 							</div>
-							<span className='w-fit rounded-full bg-[#e8dfd1] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#806843]'>
+							<span className='w-fit rounded-full bg-academy-surface-muted px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-academy-accent'>
 								Planned
 							</span>
 						</div>
@@ -531,10 +531,10 @@ export function MarketingHome() {
 				<section
 					id='progress'
 					aria-labelledby='progress-title'
-					className='scroll-mt-8 bg-[#111923] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10'>
+					className='scroll-mt-8 bg-academy-deep px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10'>
 					<div className='mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center'>
 						<div>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#efbf73]'>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-highlight'>
 								Consistency over intensity
 							</p>
 							<h2
@@ -578,7 +578,7 @@ export function MarketingHome() {
 								</div>
 								<Flame
 									aria-hidden='true'
-									className='text-[#efbf73]'
+									className='text-academy-highlight'
 									size={21}
 								/>
 							</div>
@@ -591,7 +591,7 @@ export function MarketingHome() {
 									<div
 										key={milestone.rank}
 										className={`relative flex min-w-0 flex-1 flex-col ${index < 2 ? 'after:absolute after:left-7 after:right-0 after:top-3.5 after:h-px after:bg-white/20' : ''}`}>
-										<span className='relative z-10 inline-flex size-7 items-center justify-center rounded-full border border-[#efbf73]/70 bg-[#18232e] text-[9px] font-bold text-[#efbf73]'>
+										<span className='relative z-10 inline-flex size-7 items-center justify-center rounded-full border border-academy-highlight/70 bg-academy-deep text-[9px] font-bold text-academy-highlight'>
 											{milestone.level}
 										</span>
 										<span className='mt-3 pr-2 text-xs font-semibold text-white/80'>
@@ -604,7 +604,7 @@ export function MarketingHome() {
 								<CalendarDays
 									aria-hidden='true'
 									size={18}
-									className='mt-0.5 shrink-0 text-[#efbf73]'
+									className='mt-0.5 shrink-0 text-academy-highlight'
 								/>
 								<p className='text-xs leading-5 text-white/60'>
 									Your calendar and heatmap offer a
@@ -618,12 +618,12 @@ export function MarketingHome() {
 
 				<section
 					aria-labelledby='porch-title'
-					className='bg-[#f3eee5] px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
+					className='bg-academy-surface-muted px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
 					<div className='mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center'>
-						<div className='order-2 rounded-3xl border border-[#e1d8ca] bg-white p-6 shadow-[0_12px_40px_rgba(27,36,46,0.06)] sm:p-8 lg:order-1'>
-							<div className='flex items-center justify-between gap-4 border-b border-[#eee9e1] pb-4'>
+						<div className='order-2 rounded-3xl border border-academy-border bg-academy-surface p-6 shadow-[0_12px_40px_rgba(27,36,46,0.06)] sm:p-8 lg:order-1'>
+							<div className='flex items-center justify-between gap-4 border-b border-academy-surface-muted pb-4'>
 								<div className='flex items-center gap-3'>
-									<span className='inline-flex size-10 items-center justify-center rounded-full bg-[#18232e] text-[#efbf73]'>
+									<span className='inline-flex size-10 items-center justify-center rounded-full bg-academy-deep text-academy-highlight'>
 										<Users
 											aria-hidden='true'
 											size={18}
@@ -633,44 +633,44 @@ export function MarketingHome() {
 										<p className='text-sm font-semibold'>
 											Daily Porch
 										</p>
-										<p className='text-xs text-[#68727d]'>
+										<p className='text-xs text-academy-muted'>
 											A place for your daily reflection
 										</p>
 									</div>
 								</div>
-								<span className='rounded-full bg-[#e9f4ed] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#28704a]'>
+								<span className='rounded-full bg-academy-success-surface px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-academy-success'>
 									Available
 								</span>
 							</div>
 							<div className='mt-6 space-y-4'>
 								<div>
-									<p className='text-xs font-semibold text-[#68727d]'>
+									<p className='text-xs font-semibold text-academy-muted'>
 										What did you learn today?
 									</p>
-									<div className='mt-2 h-12 rounded-xl border border-[#e7e2d9] bg-[#fbfaf8]' />
+									<div className='mt-2 h-12 rounded-xl border border-academy-border bg-academy-surface' />
 								</div>
 								<div className='grid gap-3 sm:grid-cols-2'>
-									<div className='rounded-xl bg-[#f8f6f1] p-3'>
-										<p className='text-[11px] font-semibold text-[#68727d]'>
+									<div className='rounded-xl bg-academy-background p-3'>
+										<p className='text-[11px] font-semibold text-academy-muted'>
 											What challenged you?
 										</p>
-										<div className='mt-2 h-7 rounded-lg border border-[#e7e2d9] bg-white' />
+										<div className='mt-2 h-7 rounded-lg border border-academy-border bg-academy-surface' />
 									</div>
-									<div className='rounded-xl bg-[#f8f6f1] p-3'>
-										<p className='text-[11px] font-semibold text-[#68727d]'>
+									<div className='rounded-xl bg-academy-background p-3'>
+										<p className='text-[11px] font-semibold text-academy-muted'>
 											What comes next?
 										</p>
-										<div className='mt-2 h-7 rounded-lg border border-[#e7e2d9] bg-white' />
+										<div className='mt-2 h-7 rounded-lg border border-academy-border bg-academy-surface' />
 									</div>
 								</div>
-								<p className='text-xs text-[#68727d]'>
+								<p className='text-xs text-academy-muted'>
 									Choose whether each reflection is public or
 									private.
 								</p>
 							</div>
 						</div>
 						<div className='order-1 lg:order-2'>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#a06e32]'>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>
 								Community & accountability
 							</p>
 							<h2
@@ -678,13 +678,13 @@ export function MarketingHome() {
 								className='mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl'>
 								Your learning deserves a place to land.
 							</h2>
-							<p className='mt-5 text-base leading-7 text-[#68727d]'>
+							<p className='mt-5 text-base leading-7 text-academy-muted'>
 								The Daily Porch is a space to capture what you
 								learned, acknowledge a challenge, and set an
 								intention for tomorrow. Share with the community
 								or keep your reflection private.
 							</p>
-							<p className='mt-4 text-sm leading-6 text-[#68727d]'>
+							<p className='mt-4 text-sm leading-6 text-academy-muted'>
 								No streak pressure or perfect-day performance.
 								Just a simple practice of noticing what you
 								learn, day by day.
@@ -695,10 +695,10 @@ export function MarketingHome() {
 
 				<section
 					aria-labelledby='founder-title'
-					className='bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
+					className='bg-academy-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
 					<div className='mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start'>
 						<div>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#a06e32]'>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>
 								The idea behind LearningWar
 							</p>
 							<h2
@@ -708,22 +708,22 @@ export function MarketingHome() {
 							</h2>
 						</div>
 						<div className='max-w-3xl'>
-							<p className='text-lg leading-8 text-[#38434e]'>
+							<p className='text-lg leading-8 text-academy-text'>
 								For more than three years, founder Slavo Popovic
 								mentored developers through slavo.io. LearningWar
 								grows from that experience: make room for
 								deliberate practice, consistent reflection, and
 								meaningful guidance.
 							</p>
-							<p className='mt-5 text-base leading-7 text-[#68727d]'>
+							<p className='mt-5 text-base leading-7 text-academy-muted'>
 								The goal is not to collect more lessons. It is
 								to build the discipline to return, apply what
 								you know, and keep improving—one learning
 								session at a time.
 							</p>
-							<p className='mt-6 text-sm font-semibold text-[#17212b]'>
+							<p className='mt-6 text-sm font-semibold text-academy-text'>
 								Slavo Popovic
-								<span className='ml-2 font-normal text-[#68727d]'>
+								<span className='ml-2 font-normal text-academy-muted'>
 									Founder, LearningWar
 								</span>
 							</p>
@@ -731,38 +731,38 @@ export function MarketingHome() {
 					</div>
 				</section>
 
-				<section aria-labelledby='membership-title' className='bg-[#f8f6f1] px-5 py-20 sm:px-8 lg:px-10'>
+				<section aria-labelledby='membership-title' className='bg-academy-background px-5 py-20 sm:px-8 lg:px-10'>
 					<div className='mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center'>
 						<div>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#80602c]'>One academy</p>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>One academy</p>
 							<h2 id='membership-title' className='mt-4 text-3xl font-semibold tracking-tight sm:text-4xl'>A single membership, designed for your journey.</h2>
-							<p className='mt-5 max-w-xl text-base leading-7 text-[#59636d]'>The planned membership will bring the academy experience together under one price.</p>
+							<p className='mt-5 max-w-xl text-base leading-7 text-academy-muted'>The planned membership will bring the academy experience together under one price.</p>
 						</div>
-						<div className='rounded-2xl border border-[#d6cbb9] bg-white p-7 shadow-sm sm:p-9'>
-							<p className='text-xs font-bold uppercase tracking-[0.15em] text-[#80602c]'>Planned membership</p>
-							<p className='mt-4 text-4xl font-semibold'>$99 <span className='text-base font-normal text-[#59636d]'>/ month</span></p>
-							<p className='mt-4 text-sm leading-6 text-[#59636d]'>Membership checkout is not available yet. The six academy environments are planned for the same membership.</p>
+						<div className='rounded-2xl border border-academy-border bg-academy-surface p-7 shadow-sm sm:p-9'>
+							<p className='text-xs font-bold uppercase tracking-[0.15em] text-academy-accent'>Planned membership</p>
+							<p className='mt-4 text-4xl font-semibold'>$99 <span className='text-base font-normal text-academy-muted'>/ month</span></p>
+							<p className='mt-4 text-sm leading-6 text-academy-muted'>Membership checkout is not available yet. The six academy environments are planned for the same membership.</p>
 						</div>
 					</div>
 				</section>
 
-				<section aria-labelledby='blog-title' className='bg-white px-5 py-16 sm:px-8 lg:px-10'>
+				<section aria-labelledby='blog-title' className='bg-academy-surface px-5 py-16 sm:px-8 lg:px-10'>
 					<div className='mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 sm:flex-row sm:items-center'>
 						<div>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#80602c]'>Keep exploring</p>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>Keep exploring</p>
 							<h2 id='blog-title' className='mt-3 text-2xl font-semibold tracking-tight'>Ideas for a lifelong learning practice</h2>
 						</div>
-						<a href='https://slavo.io/blog' className='inline-flex min-h-11 items-center rounded-full border border-[#17212b] px-5 text-sm font-semibold text-[#17212b] hover:bg-[#f3eee5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80602c]'>Visit the Slavo.io blog</a>
+						<a href='https://slavo.io/blog' className='inline-flex min-h-11 items-center rounded-full border border-academy-text px-5 text-sm font-semibold text-academy-text hover:bg-academy-surface-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-accent'>Visit the Slavo.io blog</a>
 					</div>
 				</section>
 
 				<section
 					id='faq'
 					aria-labelledby='faq-title'
-					className='scroll-mt-8 bg-[#f8f6f1] px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
+					className='scroll-mt-8 bg-academy-background px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
 					<div className='mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.7fr_1.3fr]'>
 						<div>
-							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#a06e32]'>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>
 								Good to know
 							</p>
 							<h2
@@ -771,20 +771,20 @@ export function MarketingHome() {
 								Frequently asked questions
 							</h2>
 						</div>
-						<div className='divide-y divide-[#e2ddd4] border-y border-[#e2ddd4]'>
+						<div className='divide-y divide-academy-border border-y border-academy-border'>
 							{faqs.map((faq) => (
 								<details
 									key={faq.question}
 									className='group py-5'>
-									<summary className='flex cursor-pointer list-none items-center justify-between gap-5 text-left text-sm font-semibold text-[#17212b] marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a06e32] [&::-webkit-details-marker]:hidden'>
+									<summary className='flex cursor-pointer list-none items-center justify-between gap-5 text-left text-sm font-semibold text-academy-text marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-accent [&::-webkit-details-marker]:hidden'>
 										{faq.question}
 										<ChevronDown
 											aria-hidden='true'
 											size={18}
-											className='shrink-0 text-[#9a6a2c] transition group-open:rotate-180'
+											className='shrink-0 text-academy-accent transition group-open:rotate-180'
 										/>
 									</summary>
-									<p className='max-w-2xl pt-4 pr-8 text-sm leading-6 text-[#68727d]'>
+									<p className='max-w-2xl pt-4 pr-8 text-sm leading-6 text-academy-muted'>
 										{faq.answer}
 									</p>
 								</details>
@@ -795,9 +795,9 @@ export function MarketingHome() {
 
 				<section
 					aria-labelledby='final-cta-title'
-					className='bg-[#e9e1d3] px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
+					className='bg-academy-surface-muted px-5 py-20 sm:px-8 sm:py-24 lg:px-10'>
 					<div className='mx-auto flex max-w-4xl flex-col items-center text-center'>
-						<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#8d622d]'>
+						<p className='text-xs font-bold uppercase tracking-[0.18em] text-academy-accent'>
 							Your next step starts here
 						</p>
 						<h2
@@ -805,20 +805,20 @@ export function MarketingHome() {
 							className='mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl'>
 							Build a practice that brings you closer to mastery.
 						</h2>
-						<p className='mt-5 max-w-2xl text-base leading-7 text-[#59636d]'>
+						<p className='mt-5 max-w-2xl text-base leading-7 text-academy-muted'>
 							Start with a topic, a question, or a few minutes of
 							reflection. Keep learning on your terms.
 						</p>
 						<MarketingCTA
 							placement='final_cta'
-							className='mt-8 bg-[#18232e] text-white shadow-md hover:bg-[#243342] focus-visible:outline-[#18232e]'>
+							className='mt-8 bg-academy-deep text-white shadow-md hover:bg-academy-deep-hover focus-visible:outline-academy-deep'>
 							Start Your Learning Mission
 						</MarketingCTA>
-						<p className='mt-4 text-xs text-[#68727d]'>
+						<p className='mt-4 text-xs text-academy-muted'>
 							Already have an account?{' '}
 							<a
 								href='/auth/sign-in'
-								className='font-semibold text-[#17212b] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a06e32]'>
+								className='font-semibold text-academy-text underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-accent'>
 								Sign in
 							</a>
 						</p>

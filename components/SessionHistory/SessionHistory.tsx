@@ -55,8 +55,8 @@ export function SessionHistory({
 
 	if (sessions.length === 0) {
 		return (
-			<div className='rounded-xl border border-gray-200 bg-white p-6 shadow-sm'>
-				<p className='text-sm text-gray-500'>
+			<div className='rounded-xl border border-academy-border bg-academy-surface p-6 shadow-sm'>
+				<p className='text-sm text-academy-muted'>
 					No sessions yet — your history will show up here.
 				</p>
 			</div>
@@ -64,13 +64,13 @@ export function SessionHistory({
 	}
 
 	return (
-		<div className='rounded-xl border border-gray-200 bg-white p-4 shadow-sm'>
+		<div className='rounded-xl border border-academy-border bg-academy-surface p-4 shadow-sm'>
 			<div className='mb-3 flex items-center justify-between'>
-				<p className='text-xs font-medium uppercase tracking-wide text-gray-400'>
+				<p className='text-xs font-medium uppercase tracking-wide text-academy-muted'>
 					Past sessions
 				</p>
 				{deleteError && (
-					<p className='text-xs font-medium text-red-600'>
+					<p className='text-xs font-medium text-academy-error'>
 						{deleteError}
 					</p>
 				)}
@@ -88,7 +88,7 @@ export function SessionHistory({
 						: null;
 
 					return (
-						<div key={s.id} className='rounded-lg bg-gray-50'>
+						<div key={s.id} className='rounded-lg bg-academy-surface-muted'>
 							<div className='flex w-full items-center justify-between px-3 py-2'>
 								<button
 									onClick={() =>
@@ -96,10 +96,10 @@ export function SessionHistory({
 									}
 									className='flex flex-1 items-center justify-between text-left'>
 									<div>
-										<p className='text-sm font-medium text-gray-900'>
+										<p className='text-sm font-medium text-academy-text'>
 											{s.topic}
 										</p>
-										<p suppressHydrationWarning className='text-xs text-gray-400'>
+										<p suppressHydrationWarning className='text-xs text-academy-muted'>
 											{new Date(
 												s.created_at,
 											).toLocaleDateString()}
@@ -111,12 +111,12 @@ export function SessionHistory({
 										<span
 											className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
 												(s.score ?? 0) >= 70
-													? 'bg-green-100 text-green-700'
-													: 'bg-amber-100 text-amber-700'
+													? 'bg-academy-success-surface text-academy-success'
+													: 'bg-academy-warning-surface text-academy-warning'
 											}`}>
 											{s.score}%
 										</span>
-										<span className='text-gray-400'>
+										<span className='text-academy-muted'>
 											{isOpen ? '▲' : '▼'}
 										</span>
 									</div>
@@ -124,13 +124,13 @@ export function SessionHistory({
 
 								{isConfirming ? (
 									<div className='ml-3 flex shrink-0 items-center gap-1.5'>
-										<span className='text-xs text-gray-500'>
+										<span className='text-xs text-academy-muted'>
 											Delete?
 										</span>
 										<button
 											onClick={() => handleDelete(s.id)}
 											disabled={isPending}
-											className='rounded-md bg-red-600 px-2 py-1 text-xs font-semibold text-white disabled:opacity-50'>
+											className='rounded-md bg-academy-error px-2 py-1 text-xs font-semibold text-academy-on-accent disabled:opacity-50'>
 											{isPending ? '…' : 'Yes'}
 										</button>
 										<button
@@ -138,7 +138,7 @@ export function SessionHistory({
 												setConfirmDeleteId(null)
 											}
 											disabled={isPending}
-											className='rounded-md border border-gray-300 px-2 py-1 text-xs font-semibold text-gray-600'>
+											className='rounded-md border border-academy-border px-2 py-1 text-xs font-semibold text-academy-muted'>
 											Cancel
 										</button>
 									</div>
@@ -146,7 +146,7 @@ export function SessionHistory({
 									<button
 										onClick={() => setConfirmDeleteId(s.id)}
 										aria-label='Delete session'
-										className='ml-3 shrink-0 rounded-md p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600'>
+										className='ml-3 shrink-0 rounded-md p-1.5 text-academy-muted hover:bg-academy-error-surface hover:text-academy-error'>
 										<svg
 											xmlns='http://www.w3.org/2000/svg'
 											width='16'
@@ -168,30 +168,30 @@ export function SessionHistory({
 							</div>
 
 							{isOpen && results && (
-								<div className='space-y-2 border-t border-gray-200 p-3'>
+								<div className='space-y-2 border-t border-academy-border p-3'>
 									{results.map((r, i) => (
 										<div
 											key={r.id}
 											className={`rounded-md border p-2 text-xs ${
 												r.correct
-													? 'border-green-200 bg-green-50'
-													: 'border-red-200 bg-red-50'
+													? 'border-academy-success-border bg-academy-success-surface'
+													: 'border-academy-error-border bg-academy-error-surface'
 											}`}>
-											<p className='font-medium text-gray-900'>
+											<p className='font-medium text-academy-text'>
 												{i + 1}. {r.question}
 											</p>
-											<p className='mt-1 text-gray-600'>
+											<p className='mt-1 text-academy-muted'>
 												Your answer:{' '}
 												{r.userAnswer || '(none)'}
 											</p>
 											{r.correctAnswer && !r.correct && (
-												<p className='text-gray-600'>
+												<p className='text-academy-muted'>
 													Correct answer:{' '}
 													{r.correctAnswer}
 												</p>
 											)}
 											{r.feedback && (
-												<p className='mt-1 italic text-gray-500'>
+												<p className='mt-1 italic text-academy-muted'>
 													{r.feedback}
 												</p>
 											)}

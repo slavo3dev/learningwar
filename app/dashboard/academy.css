@@ -1,13 +1,4 @@
 .academy-shell {
-	--academy-background: #f5f1e7;
-	--academy-surface: #fbf8f1;
-	--academy-surface-muted: #eae3d4;
-	--academy-text: #292c29;
-	--academy-muted: #555950;
-	--academy-accent: #555d3c;
-	--academy-border: #d8cdb6;
-	--academy-focus: #294c65;
-	--academy-shadow: 0 8px 24px rgb(58 50 38 / 6%);
 	display: flex;
 	min-height: 100dvh;
 	background: var(--academy-background);
@@ -111,7 +102,7 @@
 
 .academy-error {
 	padding: 0.5rem 0.75rem;
-	color: #9b2525;
+	color: var(--academy-error);
 	font-size: 0.75rem;
 }
 
@@ -219,6 +210,47 @@
 	margin-top: 2rem;
 }
 
+.academy-calendar {
+	min-width: 0;
+	border-color: var(--academy-border);
+	background: var(--academy-surface);
+	color: var(--academy-text);
+}
+
+.academy-heatmap-empty {
+	background: var(--academy-heatmap-empty);
+}
+
+.academy-heatmap-active {
+	background: var(--academy-heatmap-active);
+}
+
+.academy-heatmap-tooltip {
+	background: var(--academy-text);
+	color: var(--academy-surface);
+}
+
+.academy-heatmap-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-top: 0.75rem;
+	color: var(--academy-muted);
+	font-size: 0.75rem;
+}
+
+.academy-heatmap-legend span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.academy-heatmap-legend i {
+	width: 11px;
+	height: 11px;
+	border-radius: 2px;
+}
+
 .academy-section-heading {
 	display: flex;
 	flex-wrap: wrap;
@@ -298,6 +330,148 @@
 	bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
 
+.academy-form,
+.academy-form-group {
+	border: 1px solid var(--academy-border);
+	border-radius: 0.75rem;
+	background: var(--academy-surface);
+	padding: 1.25rem;
+	box-shadow: var(--academy-shadow);
+}
+
+.academy-form {
+	max-width: 48rem;
+}
+
+.academy-form h2,
+.academy-form-group h2 {
+	margin: 1rem 0;
+	font-family: Georgia, serif;
+	font-size: 1.4rem;
+}
+
+.academy-form h3,
+.academy-form-group h3 {
+	margin: 1rem 0 0.5rem;
+	font-weight: 700;
+}
+
+.academy-form p,
+.academy-form-group p {
+	margin: 0.6rem 0;
+	line-height: 1.5;
+}
+
+.academy-form-group {
+	margin: 1rem 0;
+	min-width: 0;
+}
+
+.academy-form-group legend {
+	padding: 0 0.35rem;
+	font-weight: 700;
+}
+
+.academy-field {
+	display: grid;
+	gap: 0.4rem;
+	margin: 1rem 0;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.academy-field span,
+.academy-form-hint {
+	color: var(--academy-muted);
+	font-size: 0.8rem;
+	font-weight: 400;
+}
+
+.academy-field input,
+.academy-field textarea,
+.academy-field select {
+	width: 100%;
+	min-width: 0;
+	min-height: 44px;
+	border: 1px solid var(--academy-border);
+	border-radius: 0.4rem;
+	background: var(--academy-surface);
+	padding: 0.6rem;
+	color: var(--academy-text);
+	font-weight: 400;
+}
+
+.academy-field textarea {
+	min-height: 5rem;
+}
+
+.academy-weekdays {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.academy-weekdays label {
+	display: flex;
+	min-height: 44px;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.academy-button,
+.academy-button-secondary {
+	display: inline-flex;
+	min-height: 44px;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--academy-accent);
+	border-radius: 0.45rem;
+	padding: 0.6rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+.academy-button {
+	background: var(--academy-accent);
+	color: var(--academy-on-accent);
+}
+
+.academy-button-secondary {
+	background: var(--academy-surface);
+	color: var(--academy-accent);
+}
+
+.academy-button:hover:not(:disabled) {
+	background: var(--academy-accent-hover);
+}
+
+.academy-button-secondary:hover:not(:disabled) {
+	background: var(--academy-surface-muted);
+}
+
+.academy-shell input[type='checkbox'],
+.academy-shell input[type='radio'] {
+	accent-color: var(--academy-accent);
+}
+
+.academy-button:disabled,
+.academy-button-secondary:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.academy-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+}
+
+.academy-form-error {
+	color: var(--academy-error);
+	font-weight: 600;
+}
+
 @media (min-width: 640px) {
 	.academy-activity-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -315,7 +489,7 @@
 		flex-direction: column;
 		overflow-y: auto;
 		border-right: 1px solid var(--academy-border);
-		background: var(--academy-surface);
+		background: var(--academy-sidebar);
 		padding: 1.25rem;
 	}
 

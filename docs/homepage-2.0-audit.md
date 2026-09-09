@@ -7,7 +7,7 @@
 - Existing brand assets include the LearningWar app icons and Spartan-inspired warrior images used by the sign-in and sign-up pages.
 - Sign-up and sign-in already work at `/auth/sign-up` and `/auth/sign-in`. The authenticated product is under `/dashboard`.
 - The implemented product features to describe are Daily Porch, Knowledge Checks, Prep Runner (interview, sales, and pitch tracks), streak-based ranks, activity calendar/heatmap, mentor-student relationships, and profile/activity history.
-- No analytics provider or onboarding flow is configured. The site can emit named browser analytics events for integration, but an analytics provider must be connected to collect them. The onboarding-completion event is defined for future use and is not emitted until that flow exists.
+- At the time of this audit, no analytics provider or onboarding flow was configured.
 - The runtime environment uses a local `NEXT_PUBLIC_APP_URL`; canonical and share URLs must use this variable, which deployments must set to their public origin.
 
 ## Keep
@@ -34,5 +34,15 @@
 
 - Use reusable, named marketing components and semantic landmarks with keyboard-accessible navigation.
 - Use `NEXT_PUBLIC_APP_URL` as the metadata base for canonical and Open Graph URLs; configure it to the public site origin in deployment.
-- Emit primary CTA and successful registration events into the browser `dataLayer` event interface. Add an onboarding-completed event only when onboarding is implemented. No third-party analytics script is enabled without an analytics configuration.
+- With analytics consent, emit primary CTA and successful registration events into the browser `dataLayer` interface. Add an onboarding-completed event only when onboarding is implemented.
 - Validate the redesign with the repository's lint and production build commands. No dedicated unit or end-to-end test runner is configured in `package.json`.
+
+## Analytics setup and privacy
+
+- The site loads Google Tag Manager container `GTM-5KB5K7VN` only after a visitor accepts analytics on `/` or `/auth/sign-up`. Rejecting or leaving the choice unanswered does not load it. The choice is stored in browser local storage; the preferences control on these pages can change it. Revocation reloads the document to stop the loaded container. Existing Google cookies are not automatically deleted.
+- Links entering or leaving these pages use full-document navigation because a loaded GTM container cannot be safely unloaded by a Next.js client-side route transition. Preserve this boundary for future navigation to or from these routes. The tag is not included on dashboard, sign-in or other pages.
+- The service worker does not intercept or cache cross-origin resources, so GTM and Google tag updates are not served from the application's offline cache.
+- This container ID is not a GA4 measurement ID. In GTM, configure and publish an approved GA4 Google tag with the property's measurement ID. Configure custom-event triggers for `primary_cta_click` (parameter `placement`) and `registration_conversion` (parameter `outcome`). `onboarding_completion` is reserved and not emitted. Normal navigation can interrupt a pending event, so conversions may not be exhaustive.
+- The loader queues Google consent defaults denying analytics and advertising storage, followed by an analytics-only grant. In GTM, configure consent initialization using Google's consent APIs/templates, require analytics consent for analytics tags, and keep advertising, ad user data and ad personalization denied. Do not add advertising tags without separate consent.
+- GTM can execute any published tag. Restrict container access and audit all published tags, triggers and variables. Do not capture form values, authentication details, private content, or URL query strings containing personal data. Configure GA4 page views with sanitized locations, and disable automatic URL or form collection where needed. Review consent text, retention and legal requirements before production use.
+- After publishing, verify in GTM Preview and GA4 DebugView that consent, page views and custom events behave as intended. Avoid accepting analytics during ordinary local development unless test traffic is blocked or isolated from the production property.

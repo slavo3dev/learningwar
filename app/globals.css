@@ -5,40 +5,64 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-	/* LearningWar — blue/white, clean and trustworthy */
+	--academy-background: #f5f2e9;
+	--academy-surface: #fcfaf4;
+	--academy-sidebar: #f8f5ec;
+	--academy-surface-muted: #eae6da;
+	--academy-text: #292b24;
+	--academy-muted: #65675c;
+	--academy-accent: #626849;
+	--academy-accent-hover: #50563c;
+	--academy-on-accent: #fcfaf4;
+	--academy-gold: #a58a52;
+	--academy-highlight: #e8ce96;
+	--academy-highlight-hover: #f0dfb8;
+	--academy-deep: #292b24;
+	--academy-deep-hover: #414637;
+	--academy-border: #d8d2c2;
+	--academy-focus: #50563c;
+	--academy-error: #922626;
+	--academy-error-surface: #f9e8e5;
+	--academy-error-border: #cf9c96;
+	--academy-success: #28704a;
+	--academy-success-surface: #e9f4ed;
+	--academy-success-border: #9abfa7;
+	--academy-warning: #79511e;
+	--academy-warning-surface: #f6ecd7;
+	--academy-heatmap-empty: #e9e6dc;
+	--academy-heatmap-active: #626849;
+	--academy-shadow: 0 8px 24px rgb(58 50 38 / 6%);
 
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
+	--card: var(--academy-surface);
+	--card-foreground: var(--academy-text);
 
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
+	--popover: var(--academy-surface);
+	--popover-foreground: var(--academy-text);
 
-	/* Primary — slavo.io blue */
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
+	--primary: var(--academy-accent);
+	--primary-foreground: var(--academy-on-accent);
 
-	/* Secondary — light blue tint */
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
+	--secondary: var(--academy-surface-muted);
+	--secondary-foreground: var(--academy-text);
 
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
+	--muted: var(--academy-surface-muted);
+	--muted-foreground: var(--academy-muted);
 
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
+	--accent: var(--academy-surface-muted);
+	--accent-foreground: var(--academy-text);
 
 	--destructive: oklch(0.577 0.245 27.325);
 	--destructive-foreground: 0 0% 100%;
 
-	--border: oklch(0.922 0 0);
-	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
+	--border: var(--academy-border);
+	--input: var(--academy-border);
+	--ring: var(--academy-focus);
 
 	--radius: 0.625rem;
 
-	--background: oklch(1 0 0);
+	--background: var(--academy-background);
 
-	--foreground: oklch(0.145 0 0);
+	--foreground: var(--academy-text);
 
 	--chart-1: oklch(0.87 0 0);
 
@@ -111,17 +135,40 @@
 }
 
 * {
-	border-color: hsl(var(--border));
+	border-color: var(--border);
 }
 
 body {
-	background: hsl(var(--background));
-	color: hsl(var(--foreground));
+	background: var(--background);
+	color: var(--foreground);
 	font-family: var(--font-sans);
 	-webkit-font-smoothing: antialiased;
 }
 
 @theme inline {
+	--color-academy-background: var(--academy-background);
+	--color-academy-surface: var(--academy-surface);
+	--color-academy-surface-muted: var(--academy-surface-muted);
+	--color-academy-text: var(--academy-text);
+	--color-academy-muted: var(--academy-muted);
+	--color-academy-accent: var(--academy-accent);
+	--color-academy-accent-hover: var(--academy-accent-hover);
+	--color-academy-on-accent: var(--academy-on-accent);
+	--color-academy-border: var(--academy-border);
+	--color-academy-focus: var(--academy-focus);
+	--color-academy-error: var(--academy-error);
+	--color-academy-error-surface: var(--academy-error-surface);
+	--color-academy-error-border: var(--academy-error-border);
+	--color-academy-success: var(--academy-success);
+	--color-academy-success-surface: var(--academy-success-surface);
+	--color-academy-success-border: var(--academy-success-border);
+	--color-academy-warning: var(--academy-warning);
+	--color-academy-warning-surface: var(--academy-warning-surface);
+	--color-academy-highlight: var(--academy-highlight);
+	--color-academy-highlight-hover: var(--academy-highlight-hover);
+	--color-academy-deep: var(--academy-deep);
+	--color-academy-deep-hover: var(--academy-deep-hover);
+
 	--font-heading: var(--font-sans);
 
 	--font-sans: var(--font-sans);

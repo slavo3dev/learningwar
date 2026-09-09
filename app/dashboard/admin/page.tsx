@@ -30,10 +30,10 @@ export default async function AdminPage() {
 
 	return (
 		<div className='p-6'>
-			<h1 className='mb-2 text-xl font-semibold text-gray-900'>
+			<h1 className='mb-2 text-xl font-semibold text-academy-text'>
 				User Management
 			</h1>
-			<p className='mb-6 text-sm text-gray-500'>
+			<p className='mb-6 text-sm text-academy-muted'>
 				Change roles or assign mentors to students.
 			</p>
 			<UserRoleManager users={users} assignments={assignments} />

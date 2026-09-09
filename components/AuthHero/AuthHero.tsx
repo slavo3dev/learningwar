@@ -16,7 +16,7 @@ export function AuthHero({ variant }: { variant: 'sign-in' | 'sign-up' }) {
 
 	return (
 		<div className='mb-8 flex flex-col items-center text-center'>
-			<div className='mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1a6fca] shadow-sm'>
+			<div className='mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-academy-accent shadow-sm'>
 				<Image
 					src='/icons/icon-192.png'
 					alt='LearningWar'
@@ -26,10 +26,10 @@ export function AuthHero({ variant }: { variant: 'sign-in' | 'sign-up' }) {
 				/>
 			</div>
 
-			<h1 className='text-2xl font-bold tracking-tight text-gray-900'>
+			<h1 className='text-2xl font-bold tracking-tight text-academy-text'>
 				{headline}
 			</h1>
-			<p className='mt-2 max-w-sm text-sm text-gray-500'>{tagline}</p>
+			<p className='mt-2 max-w-sm text-sm text-academy-muted'>{tagline}</p>
 		</div>
 	);
 }

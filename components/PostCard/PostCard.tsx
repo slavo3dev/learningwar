@@ -195,10 +195,10 @@ export function PostCard({
 
 	if (isEditing) {
 		return (
-			<div className='rounded-lg border border-[#1a6fca]/30 bg-white p-4 shadow-sm'>
+			<div className='rounded-lg border border-academy-accent/30 bg-academy-surface p-4 shadow-sm'>
 				<form action={handleSaveEdit} className='space-y-3'>
 					<div>
-						<label className='mb-1 block text-xs font-medium text-gray-600'>
+						<label className='mb-1 block text-xs font-medium text-academy-muted'>
 							What you learned
 						</label>
 						<textarea
@@ -206,33 +206,33 @@ export function PostCard({
 							rows={2}
 							required
 							defaultValue={post.what_learned}
-							className='w-full resize-none rounded-md border border-gray-200 p-2 text-sm outline-none focus:border-[#1a6fca]'
+							className='w-full resize-none rounded-md border border-academy-border p-2 text-sm outline-none focus:border-academy-accent'
 						/>
 					</div>
 					<div>
-						<label className='mb-1 block text-xs font-medium text-gray-600'>
+						<label className='mb-1 block text-xs font-medium text-academy-muted'>
 							Challenges
 						</label>
 						<textarea
 							name='challenges'
 							rows={2}
 							defaultValue={post.challenges ?? ''}
-							className='w-full resize-none rounded-md border border-gray-200 p-2 text-sm outline-none focus:border-[#1a6fca]'
+							className='w-full resize-none rounded-md border border-academy-border p-2 text-sm outline-none focus:border-academy-accent'
 						/>
 					</div>
 					<div>
-						<label className='mb-1 block text-xs font-medium text-gray-600'>
+						<label className='mb-1 block text-xs font-medium text-academy-muted'>
 							Plan for tomorrow
 						</label>
 						<textarea
 							name='tomorrow'
 							rows={2}
 							defaultValue={post.tomorrow ?? ''}
-							className='w-full resize-none rounded-md border border-gray-200 p-2 text-sm outline-none focus:border-[#1a6fca]'
+							className='w-full resize-none rounded-md border border-academy-border p-2 text-sm outline-none focus:border-academy-accent'
 						/>
 					</div>
 
-					{error && <p className='text-xs text-red-600'>{error}</p>}
+					{error && <p className='text-xs text-academy-error'>{error}</p>}
 
 					<div className='flex justify-end gap-2'>
 						<button
@@ -241,13 +241,13 @@ export function PostCard({
 								setIsEditing(false);
 								setError(null);
 							}}
-							className='rounded-md px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100'>
+							className='rounded-md px-3 py-1.5 text-sm font-medium text-academy-muted hover:bg-academy-surface-muted'>
 							Cancel
 						</button>
 						<button
 							type='submit'
 							disabled={isPending}
-							className='rounded-md bg-[#1a6fca] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#1558a3] disabled:opacity-50'>
+							className='rounded-md bg-academy-accent px-3 py-1.5 text-sm font-medium text-academy-on-accent hover:bg-academy-accent-hover disabled:opacity-50'>
 							{isPending ? 'Saving...' : 'Save'}
 						</button>
 					</div>
@@ -257,28 +257,28 @@ export function PostCard({
 	}
 
 	return (
-		<div className='rounded-lg border border-gray-200 bg-white p-4 shadow-sm'>
+		<div className='rounded-lg border border-academy-border bg-academy-surface p-4 shadow-sm'>
 			<div className='flex items-center justify-between'>
 				<div>
-					<p className='text-sm font-semibold text-gray-900'>
+					<p className='text-sm font-semibold text-academy-text'>
 						{displayName}
 					</p>
 					{showEmail && (
-						<p className='text-xs text-gray-400'>
+						<p className='text-xs text-academy-muted'>
 							{post.author?.email}
 						</p>
 					)}
 					<div className='mt-0.5 flex items-center gap-1.5'>
-						<span className='text-xs font-medium text-[#1a6fca]'>
+						<span className='text-xs font-medium text-academy-accent'>
 							{level.name}
 						</span>
 						{level.level > 0 && (
-							<span className='rounded-full bg-[#1a6fca]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#1a6fca]'>
+							<span className='rounded-full bg-academy-accent/10 px-1.5 py-0.5 text-[10px] font-semibold text-academy-accent'>
 								Lv.{level.level}
 							</span>
 						)}
 						{streak > 0 && (
-							<span className='text-[10px] text-gray-400'>
+							<span className='text-[10px] text-academy-muted'>
 								🔥 {streak}d
 							</span>
 						)}
@@ -293,13 +293,13 @@ export function PostCard({
 									setError(null);
 									setIsEditing(true);
 								}}
-								className='text-xs font-medium text-gray-400 hover:text-[#1a6fca]'>
+								className='text-xs font-medium text-academy-muted hover:text-academy-accent'>
 								Edit
 							</button>
 							<button
 								onClick={handleDelete}
 								disabled={isPending}
-								className='text-xs font-medium text-gray-400 hover:text-red-600'>
+								className='text-xs font-medium text-academy-muted hover:text-academy-error'>
 								Delete
 							</button>
 						</>
@@ -307,34 +307,34 @@ export function PostCard({
 					{/* suppressHydrationWarning: toLocaleString() is timezone-dependent.
 					    Server (UTC) and client (local tz) produce different text — this is
 					    intentional. React replaces the UTC value with local time on hydration. */}
-				<span suppressHydrationWarning className='text-xs text-gray-400'>
+				<span suppressHydrationWarning className='text-xs text-academy-muted'>
 						{new Date(post.created_at).toLocaleString()}
 					</span>
 				</div>
 			</div>
 
-			<p className='mt-3 whitespace-pre-wrap text-sm text-gray-800'>
+			<p className='mt-3 whitespace-pre-wrap text-sm text-academy-text'>
 				{post.what_learned}
 			</p>
 
 			{(post.challenges || post.tomorrow) && (
 				<div className='mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2'>
 					{post.challenges && (
-						<div className='rounded-lg bg-amber-50 p-2.5'>
-							<p className='text-xs font-semibold text-amber-700'>
+						<div className='rounded-lg bg-academy-warning-surface p-2.5'>
+							<p className='text-xs font-semibold text-academy-warning'>
 								Challenge
 							</p>
-							<p className='mt-0.5 text-sm text-amber-900'>
+							<p className='mt-0.5 text-sm text-academy-text'>
 								{post.challenges}
 							</p>
 						</div>
 					)}
 					{post.tomorrow && (
-						<div className='rounded-lg bg-blue-50 p-2.5'>
-							<p className='text-xs font-semibold text-[#1a6fca]'>
+						<div className='rounded-lg bg-academy-surface-muted p-2.5'>
+							<p className='text-xs font-semibold text-academy-accent'>
 								Tomorrow
 							</p>
-							<p className='mt-0.5 text-sm text-gray-800'>
+							<p className='mt-0.5 text-sm text-academy-text'>
 								{post.tomorrow}
 							</p>
 						</div>
@@ -342,7 +342,7 @@ export function PostCard({
 				</div>
 			)}
 
-			<div className='mt-4 flex items-center gap-4 border-t border-gray-100 pt-3'>
+			<div className='mt-4 flex items-center gap-4 border-t border-academy-border pt-3'>
 				{(Object.keys(reactionMeta) as ReactionType[]).map((key) => {
 					const { label, Icon } = reactionMeta[key];
 					const active = myReaction === key;
@@ -358,10 +358,10 @@ export function PostCard({
 							}
 							className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors ${
 								isOwnPost
-									? 'cursor-not-allowed text-gray-300'
+									? 'cursor-not-allowed text-academy-muted opacity-60'
 									: active
-										? 'bg-[#1a6fca]/10 text-[#1a6fca]'
-										: 'text-gray-500 hover:bg-gray-100'
+										? 'bg-academy-accent/10 text-academy-accent'
+										: 'text-academy-muted hover:bg-academy-surface-muted'
 							}`}>
 							<Icon className='h-4 w-4' />
 							{counts[key] > 0 && <span>{counts[key]}</span>}
@@ -373,8 +373,8 @@ export function PostCard({
 					onClick={() => setShowComments((s) => !s)}
 					className={`ml-auto flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
 						showComments
-							? 'bg-[#1a6fca]/10 text-[#1a6fca]'
-							: 'text-gray-500 hover:bg-gray-100'
+							? 'bg-academy-accent/10 text-academy-accent'
+							: 'text-academy-muted hover:bg-academy-surface-muted'
 					}`}>
 					<svg
 						className='h-4 w-4'
@@ -399,10 +399,10 @@ export function PostCard({
 				</button>
 			</div>
 
-			{error && <p className='mt-2 text-xs text-red-600'>{error}</p>}
+			{error && <p className='mt-2 text-xs text-academy-error'>{error}</p>}
 
 			{showComments && (
-				<div className='mt-3 space-y-2 border-t border-gray-100 pt-3'>
+				<div className='mt-3 space-y-2 border-t border-academy-border pt-3'>
 					{post.comments?.map((c) => {
 						const isOwnComment = c.author_id === currentUserId;
 						const isBeingEdited = editingCommentId === c.id;
@@ -411,8 +411,8 @@ export function PostCard({
 
 						if (isBeingEdited) {
 							return (
-								<div key={c.id} className='rounded-md border border-[#1a6fca]/30 bg-white px-3 py-2'>
-									<p className='mb-1.5 text-xs font-medium text-gray-500'>
+								<div key={c.id} className='rounded-md border border-academy-accent/30 bg-academy-surface px-3 py-2'>
+									<p className='mb-1.5 text-xs font-medium text-academy-muted'>
 										Editing comment
 									</p>
 									<textarea
@@ -422,16 +422,16 @@ export function PostCard({
 										}
 										rows={2}
 										maxLength={300}
-										className='w-full resize-none rounded-md border border-gray-200 p-2 text-sm outline-none focus:border-[#1a6fca]'
+										className='w-full resize-none rounded-md border border-academy-border p-2 text-sm outline-none focus:border-academy-accent'
 									/>
 									<div className='mt-1.5 flex items-center justify-between'>
-										<span className='text-[10px] text-gray-400'>
+										<span className='text-[10px] text-academy-muted'>
 											{editingCommentContent.length}/300
 										</span>
 										<div className='flex gap-2'>
 											<button
 												onClick={handleCancelEditComment}
-												className='rounded px-2.5 py-1 text-xs font-medium text-gray-500 hover:bg-gray-100'>
+												className='rounded px-2.5 py-1 text-xs font-medium text-academy-muted hover:bg-academy-surface-muted'>
 												Cancel
 											</button>
 											<button
@@ -440,7 +440,7 @@ export function PostCard({
 													isPending ||
 													!editingCommentContent.trim()
 												}
-												className='rounded bg-[#1a6fca] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1558a3] disabled:opacity-50'>
+												className='rounded bg-academy-accent px-2.5 py-1 text-xs font-medium text-academy-on-accent hover:bg-academy-accent-hover disabled:opacity-50'>
 												{isPending ? 'Saving…' : 'Save'}
 											</button>
 										</div>
@@ -452,10 +452,10 @@ export function PostCard({
 						return (
 							<div
 								key={c.id}
-								className='rounded-md bg-gray-50 px-3 py-2 text-sm'>
+								className='rounded-md bg-academy-surface-muted px-3 py-2 text-sm'>
 								<div className='flex items-start justify-between gap-2'>
-									<p className='text-gray-700'>
-										<span className='font-medium text-gray-900'>
+									<p className='text-academy-text'>
+										<span className='font-medium text-academy-text'>
 											{authorName}:{' '}
 										</span>
 										{c.content}
@@ -466,13 +466,13 @@ export function PostCard({
 												onClick={() =>
 													handleEditComment(c.id, c.content)
 												}
-												className='text-[11px] font-medium text-gray-400 hover:text-[#1a6fca]'>
+												className='text-[11px] font-medium text-academy-muted hover:text-academy-accent'>
 												Edit
 											</button>
 											<button
 												onClick={() => handleDeleteComment(c.id)}
 												disabled={isPending}
-												className='text-[11px] font-medium text-gray-400 hover:text-red-600 disabled:opacity-40'>
+												className='text-[11px] font-medium text-academy-muted hover:text-academy-error disabled:opacity-40'>
 												Delete
 											</button>
 										</div>
@@ -483,7 +483,7 @@ export function PostCard({
 					})}
 
 					{isOwnPost ? (
-						<p className='text-xs text-gray-400'>
+						<p className='text-xs text-academy-muted'>
 							You cannot comment on your own post.
 						</p>
 					) : (
@@ -491,12 +491,12 @@ export function PostCard({
 							<input
 								name='content'
 								placeholder='Write a comment...'
-								className='flex-1 rounded-md border border-gray-200 px-3 py-1.5 text-sm outline-none focus:border-[#1a6fca]'
+								className='flex-1 rounded-md border border-academy-border px-3 py-1.5 text-sm outline-none focus:border-academy-accent'
 							/>
 							<button
 								type='submit'
 								disabled={isPending}
-								className='rounded-md bg-[#1a6fca] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#1558a3]'>
+								className='rounded-md bg-academy-accent px-3 py-1.5 text-sm font-medium text-academy-on-accent hover:bg-academy-accent-hover'>
 								Send
 							</button>
 						</form>

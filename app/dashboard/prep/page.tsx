@@ -15,10 +15,10 @@ export default async function PrepPage() {
 	return (
 		<div className='max-w-[1400px] p-8'>
 			<div className='mb-4'>
-				<h1 className='mb-1 text-2xl font-bold text-gray-900'>
+				<h1 className='mb-1 text-2xl font-bold text-academy-text'>
 					Prep Sessions
 				</h1>
-				<p className='text-sm text-gray-500'>
+				<p className='text-sm text-academy-muted'>
 					Practice interviews, sales calls, and pitches with AI
 					feedback.
 				</p>

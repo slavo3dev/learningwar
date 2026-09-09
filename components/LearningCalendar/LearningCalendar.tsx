@@ -38,28 +38,28 @@ export async function LearningCalendar({ userId }: { userId: string }) {
 	);
 
 	return (
-		<div className='rounded-xl border border-gray-200 bg-white p-4 shadow-sm'>
-			<div className='mb-3 flex items-center justify-between border-b border-gray-100 pb-3'>
+		<div className='academy-calendar rounded-xl border p-4 shadow-sm'>
+			<div className='mb-3 flex flex-wrap items-center justify-between gap-3 border-b pb-3'>
 				<div>
-					<p className='text-xs font-medium uppercase tracking-wide text-gray-400'>
+					<p className='text-xs font-medium uppercase tracking-wide text-[var(--academy-muted)]'>
 						Learning Calendar
 					</p>
-					<p className='mt-0.5 text-sm text-gray-500'>
+					<p className='mt-0.5 text-sm text-[var(--academy-muted)]'>
 						Last 365 days of porch activity
 					</p>
 				</div>
 				<div className='flex gap-6 text-right'>
 					<div>
-						<p className='text-lg font-bold text-[#1a6fca]'>
+						<p className='text-lg font-bold text-[var(--academy-accent)]'>
 							{current}
 						</p>
-						<p className='text-xs text-gray-500'>day streak</p>
+						<p className='text-xs text-[var(--academy-muted)]'>day streak</p>
 					</div>
 					<div>
-						<p className='text-lg font-bold text-gray-900'>
+						<p className='text-lg font-bold text-[var(--academy-text)]'>
 							{longest}
 						</p>
-						<p className='text-xs text-gray-500'>longest</p>
+						<p className='text-xs text-[var(--academy-muted)]'>longest</p>
 					</div>
 				</div>
 			</div>

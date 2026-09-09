@@ -3,32 +3,36 @@
 ## Audit and current increment
 
 - The authenticated layout previously used a fixed-width sidebar even on narrow screens. The dashboard contained the Daily Porch feed and the existing activity heatmap.
-- Daily Porch, Knowledge Checks, Prep Sessions, the calendar, mentor inbox and profile already have working routes and should be reused. The calendar currently represents Porch activity, not scheduled challenges.
-- Challenge database operations are not integrated into the application; there is no challenge creation or task interface. Do not present them as available.
+- Daily Porch, Knowledge Checks, Prep Sessions, the calendar, mentor inbox and profile already have working routes and should be reused. The Porch heatmap remains separate from the challenge schedule.
+- Challenge creation and task interfaces require authentication and the compatible challenge database schema; the broader Phase 01 feature remains incomplete.
 - The profile schema has no existing appearance preference. The sibling `learningwar-habit` project has six environment definitions in `packages/environments`; its identifiers and token model are relevant prior art, but its palette descriptions do not all match the new brief.
-- Existing feature components use many literal colors, including light-only surfaces. Applying a dark environment globally before migrating those components would make the application inconsistent and potentially inaccessible.
-- The app has no implemented checkout or subscription flow and no Google Tag Manager loader. The existing analytics helper only pushes events to `dataLayer`.
+- The Athenian Marble palette is the current default. Additional environments are not implemented or contrast-verified.
+- The app has no implemented checkout or subscription flow. Google Tag Manager is limited to the public homepage and signup page after analytics opt-in; its GA4 configuration is managed separately.
 
 The first increment introduces an Athenian-inspired shell, responsive navigation and a Today page with links to real features and the existing heatmap. Daily Porch now lives at `/dashboard/porch`; the existing `/dashboard` route remains the signed-in landing page. Porch mutations invalidate the dashboard layout and its pages. New reflections default to private, while existing posts retain their visibility. The homepage links to the Slavo.io blog and labels the $99/month membership as planned because checkout is not implemented.
 
 ## Current styling contract
 
-The shell uses scoped `--academy-*` semantic CSS variables in `app/dashboard/academy.css`. This is an initial light palette, not a finished multi-environment registry. Existing feature components and the public homepage still use their own styling. The existing application icon is reused; no new fonts or image assets were introduced.
+The default `--academy-*` semantic variables are defined in `app/globals.css` and consumed by the existing shell styles in `app/dashboard/academy.css`, shared Tailwind utilities, feature components, and marketing surfaces. They cover surfaces, foregrounds, borders, focus, interaction, status colors, and the two existing heatmap states. Future environments can override the same variables, but no environment selector or dark palette is implemented.
 
-On desktop, navigation is grouped in a sidebar. On smaller screens, a bottom bar links to existing destinations and a native dialog contains the remaining navigation. No links to unfinished challenges, routines or settings are shown. The bottom bar accounts for safe-area insets, and the Porch composer is positioned above it.
+The theme-aware Academy mark adapts the lion-and-wreath source in the sibling mobile project's `apps/mobile/assets/brand/icon.svg`; static app icons and favicon are generated from that source. The manifest colors are static Athenian defaults, not dynamic environment preferences. The heatmap keeps its existing inactive/active model and activity calculations.
+
+On desktop, navigation is grouped in a sidebar. On smaller screens, a bottom bar links to existing destinations and a native dialog contains the remaining navigation. Challenges are always included for authenticated users; unfinished routines and settings are not linked. The bottom bar accounts for safe-area insets, and the Porch composer is positioned above it.
 
 ## Verification for this increment
 
 - `pnpm run test:academy-ui` checks rendered navigation and the private-by-default composer. `pnpm run test:auth-proxy` and `pnpm run test:challenge-domain` also pass.
-- `pnpm exec tsc --noEmit` and `pnpm run build` pass. `pnpm run lint` passes with three existing warnings.
-- Authenticated browser flows, screenshots, viewport-specific overflow, accessibility conformance and performance have not yet been verified. The component render tests do not verify interactive browser behavior.
+- `pnpm exec tsc --noEmit --incremental false` and an isolated `pnpm exec next build --webpack` pass. `pnpm run lint` passes with three existing warnings. Academy UI, auth proxy, challenge domain, validation, database, and local Supabase integration tests pass.
+- Authenticated local calendar checks at CSS widths 320, 375, 390, 430, 768, 1024, 1440, and 1920 found no document-level overflow. The heatmap scrolls within its own container. These checks are not a complete accessibility or cross-browser audit.
+- Primary text on the primary surface is 13.73:1; accent on the primary surface is 5.60:1; muted text on the secondary surface is 4.61:1. Gold is decorative rather than body text.
+- The disposable database does not reproduce the full existing application schema: mentor pages cannot be verified against missing `mentor_messages` and `mentor_assignments` tables. The mobile navigation drawer opened and closed with its close button; Escape did not close it in the shared browser and needs further keyboard verification. Screenshot capture was constrained by the shared browser's viewport behavior; full before-and-after captures and assistive-technology testing remain outstanding.
 - No database migration, production deployment or commit was made for this increment.
 
 ## Remaining work
 
-1. Define and verify a shared semantic token contract and a registry for all six requested environments, reconciling the brief with the mobile definitions. Migrate existing feature components before enabling dark themes.
+1. Define and verify a registry for all six requested environments, reconciling the brief with the mobile definitions. Audit remaining third-party, status, and image-based styling before enabling dark themes.
 2. Design a user-owned, authorized preference store after inspecting the deployed profile schema and policies; add persistence, immediate updates, server-rendered initial appearance, validation and cross-device tests. No preference table or setting exists in this increment.
-3. Continue the visual redesign across the existing feature pages and public homepage. Preserve their behavior, history, privacy and accessibility.
+3. Verify all feature pages and public homepage at the requested sizes against a complete isolated schema. Preserve their behavior, history, privacy and accessibility.
 4. Integrate the Challenge Engine through its separately tested operations before displaying real challenges, tasks or progress; keep Porch activity and challenge measurements separate.
 5. Implement the requested membership and marketing integrations only with an accurately represented purchase flow and appropriate analytics/privacy review. Do not imply checkout is available when it is not.
 6. Perform browser and assistive-technology testing for all six environments and the requested viewport widths, including narrow-screen overflow, keyboard navigation, focus, contrast, zoom, reduced motion and screenshots. Measure Core Web Vitals. These checks are not complete.

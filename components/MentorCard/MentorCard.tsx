@@ -17,7 +17,7 @@ function initials(name: string): string {
 export function MentorCard({ mentor }: { mentor: Mentor }) {
 	if (!mentor) {
 		return (
-			<div className='mb-4 rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-500'>
+			<div className='mb-4 rounded-lg border border-dashed border-academy-border bg-academy-surface-muted p-4 text-sm text-academy-muted'>
 				You don&apos;t have a mentor assigned yet. Reach out and
 				we&apos;ll get you paired up.
 			</div>
@@ -27,13 +27,13 @@ export function MentorCard({ mentor }: { mentor: Mentor }) {
 	const label = mentor.full_name ?? mentor.username;
 
 	return (
-		<div className='mb-4 flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-4'>
-			<div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1a6fca] text-sm font-semibold text-white'>
+		<div className='mb-4 flex items-center gap-3 rounded-lg border border-academy-border bg-academy-surface p-4'>
+			<div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-academy-accent text-sm font-semibold text-academy-on-accent'>
 				{initials(label)}
 			</div>
 			<div>
-				<p className='text-sm font-medium text-gray-900'>{label}</p>
-				<p className='text-xs text-gray-500'>Your mentor</p>
+				<p className='text-sm font-medium text-academy-text'>{label}</p>
+				<p className='text-xs text-academy-muted'>Your mentor</p>
 			</div>
 		</div>
 	);

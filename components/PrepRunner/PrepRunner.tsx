@@ -244,11 +244,11 @@ export function PrepRunner({
 
 	if (resumeChoicePending && inProgressSession) {
 		return (
-			<div className='rounded-xl border border-[#1a6fca]/30 bg-[#1a6fca]/5 p-6 shadow-sm'>
-				<h2 className='text-base font-semibold text-gray-900'>
+			<div className='rounded-xl border border-academy-accent/30 bg-academy-accent/5 p-6 shadow-sm'>
+				<h2 className='text-base font-semibold text-academy-text'>
 					Pick up where you left off?
 				</h2>
-				<p className='mt-1 text-sm text-gray-600'>
+				<p className='mt-1 text-sm text-academy-muted'>
 					You have an unfinished{' '}
 					{TRACK_META[inProgressSession.track as PrepTrack]?.label ??
 						inProgressSession.track}{' '}
@@ -265,12 +265,12 @@ export function PrepRunner({
 				<div className='mt-4 flex gap-2'>
 					<button
 						onClick={handleResume}
-						className='rounded-lg bg-[#1a6fca] px-5 py-2 text-sm font-medium text-white hover:bg-[#1558a3]'>
+						className='rounded-lg bg-academy-accent px-5 py-2 text-sm font-medium text-academy-on-accent hover:bg-academy-accent-hover'>
 						Resume session
 					</button>
 					<button
 						onClick={handleDiscardResume}
-						className='rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50'>
+						className='rounded-lg border border-academy-border px-4 py-2 text-sm font-medium text-academy-muted hover:bg-academy-surface-muted'>
 						Discard &amp; start new
 					</button>
 				</div>
@@ -280,11 +280,11 @@ export function PrepRunner({
 
 	if (stage === 'setup') {
 		return (
-			<div className='rounded-xl border border-gray-200 bg-white p-6 shadow-sm'>
-				<h2 className='text-base font-semibold text-gray-900'>
+			<div className='rounded-xl border border-academy-border bg-academy-surface p-6 shadow-sm'>
+				<h2 className='text-base font-semibold text-academy-text'>
 					Prep Sessions
 				</h2>
-				<p className='mt-1 text-sm text-gray-500'>
+				<p className='mt-1 text-sm text-academy-muted'>
 					Practice interviews, sales calls, and pitches with AI
 					feedback.
 				</p>
@@ -296,8 +296,8 @@ export function PrepRunner({
 							onClick={() => setTrack(t)}
 							className={`flex-1 rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
 								track === t
-									? 'border-[#1a6fca] bg-[#1a6fca]/10 text-[#1a6fca]'
-									: 'border-gray-200 text-gray-600 hover:bg-gray-50'
+									? 'border-academy-accent bg-academy-accent/10 text-academy-accent'
+									: 'border-academy-border text-academy-muted hover:bg-academy-surface-muted'
 							}`}>
 							{TRACK_META[t].label}
 						</button>
@@ -311,14 +311,14 @@ export function PrepRunner({
 							onClick={() => setMode(m)}
 							className={`flex-1 rounded-lg border p-2.5 text-left transition-colors ${
 								mode === m
-									? 'border-[#1a6fca] bg-[#1a6fca]/5'
-									: 'border-gray-200 hover:bg-gray-50'
+									? 'border-academy-accent bg-academy-accent/5'
+									: 'border-academy-border hover:bg-academy-surface-muted'
 							}`}>
 							<p
-								className={`text-sm font-semibold ${mode === m ? 'text-[#1a6fca]' : 'text-gray-900'}`}>
+								className={`text-sm font-semibold ${mode === m ? 'text-academy-accent' : 'text-academy-text'}`}>
 								{MODE_META[m].label}
 							</p>
-							<p className='text-xs text-gray-500'>
+							<p className='text-xs text-academy-muted'>
 								{MODE_META[m].description}
 							</p>
 						</button>
@@ -326,20 +326,20 @@ export function PrepRunner({
 				</div>
 
 				<div className='mt-4'>
-					<label className='mb-1.5 block text-sm font-medium text-gray-700'>
+					<label className='mb-1.5 block text-sm font-medium text-academy-text'>
 						Topic
 					</label>
 					<input
 						value={topic}
 						onChange={(e) => setTopic(e.target.value)}
 						placeholder={TRACK_META[track].topicPlaceholder}
-						className='w-full rounded-lg border border-gray-200 p-2.5 text-sm outline-none focus:border-[#1a6fca] focus:ring-2 focus:ring-[#1a6fca]/10'
+						className='w-full rounded-lg border border-academy-border p-2.5 text-sm outline-none focus:border-academy-accent focus:ring-2 focus:ring-academy-accent/10'
 					/>
 				</div>
 
 				{recentTopics.length > 0 && (
 					<div className='mt-3'>
-						<p className='mb-1.5 text-xs font-medium text-gray-500'>
+						<p className='mb-1.5 text-xs font-medium text-academy-muted'>
 							From your recent porch updates
 						</p>
 						<div className='flex flex-wrap gap-1.5'>
@@ -353,7 +353,7 @@ export function PrepRunner({
 												: t,
 										)
 									}
-									className='rounded-full border border-gray-200 px-2.5 py-1 text-xs text-gray-600 hover:border-[#1a6fca] hover:text-[#1a6fca]'>
+									className='rounded-full border border-academy-border px-2.5 py-1 text-xs text-academy-muted hover:border-academy-accent hover:text-academy-accent'>
 									{t.length > 40 ? t.slice(0, 40) + '...' : t}
 								</button>
 							))}
@@ -362,21 +362,21 @@ export function PrepRunner({
 				)}
 
 				<div className='mt-4'>
-					<label className='mb-1.5 block text-sm font-medium text-gray-700'>
+					<label className='mb-1.5 block text-sm font-medium text-academy-text'>
 						{TRACK_META[track].roleLabel}
 					</label>
 					<input
 						value={role}
 						onChange={(e) => setRole(e.target.value)}
 						placeholder={TRACK_META[track].rolePlaceholder}
-						className='w-full rounded-lg border border-gray-200 p-2.5 text-sm outline-none focus:border-[#1a6fca] focus:ring-2 focus:ring-[#1a6fca]/10'
+						className='w-full rounded-lg border border-academy-border p-2.5 text-sm outline-none focus:border-academy-accent focus:ring-2 focus:ring-academy-accent/10'
 					/>
 				</div>
 
 				{mode === 'qa' && (
 					<>
 						<div className='mt-4'>
-							<p className='mb-1.5 text-sm font-medium text-gray-700'>
+							<p className='mb-1.5 text-sm font-medium text-academy-text'>
 								Difficulty
 							</p>
 							<div className='grid grid-cols-1 gap-2 sm:grid-cols-2'>
@@ -390,14 +390,14 @@ export function PrepRunner({
 										onClick={() => setDifficulty(d)}
 										className={`rounded-lg border p-2.5 text-left transition-colors ${
 											difficulty === d
-												? 'border-[#1a6fca] bg-[#1a6fca]/5'
-												: 'border-gray-200 hover:bg-gray-50'
+												? 'border-academy-accent bg-academy-accent/5'
+												: 'border-academy-border hover:bg-academy-surface-muted'
 										}`}>
 										<p
-											className={`text-sm font-semibold ${difficulty === d ? 'text-[#1a6fca]' : 'text-gray-900'}`}>
+											className={`text-sm font-semibold ${difficulty === d ? 'text-academy-accent' : 'text-academy-text'}`}>
 											{DIFFICULTY_META[d].label}
 										</p>
-										<p className='text-xs text-gray-500'>
+										<p className='text-xs text-academy-muted'>
 											{DIFFICULTY_META[d].description}
 										</p>
 									</button>
@@ -406,7 +406,7 @@ export function PrepRunner({
 						</div>
 
 						<div className='mt-4'>
-							<p className='mb-1.5 text-sm font-medium text-gray-700'>
+							<p className='mb-1.5 text-sm font-medium text-academy-text'>
 								Number of questions
 							</p>
 							<div className='flex flex-wrap items-center gap-2'>
@@ -419,8 +419,8 @@ export function PrepRunner({
 										}}
 										className={`rounded-lg border px-4 py-1.5 text-sm font-medium transition-colors ${
 											questionCount === n && !customCount
-												? 'border-[#1a6fca] bg-[#1a6fca]/10 text-[#1a6fca]'
-												: 'border-gray-200 text-gray-600 hover:bg-gray-50'
+												? 'border-academy-accent bg-academy-accent/10 text-academy-accent'
+												: 'border-academy-border text-academy-muted hover:bg-academy-surface-muted'
 										}`}>
 										{n}
 									</button>
@@ -445,15 +445,15 @@ export function PrepRunner({
 									placeholder='Custom'
 									className={`w-20 rounded-lg border px-3 py-1.5 text-sm outline-none transition-colors ${
 										customCount
-											? 'border-[#1a6fca] bg-[#1a6fca]/5 text-[#1a6fca]'
-											: 'border-gray-200 text-gray-600 focus:border-[#1a6fca]'
+											? 'border-academy-accent bg-academy-accent/5 text-academy-accent'
+											: 'border-academy-border text-academy-muted focus:border-academy-accent'
 									}`}
 								/>
 							</div>
 						</div>
 
 						<div className='mt-4'>
-							<p className='mb-1.5 text-sm font-medium text-gray-700'>
+							<p className='mb-1.5 text-sm font-medium text-academy-text'>
 								Time limit
 							</p>
 							<div className='flex flex-wrap items-center gap-2'>
@@ -467,8 +467,8 @@ export function PrepRunner({
 										className={`rounded-lg border px-4 py-1.5 text-sm font-medium transition-colors ${
 											durationMinutes === n &&
 											!customDuration
-												? 'border-[#1a6fca] bg-[#1a6fca]/10 text-[#1a6fca]'
-												: 'border-gray-200 text-gray-600 hover:bg-gray-50'
+												? 'border-academy-accent bg-academy-accent/10 text-academy-accent'
+												: 'border-academy-border text-academy-muted hover:bg-academy-surface-muted'
 										}`}>
 										{n} min
 									</button>
@@ -493,12 +493,12 @@ export function PrepRunner({
 									placeholder='Custom min'
 									className={`w-24 rounded-lg border px-3 py-1.5 text-sm outline-none transition-colors ${
 										customDuration
-											? 'border-[#1a6fca] bg-[#1a6fca]/5 text-[#1a6fca]'
-											: 'border-gray-200 text-gray-600 focus:border-[#1a6fca]'
+											? 'border-academy-accent bg-academy-accent/5 text-academy-accent'
+											: 'border-academy-border text-academy-muted focus:border-academy-accent'
 									}`}
 								/>
 							</div>
-							<p className='mt-1.5 text-xs text-gray-400'>
+							<p className='mt-1.5 text-xs text-academy-muted'>
 								Your session auto-submits when time runs out —
 								progress saves automatically, so closing the tab
 								won&apos;t lose your answers.
@@ -507,12 +507,12 @@ export function PrepRunner({
 					</>
 				)}
 
-				{error && <p className='mt-3 text-xs text-red-600'>{error}</p>}
+				{error && <p className='mt-3 text-xs text-academy-error'>{error}</p>}
 
 				<button
 					onClick={handleStart}
 					disabled={isLoading}
-					className='mt-5 rounded-lg bg-[#1a6fca] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1558a3] disabled:opacity-50'>
+					className='mt-5 rounded-lg bg-academy-accent px-5 py-2 text-sm font-medium text-academy-on-accent transition-colors hover:bg-academy-accent-hover disabled:opacity-50'>
 					{isLoading
 						? 'Generating...'
 						: mode === 'guide'
@@ -525,18 +525,18 @@ export function PrepRunner({
 
 	if (stage === 'guide') {
 		return (
-			<div className='rounded-xl border border-gray-200 bg-white p-6 shadow-sm'>
+			<div className='rounded-xl border border-academy-border bg-academy-surface p-6 shadow-sm'>
 				<div className='mb-4 flex items-center justify-between'>
 					<div>
-						<p className='text-xs font-medium uppercase tracking-wide text-gray-400'>
+						<p className='text-xs font-medium uppercase tracking-wide text-academy-muted'>
 							{TRACK_META[track].label} · Guide
 						</p>
-						<h2 className='mt-0.5 text-base font-semibold text-gray-900'>
+						<h2 className='mt-0.5 text-base font-semibold text-academy-text'>
 							{topic}
 						</h2>
 					</div>
 				</div>
-				<div className='prose prose-sm max-w-none whitespace-pre-wrap text-sm text-gray-700'>
+				<div className='prose prose-sm max-w-none whitespace-pre-wrap text-sm text-academy-text'>
 					{guide}
 				</div>
 				<div className='mt-5 flex gap-2'>
@@ -545,12 +545,12 @@ export function PrepRunner({
 							setMode('qa');
 							setStage('setup');
 						}}
-						className='rounded-lg bg-[#1a6fca] px-5 py-2 text-sm font-medium text-white hover:bg-[#1558a3]'>
+						className='rounded-lg bg-academy-accent px-5 py-2 text-sm font-medium text-academy-on-accent hover:bg-academy-accent-hover'>
 						Practice this with Q&A
 					</button>
 					<button
 						onClick={reset}
-						className='rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-100'>
+						className='rounded-lg px-4 py-2 text-sm font-medium text-academy-muted hover:bg-academy-surface-muted'>
 						Start over
 					</button>
 				</div>
@@ -565,16 +565,16 @@ export function PrepRunner({
 		const timeLow = secondsLeft !== null && secondsLeft <= 60;
 
 		return (
-			<div className='rounded-xl border border-gray-200 bg-white p-6 shadow-sm'>
+			<div className='rounded-xl border border-academy-border bg-academy-surface p-6 shadow-sm'>
 				<div className='mb-4 flex items-center justify-between'>
 					<div className='flex items-center gap-3'>
 						<button
 							onClick={handleExit}
-							className='text-xs font-medium text-gray-400 hover:text-gray-600'>
+							className='text-xs font-medium text-academy-muted hover:text-academy-muted'>
 							← Exit
 						</button>
-						<span className='text-gray-200'>|</span>
-						<p className='text-xs font-medium uppercase tracking-wide text-gray-400'>
+						<span className='text-academy-border'>|</span>
+						<p className='text-xs font-medium uppercase tracking-wide text-academy-muted'>
 							{TRACK_META[track].label} · Question {currentIndex + 1}{' '}
 							of {questions.length}
 						</p>
@@ -584,15 +584,15 @@ export function PrepRunner({
 							<span
 								className={`rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${
 									timeLow
-										? 'bg-red-100 text-red-700'
-										: 'bg-gray-100 text-gray-600'
+										? 'bg-academy-error-surface text-academy-error'
+										: 'bg-academy-surface-muted text-academy-muted'
 								}`}>
 								{formatTime(secondsLeft)}
 							</span>
 						)}
-						<div className='h-1.5 w-32 overflow-hidden rounded-full bg-gray-100'>
+						<div className='h-1.5 w-32 overflow-hidden rounded-full bg-academy-surface-muted'>
 							<div
-								className='h-full bg-[#1a6fca] transition-all'
+								className='h-full bg-academy-accent transition-all'
 								style={{
 									width: `${((currentIndex + 1) / questions.length) * 100}%`,
 								}}
@@ -601,7 +601,7 @@ export function PrepRunner({
 					</div>
 				</div>
 
-				<p className='text-sm font-medium text-gray-900'>
+				<p className='text-sm font-medium text-academy-text'>
 					{q.question}
 				</p>
 
@@ -615,23 +615,23 @@ export function PrepRunner({
 					}
 					rows={5}
 					placeholder='Type your answer as you would say it out loud...'
-					className='mt-4 w-full resize-none rounded-lg border border-gray-200 p-2.5 text-sm outline-none focus:border-[#1a6fca] focus:ring-2 focus:ring-[#1a6fca]/10'
+					className='mt-4 w-full resize-none rounded-lg border border-academy-border p-2.5 text-sm outline-none focus:border-academy-accent focus:ring-2 focus:ring-academy-accent/10'
 				/>
 
-				{error && <p className='mt-3 text-xs text-red-600'>{error}</p>}
+				{error && <p className='mt-3 text-xs text-academy-error'>{error}</p>}
 
 				<div className='mt-5 flex justify-between'>
 					<button
 						onClick={goBack}
 						disabled={currentIndex === 0}
-						className='rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-100 disabled:opacity-40'>
+						className='rounded-lg px-4 py-2 text-sm font-medium text-academy-muted hover:bg-academy-surface-muted disabled:opacity-40'>
 						Back
 					</button>
 					{isLast ? (
 						<button
 							onClick={handleSubmitAll}
 							disabled={isLoading || !hasAnswer}
-							className='rounded-lg bg-[#1a6fca] px-5 py-2 text-sm font-medium text-white hover:bg-[#1558a3] disabled:opacity-50'>
+							className='rounded-lg bg-academy-accent px-5 py-2 text-sm font-medium text-academy-on-accent hover:bg-academy-accent-hover disabled:opacity-50'>
 							{isLoading
 								? 'Scoring answers...'
 								: 'Finish & get feedback'}
@@ -640,7 +640,7 @@ export function PrepRunner({
 						<button
 							onClick={goNext}
 							disabled={!hasAnswer}
-							className='rounded-lg bg-[#1a6fca] px-5 py-2 text-sm font-medium text-white hover:bg-[#1558a3] disabled:opacity-50'>
+							className='rounded-lg bg-academy-accent px-5 py-2 text-sm font-medium text-academy-on-accent hover:bg-academy-accent-hover disabled:opacity-50'>
 							Next
 						</button>
 					)}
@@ -650,26 +650,26 @@ export function PrepRunner({
 	}
 
 	return (
-		<div className='rounded-xl border border-gray-200 bg-white p-6 shadow-sm'>
+		<div className='rounded-xl border border-academy-border bg-academy-surface p-6 shadow-sm'>
 			<div className='text-center'>
-				<p className='text-xs font-medium uppercase tracking-wide text-gray-400'>
+				<p className='text-xs font-medium uppercase tracking-wide text-academy-muted'>
 					{TRACK_META[track].label} · Session complete
 				</p>
-				<p className='mt-1 text-4xl font-bold text-[#1a6fca]'>
+				<p className='mt-1 text-4xl font-bold text-academy-accent'>
 					{overallScore}%
 				</p>
-				<p className='mt-1 text-sm text-gray-500'>{topic}</p>
+				<p className='mt-1 text-sm text-academy-muted'>{topic}</p>
 			</div>
 
 			<div className='mt-6 space-y-3'>
 				{results.map((r, i) => (
 					<div
 						key={r.id}
-						className='rounded-lg border border-gray-200 p-3'>
-						<p className='text-sm font-medium text-gray-900'>
+						className='rounded-lg border border-academy-border p-3'>
+						<p className='text-sm font-medium text-academy-text'>
 							{i + 1}. {r.question}
 						</p>
-						<p className='mt-1 text-xs text-gray-500'>
+						<p className='mt-1 text-xs text-academy-muted'>
 							{r.answer || '(no answer)'}
 						</p>
 						<div className='mt-2 grid grid-cols-4 gap-2 text-center text-xs'>
@@ -681,16 +681,16 @@ export function PrepRunner({
 							].map(([label, val]) => (
 								<div
 									key={label as string}
-									className='rounded-md bg-gray-50 py-1.5'>
-									<p className='font-semibold text-gray-900'>
+									className='rounded-md bg-academy-surface-muted py-1.5'>
+									<p className='font-semibold text-academy-text'>
 										{val}/10
 									</p>
-									<p className='text-gray-400'>{label}</p>
+									<p className='text-academy-muted'>{label}</p>
 								</div>
 							))}
 						</div>
 						{r.suggestion && (
-							<p className='mt-2 text-xs italic text-[#1a6fca]'>
+							<p className='mt-2 text-xs italic text-academy-accent'>
 								{r.suggestion}
 							</p>
 						)}
@@ -706,7 +706,7 @@ export function PrepRunner({
 					router.refresh();
 					reset();
 				}}
-				className='mt-5 rounded-lg bg-[#1a6fca] px-5 py-2 text-sm font-medium text-white hover:bg-[#1558a3]'>
+				className='mt-5 rounded-lg bg-academy-accent px-5 py-2 text-sm font-medium text-academy-on-accent hover:bg-academy-accent-hover'>
 				Start another session
 			</button>
 		</div>

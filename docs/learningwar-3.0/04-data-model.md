@@ -1,6 +1,6 @@
 # Data model
 
-The foundation migration `supabase/20261214000000_challenge_engine_foundation.sql` and operations migration `supabase/20261214010000_challenge_operations.sql` are proposed, versioned, additive migrations. They have only been exercised in a disposable local PostgreSQL container; they have **not** been applied to any Supabase project.
+The foundation migration `supabase/20261214000000_challenge_engine_foundation.sql` and operations migration `supabase/20261214010000_challenge_operations.sql` are proposed, versioned, additive migrations. They have been exercised in disposable PostgreSQL and isolated local Supabase instances; they have **not** been applied to any hosted Supabase project.
 
 | Entity | Purpose |
 |---|---|
@@ -17,6 +17,6 @@ Composite owner foreign keys prevent child records from referencing another owne
 
 The foundation grants authenticated users only owner-scoped reads, not direct writes. The operations migration adds `create_challenge(uuid, jsonb)`, `set_challenge_status(uuid, uuid, text)`, `generate_challenge_tasks(uuid, date, date)`, and `record_challenge_task(uuid, uuid, text, date, integer)` as authenticated transaction entry points. JSON creation accepts `name`, `description`, `objective`, `category`, `start_date`, `duration_days`, `timezone`, and arrays of `goals`, `milestones`, and `routines`. It creates a draft; schedule generation is an explicit separate call. Each request is limited to 128 KiB and at most 100 of each child type.
 
-The database validates the challenge time zone against its installed time-zone database and checks challenge, milestone, and routine date bounds. Generation is bounded to 366-day windows and does not replace existing task snapshots. Event changes and challenge status changes are transactional and use per-user idempotency keys. Direct table writes are still denied. Generated Supabase types, authorized server actions, future-only routine editing and real Supabase integration tests are still required; do not hand-edit `types/database.ts`.
+The database validates the challenge time zone against its installed time-zone database and checks challenge, milestone, and routine date bounds. Generation is bounded to 366-day windows and does not replace existing task snapshots. Event changes and challenge status changes are transactional and use per-user idempotency keys. Direct table writes are still denied. `types/challenge-database.ts` was generated from the isolated challenge-only schema; it does not replace the existing application types or prove the rest of the database matches its migrations. Server actions require authentication. Future-only routine editing and a verified complete application schema are still required.
 
 The repository's existing Supabase migrations are not currently a reliable full fresh-database baseline; see audit finding F-08. Test the migration against a verified staging baseline before any deployment.

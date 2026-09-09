@@ -72,14 +72,14 @@ export function PorchFeedList({
 
 	return (
 		<div className='space-y-4'>
-			<div className='flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-3 shadow-sm'>
+			<div className='flex flex-col gap-3 rounded-xl border border-academy-border bg-academy-surface p-3 shadow-sm'>
 				<div className='flex items-center gap-1'>
 					<button
 						onClick={() => setFilter('all')}
 						className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
 							filter === 'all'
-								? 'bg-[#1a6fca]/10 text-[#1a6fca]'
-								: 'text-gray-500 hover:bg-gray-50'
+								? 'bg-academy-accent/10 text-academy-accent'
+								: 'text-academy-muted hover:bg-academy-surface-muted'
 						}`}>
 						All updates
 					</button>
@@ -87,8 +87,8 @@ export function PorchFeedList({
 						onClick={() => setFilter('mine')}
 						className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
 							filter === 'mine'
-								? 'bg-[#1a6fca]/10 text-[#1a6fca]'
-								: 'text-gray-500 hover:bg-gray-50'
+								? 'bg-academy-accent/10 text-academy-accent'
+								: 'text-academy-muted hover:bg-academy-surface-muted'
 						}`}>
 						My updates
 					</button>
@@ -96,7 +96,7 @@ export function PorchFeedList({
 
 				<div className='relative'>
 					<svg
-						className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400'
+						className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-academy-muted'
 						fill='none'
 						viewBox='0 0 24 24'
 						stroke='currentColor'
@@ -111,12 +111,12 @@ export function PorchFeedList({
 						value={search}
 						onChange={(e) => setSearch(e.target.value)}
 						placeholder='Search by name or username...'
-						className='w-full rounded-lg border border-gray-200 py-2 pl-9 pr-9 text-sm outline-none focus:border-[#1a6fca] focus:ring-2 focus:ring-[#1a6fca]/10'
+						className='w-full rounded-lg border border-academy-border py-2 pl-9 pr-9 text-sm outline-none focus:border-academy-accent focus:ring-2 focus:ring-academy-accent/10'
 					/>
 					{search && (
 						<button
 							onClick={() => setSearch('')}
-							className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'
+							className='absolute right-3 top-1/2 -translate-y-1/2 text-academy-muted hover:text-academy-muted'
 							aria-label='Clear search'>
 							✕
 						</button>
@@ -134,7 +134,7 @@ export function PorchFeedList({
 			))}
 
 			{!isPending && posts.length === 0 && (
-				<p className='py-6 text-center text-sm text-gray-500'>
+				<p className='py-6 text-center text-sm text-academy-muted'>
 					{search
 						? `No updates found for "${search}"`
 						: filter === 'mine'
@@ -148,7 +148,7 @@ export function PorchFeedList({
 					<button
 						onClick={loadMore}
 						disabled={isPending}
-						className='rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 disabled:opacity-50'>
+						className='rounded-lg border border-academy-border px-4 py-2 text-sm font-medium text-academy-muted transition-colors hover:bg-academy-surface-muted disabled:opacity-50'>
 						{isPending ? 'Loading...' : 'Load more'}
 					</button>
 				</div>

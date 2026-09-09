@@ -12,4 +12,4 @@ Keep the existing heatmap and add an accessible date-selection and day-detail pl
 
 Dates in challenge records are civil dates in the challenge's fixed IANA time zone. Cross-zone challenges may have different local "today" values. The UI must label that time zone and use each challenge's local date for elapsed-day and due-task calculations; it must not convert date-only values through browser-local midnight. DST transitions must not skip or duplicate calendar days.
 
-The planning interface, month navigation, daily detail, challenge markers, and writes are **not implemented yet**.
+A date selector shows authorized challenge tasks and milestones for the selected date, with task actions. The original Porch heatmap remains unchanged. Month navigation, combined date markers, and start/end and rest indicators remain to be implemented.

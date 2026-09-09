@@ -36,6 +36,9 @@ self.addEventListener('fetch', (event) => {
 
 	const url = new URL(request.url);
 
+	// Third-party scripts must not be cached by the app's service worker.
+	if (url.origin !== self.location.origin) return;
+
 	// Never intercept API/auth/Supabase calls — always go to network,
 	// never serve stale data for anything dynamic.
 	if (

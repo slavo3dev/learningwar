@@ -1,6 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import { DocumentLink } from '@/components/DocumentLink/DocumentLink';
 import { MarketingCTA } from '@/components/MarketingCTA/MarketingCTA';
+import { AcademyMark } from '@/components/AcademyMark/AcademyMark';
 
 const navigation = [
 	{ label: 'Method', href: '#how-it-works' },
@@ -11,20 +12,14 @@ const navigation = [
 
 export function MarketingSiteHeader() {
 	return (
-		<header className='relative z-20 border-b border-white/10 bg-[#111923] text-white'>
+		<header className='relative z-20 border-b border-white/10 bg-academy-deep text-white'>
 			<div className='mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-4 sm:gap-5 sm:px-8 lg:px-10'>
 				<Link
 					href='/'
-					className='flex shrink-0 items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efbf73]'>
-					<Image
-						src='/icons/icon-192.png'
-						alt=''
-						width={38}
-						height={38}
-						className='size-8 rounded-lg sm:size-[38px]'
-					/>
+					className='flex shrink-0 items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-highlight'>
+					<span className='rounded-lg bg-academy-surface p-0.5'><AcademyMark size={34} /></span>
 					<span className='text-sm font-bold tracking-tight sm:text-lg'>
-						Learning<span className='text-[#efbf73]'>War</span>
+						Learning<span className='text-academy-highlight'>War</span>
 					</span>
 				</Link>
 
@@ -35,18 +30,18 @@ export function MarketingSiteHeader() {
 						<a
 							key={item.href}
 							href={item.href}
-							className='text-sm text-white/70 transition hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efbf73]'>
+							className='text-sm text-white/70 transition hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-highlight'>
 							{item.label}
 						</a>
 					))}
 				</nav>
 
 				<div className='flex shrink-0 items-center gap-4'>
-					<Link
+					<DocumentLink
 						href='/auth/sign-in'
-						className='hidden text-sm font-medium text-white/75 transition hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efbf73] sm:inline'>
+						className='hidden text-sm font-medium text-white/75 transition hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-highlight sm:inline'>
 						Sign in
-					</Link>
+					</DocumentLink>
 					<MarketingCTA
 						placement='header'
 						className='px-3 py-2 text-[11px] sm:px-5 sm:py-2.5 sm:text-sm'>
@@ -61,15 +56,15 @@ export function MarketingSiteHeader() {
 					<a
 						key={item.href}
 						href={item.href}
-						className='shrink-0 rounded-sm transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efbf73]'>
+						className='shrink-0 rounded-sm transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-highlight'>
 						{item.label}
 					</a>
 				))}
-				<Link
+				<DocumentLink
 					href='/auth/sign-in'
-					className='shrink-0 rounded-sm transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efbf73] sm:hidden'>
+					className='shrink-0 rounded-sm transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-highlight sm:hidden'>
 					Sign in
-				</Link>
+				</DocumentLink>
 			</nav>
 		</header>
 	);
