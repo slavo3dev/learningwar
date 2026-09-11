@@ -9,6 +9,7 @@ import typescript from 'typescript';
 
 const reactUrl = pathToFileURL(resolve('node_modules/react/index.js')).href;
 const challengeDomainUrl = pathToFileURL(resolve('lib/challengeDomain.ts')).href;
+const documentLinkUrl = pathToFileURL(resolve('components/DocumentLink/DocumentLink.tsx')).href;
 const modules = {
 	'next/link': `import React from '${reactUrl}'; export default function Link({ href, children, ...props }) { return React.createElement('a', { href, ...props }, children); }`,
 	'next/image': `import React from '${reactUrl}'; export default function Image(props) { return React.createElement('img', props); }`,
@@ -19,6 +20,7 @@ const modules = {
 	'@/app/dashboard/challenges/actions': `export async function recordChallengeTask() { throw new Error('Unexpected submission'); }`,
 	'challenge-controls-actions': `export async function generateChallengeSchedule() { throw new Error('Unexpected submission'); } export async function setChallengeStatus() { throw new Error('Unexpected submission'); }`,
 	'@/components/AcademyMark/AcademyMark': `import React from '${reactUrl}'; export function AcademyMark() { return React.createElement('svg', { 'aria-hidden': true }); }`,
+	'@/components/DocumentLink/DocumentLink': `export { DocumentLink } from '${documentLinkUrl}';`,
 	'@/lib/challengeRead': `export async function readChallenges() { return globalThis.testChallenges; } export async function challengeReader() { return globalThis.testChallengeReader; } export async function readChallengeTasks() { return globalThis.testChallengeTasks; } export function challengeSummary() { return globalThis.testChallengeSummary; }`,
 	'@/lib/challengeDomain': `export { addCalendarDays, elapsedChallengeDays } from '${challengeDomainUrl}';`,
 	'@/components/ChallengeTaskEditor/ChallengeTaskEditor': `import React from '${reactUrl}'; export function ChallengeTaskEditor({ task }) { return React.createElement('div', null, task.name); }`,
@@ -51,12 +53,18 @@ registerHooks({
 });
 
 const { Sidebar } = await import('../components/Sidebar/Sidebar.tsx');
+const { AuthHeader } = await import('../components/AuthHeader/AuthHeader.tsx');
 const { PorchForm } = await import('../components/PorchForm/PorchForm.tsx');
 const { HeatmapGrid } = await import('../components/HeatmapGrid/HeatmapGrid.tsx');
 const { ChallengeToday } = await import('../components/ChallengeToday/ChallengeToday.tsx');
 const { ChallengeTaskEditor } = await import('../components/ChallengeTaskEditor/ChallengeTaskEditor.tsx');
 const { ChallengeControls } = await import('../app/dashboard/challenges/[id]/ChallengeControls.tsx');
 const { default: ChallengePage } = await import('../app/dashboard/challenges/[id]/page.tsx');
+
+test('authentication pages provide a visible link back to the public homepage', () => {
+	const html = renderToStaticMarkup(React.createElement(AuthHeader, { title: 'Welcome back', subtitle: 'Continue learning' }));
+	assert.match(html, /<a href="\/"[^>]*>[\s\S]*?Back to home<\/a>/);
+});
 
 test('academy navigation links to available routes and identifies the current page', () => {
 	const html = renderToStaticMarkup(React.createElement(Sidebar, { userEmail: 'user@example.test' }));
