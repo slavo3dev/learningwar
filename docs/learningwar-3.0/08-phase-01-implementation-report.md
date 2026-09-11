@@ -14,6 +14,7 @@
 - Added a date-selected challenge schedule to the existing calendar and a challenge section to Today. Porch activity and its heatmap remain separate.
 - Creation and routine scheduling are separate transactions. A scheduling failure is reported and can be retried; schedule generation uses idempotent operations in windows of at most 366 days. Longer challenges require subsequent manual generation.
 - Removed the application availability switch: authenticated navigation, Today, calendar, routes, and server actions now use the Challenge Engine unconditionally. Authorization and ownership remain enforced independently.
+- Simplified challenge controls: the current status is shown separately from an unselected status-change menu, upcoming tasks are grouped by challenge day, and eligible tasks have a direct completion action. Other task changes remain available under task options. The schedule control explains that it creates occurrences from existing routines rather than AI-generated plans, and goal-unit guidance now includes examples.
 
 ## Not completed
 

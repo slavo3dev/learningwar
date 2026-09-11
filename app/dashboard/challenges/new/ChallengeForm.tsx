@@ -40,7 +40,11 @@ export function ChallengeForm({ initialDate }: { initialDate: string }) {
 		const result = challengeCreationSchema.safeParse({ idempotencyKey: crypto.randomUUID(), payload });
 		if (!result.success) {
 			const issue = result.error.issues[0];
-			setError(`${issue.path.slice(1).join(' → ') || 'Challenge'}: ${issue.message}`);
+			const path = issue.path.slice(1);
+			const label = path[0] === 'goals' && typeof path[1] === 'number'
+				? `Goal ${path[1] + 1}${path[2] ? ` · ${String(path[2]).replace('_', ' ')}` : ''}`
+				: path.join(' → ') || 'Challenge';
+			setError(`${label}: ${issue.message}`);
 			return;
 		}
 		setError('');
@@ -113,7 +117,7 @@ export function ChallengeForm({ initialDate }: { initialDate: string }) {
 				{payload.goals.map((goal, index) => <fieldset className='academy-form-group' key={index}><legend>Goal {index + 1}</legend>
 					<label className={field}>Name<input value={goal.name} onChange={(e) => setPayload({ ...payload, goals: payload.goals.map((g, i) => i === index ? { ...g, name: e.target.value } : g) })} /></label>
 					<label className={field}>Target<input type='number' step='any' value={goal.target_value} onChange={(e) => setPayload({ ...payload, goals: payload.goals.map((g, i) => i === index ? { ...g, target_value: Number(e.target.value) } : g) })} /></label>
-					<label className={field}>Unit<input value={goal.unit} onChange={(e) => setPayload({ ...payload, goals: payload.goals.map((g, i) => i === index ? { ...g, unit: e.target.value } : g) })} /></label>
+					<label className={field}>Unit <span>(what you are measuring, such as books or hours)</span><input value={goal.unit} onChange={(e) => setPayload({ ...payload, goals: payload.goals.map((g, i) => i === index ? { ...g, unit: e.target.value } : g) })} /></label>
 					<button type='button' className='academy-button-secondary' onClick={() => setPayload({ ...payload, goals: payload.goals.filter((_, i) => i !== index) })}>Remove goal {index + 1}</button>
 				</fieldset>)}
 				<button type='button' className='academy-button-secondary' onClick={() => setPayload({ ...payload, goals: [...payload.goals, { name: '', target_value: 1, unit: '' }] })}>Add goal</button>

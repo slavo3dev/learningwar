@@ -61,3 +61,11 @@ test("task generation requires a valid bounded window", () => {
   assert.equal(challengeGenerationSchema.safeParse({ ...input, endDate: "2025-01-01" }).success, false);
   assert.equal(challengeGenerationSchema.safeParse({ ...input, endDate: "2023-12-31" }).success, false);
 });
+
+test("an empty goal unit explains what to enter", () => {
+  const result = challengeCreationSchema.safeParse({
+    ...input, payload: { ...input.payload, goals: [{ name: "Books", target_value: 2, unit: " " }] },
+  });
+  assert.equal(result.success, false);
+  assert.match(result.error.issues[0].message, /unit, such as books or hours/i);
+});

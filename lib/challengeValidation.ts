@@ -30,7 +30,7 @@ export const challengeCreationSchema = z.object({
     duration_days: z.number().int().min(1).max(3652059),
     timezone: timeZone,
     goals: z.array(z.object({
-      name, target_value: z.number().finite(), unit: z.string().trim().min(1).max(100),
+      name, target_value: z.number().finite(), unit: z.string().trim().min(1, "Enter a unit, such as books or hours.").max(100),
     })).max(100),
     milestones: z.array(z.object({
       name, milestone_date: date, notes,

@@ -43,7 +43,7 @@ export async function ChallengeCalendar({ requestedDate }: { requestedDate?: str
 			{tasks.length ? tasks.map((task) => {
 				const challenge = byId.get(task.challenge_id);
 				if (!challenge) return null;
-				return <div key={task.id}>
+				return <div key={`${task.id}:${task.updated_at}`}>
 					<Link className='academy-text-link' href={`/dashboard/challenges/${challenge.id}`}>{challenge.name} · {challenge.timezone}</Link>
 					<ChallengeTaskEditor task={task} startDate={challenge.start_date} endDate={challengeEndDate(challenge.start_date, challenge.duration_days)} actionable={['scheduled', 'active', 'paused'].includes(challenge.status)} />
 				</div>;

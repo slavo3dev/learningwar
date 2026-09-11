@@ -26,7 +26,7 @@ export async function ChallengeToday() {
 		{details.map(({ challenge, summary, todayTasks: items }) => <div key={challenge.id} className='academy-form-group'>
 			<Link className='academy-text-link' href={`/dashboard/challenges/${challenge.id}`}>{challenge.name} · {challenge.status}</Link>
 			<p>{summary.today} · {challenge.timezone} · elapsed {summary.elapsed}/{challenge.duration_days} days · adherence {summary.metrics.adherence === null ? 'not available' : `${Math.round(summary.metrics.adherence * 100)}%`} of generated required tasks due</p>
-			{items.length ? items.map((task) => <ChallengeTaskEditor key={task.id} task={task} startDate={challenge.start_date} endDate={summary.endDate} actionable />) : <p>No generated tasks today.</p>}
+			{items.length ? items.map((task) => <ChallengeTaskEditor key={`${task.id}:${task.updated_at}`} task={task} startDate={challenge.start_date} endDate={summary.endDate} actionable />) : <p>No generated tasks today.</p>}
 		</div>)}
 	</section>;
 }
