@@ -19,6 +19,7 @@ import {
 } from '@/lib/prepConstants';
 import { DIFFICULTY_META, type SessionDifficulty } from '@/lib/quizConstants';
 import type { PrepSession } from '@/types/database';
+import { trackApplicationEvent } from '@/lib/marketingAnalytics';
 
 type Stage = 'setup' | 'qa' | 'guide' | 'results';
 
@@ -68,6 +69,7 @@ export function PrepRunner({
 	secondsLeftRef.current = secondsLeft;
 	const sessionIdRef = useRef(sessionId);
 	sessionIdRef.current = sessionId;
+	const reportedCompletion = useRef<string | null>(null);
 
 	// Countdown ticker — runs once a second while actively answering.
 	useEffect(() => {
@@ -149,6 +151,11 @@ export function PrepRunner({
 				setError(result.error ?? 'Something went wrong');
 				return;
 			}
+			trackApplicationEvent({ event: 'prep_session_started' });
+			if (reportedCompletion.current !== sessionId) {
+				reportedCompletion.current = sessionId;
+				trackApplicationEvent({ event: 'prep_session_completed' });
+			}
 			setGuide(result.guide);
 			router.refresh();
 			setStage('guide');
@@ -169,6 +176,7 @@ export function PrepRunner({
 			setError(result.error ?? 'Something went wrong');
 			return;
 		}
+		trackApplicationEvent({ event: 'prep_session_started' });
 		setQuestions(result.questions);
 		setAnswers({});
 		setCurrentIndex(0);
@@ -204,6 +212,7 @@ export function PrepRunner({
 			setError(result.error);
 			return;
 		}
+		trackApplicationEvent({ event: 'prep_session_completed' });
 		setResults(result.results ?? []);
 		setOverallScore(result.overallScore ?? 0);
 		router.refresh();

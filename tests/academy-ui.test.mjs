@@ -15,6 +15,7 @@ const modules = {
 	'next/navigation': `export function usePathname() { return '/dashboard/porch'; } export function useRouter() { return {}; } export function notFound() { throw new Error('Not found'); }`,
 	'@/lib/supabase/client': `export function createBrowserSupabaseClient() { throw new Error('Unexpected client creation'); }`,
 	'@/app/dashboard/porch-actions': `export async function createPost() { throw new Error('Unexpected submission'); }`,
+	'@/lib/marketingAnalytics': `export function trackApplicationEvent() {} export function sanitizeAnalyticsPath(path) { return path; }`,
 	'@/app/dashboard/challenges/actions': `export async function recordChallengeTask() { throw new Error('Unexpected submission'); }`,
 	'challenge-controls-actions': `export async function generateChallengeSchedule() { throw new Error('Unexpected submission'); } export async function setChallengeStatus() { throw new Error('Unexpected submission'); }`,
 	'@/components/AcademyMark/AcademyMark': `import React from '${reactUrl}'; export function AcademyMark() { return React.createElement('svg', { 'aria-hidden': true }); }`,

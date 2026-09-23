@@ -7,7 +7,7 @@
 - Challenge creation and task interfaces require authentication and the compatible challenge database schema; the broader Phase 01 feature remains incomplete.
 - The profile schema has no existing appearance preference. The sibling `learningwar-habit` project has six environment definitions in `packages/environments`; its identifiers and token model are relevant prior art, but its palette descriptions do not all match the new brief.
 - The Athenian Marble palette is the current default. Additional environments are not implemented or contrast-verified.
-- The app has no implemented checkout or subscription flow. Google Tag Manager is limited to the public homepage and signup page after analytics opt-in; its GA4 configuration is managed separately.
+- The app has no implemented checkout or subscription flow. Google Tag Manager remains limited to the public homepage and signup page after analytics opt-in. Dashboard analytics hooks are inactive pending the privacy review and renewed consent described in the homepage audit.
 
 The first increment introduces an Athenian-inspired shell, responsive navigation and a Today page with links to real features and the existing heatmap. Daily Porch now lives at `/dashboard/porch`; the existing `/dashboard` route remains the signed-in landing page. Porch mutations invalidate the dashboard layout and its pages. New reflections default to private, while existing posts retain their visibility. The homepage links to the Slavo.io blog and labels the $99/month membership as planned because checkout is not implemented.
 

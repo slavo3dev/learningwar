@@ -2,6 +2,7 @@
 
 import { useRef, useState, useTransition } from 'react';
 import { createPost } from '@/app/dashboard/porch-actions';
+import { trackApplicationEvent } from '@/lib/marketingAnalytics';
 
 const MOODS = [
 	{ value: 1, emoji: '😓', label: 'Rough' },
@@ -23,6 +24,7 @@ export function PorchForm({ onSuccess }: { onSuccess?: () => void }) {
 				setError(result.error);
 				return;
 			}
+			trackApplicationEvent({ event: 'porch_post_saved' });
 			formRef.current?.reset();
 			onSuccess?.();
 		});

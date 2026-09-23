@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
 	BookOpenCheck,
 	CalendarDays,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 import { AcademyMark } from '@/components/AcademyMark/AcademyMark';
+import { sanitizeAnalyticsPath, trackApplicationEvent } from '@/lib/marketingAnalytics';
 
 const groups = [
 	{
@@ -63,7 +64,15 @@ export function Sidebar({ userEmail }: { userEmail: string }) {
 	const pathname = usePathname();
 	const router = useRouter();
 	const drawerRef = useRef<HTMLDialogElement>(null);
+	const lastPage = useRef<string | null>(null);
 	const [signOutError, setSignOutError] = useState('');
+
+	useEffect(() => {
+		if (pathname === lastPage.current) return;
+		lastPage.current = pathname;
+		const pagePath = sanitizeAnalyticsPath(pathname);
+		if (pagePath) trackApplicationEvent({ event: 'application_page_view', page_path: pagePath });
+	}, [pathname]);
 
 	async function handleSignOut() {
 		setSignOutError('');
@@ -89,7 +98,10 @@ export function Sidebar({ userEmail }: { userEmail: string }) {
 								key={href}
 								href={href}
 								aria-current={isActive(pathname, href) ? 'page' : undefined}
-								onClick={closeDrawer ? () => drawerRef.current?.close() : undefined}
+								onClick={() => {
+									trackApplicationEvent({ event: 'navigation_click', destination: href });
+									if (closeDrawer) drawerRef.current?.close();
+								}}
 								className='academy-nav-link'>
 								<Icon size={19} aria-hidden='true' />
 								{label}
@@ -126,7 +138,7 @@ export function Sidebar({ userEmail }: { userEmail: string }) {
 
 			<nav aria-label='Mobile navigation' className='academy-mobile-nav'>
 				{mobileItems.map(({ label, href, icon: Icon }) => (
-					<Link key={href} href={href} aria-current={isActive(pathname, href) ? 'page' : undefined}>
+					<Link key={href} href={href} aria-current={isActive(pathname, href) ? 'page' : undefined} onClick={() => trackApplicationEvent({ event: 'navigation_click', destination: href })}>
 						<Icon size={20} aria-hidden='true' />
 						<span>{label === 'Knowledge Check' ? 'Learn' : label === 'Daily Porch' ? 'Porch' : label}</span>
 					</Link>

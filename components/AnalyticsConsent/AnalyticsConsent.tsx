@@ -79,6 +79,7 @@ export function AnalyticsConsent() {
 					<p className='mt-2 text-sm'>
 						With your permission, Google Analytics helps us understand visits and signups on our public pages.
 						Analytics is off unless you accept. You can change your choice later.
+						Analytics on signed-in pages is not enabled; we will ask again before enabling it.
 					</p>
 					{(saveError || consent === 'unavailable') && (
 						<p role='alert' className='mt-2 text-sm'>

@@ -16,7 +16,7 @@ registerHooks({
 });
 
 const { getAnalyticsConsent, saveAnalyticsConsent } = await import('../lib/analyticsConsent.ts');
-const { trackMarketingEvent } = await import('../lib/marketingAnalytics.ts');
+const { trackMarketingEvent, trackApplicationEvent, sanitizeAnalyticsPath } = await import('../lib/marketingAnalytics.ts');
 
 function browser(pathname = '/') {
 	const values = new Map();
@@ -73,6 +73,25 @@ test('unavailable storage is reported and cannot grant consent', () => {
 	} finally {
 		console.error = originalError;
 	}
+});
+
+test('private application events remain blocked even with consent and a data layer', () => {
+	const page = browser('/dashboard/challenges/private-id');
+	saveAnalyticsConsent('granted');
+	page.dataLayer = [];
+	trackApplicationEvent({ event: 'challenge_created' });
+	trackApplicationEvent({ event: 'application_page_view', page_path: '/dashboard/challenges/[id]' });
+	assert.deepEqual(page.dataLayer, []);
+});
+
+test('page paths use known route patterns and strip query strings and fragments', () => {
+	assert.equal(sanitizeAnalyticsPath('/dashboard/calendar?email=private#section'), '/dashboard/calendar');
+	assert.equal(sanitizeAnalyticsPath('/dashboard/challenges/new'), '/dashboard/challenges/new');
+	assert.equal(sanitizeAnalyticsPath('/dashboard/challenges/secret-id?token=secret'), '/dashboard/challenges/[id]');
+	assert.equal(sanitizeAnalyticsPath('/dashboard/inbox/secret-id'), '/dashboard/inbox/[studentId]');
+	assert.equal(sanitizeAnalyticsPath('/dashboard/challenges/secret-id/unknown'), null);
+	assert.equal(sanitizeAnalyticsPath('/auth/callback?token=secret'), null);
+	assert.equal(sanitizeAnalyticsPath('/unknown/private'), null);
 });
 
 test('the service worker does not cache third-party analytics scripts', async () => {

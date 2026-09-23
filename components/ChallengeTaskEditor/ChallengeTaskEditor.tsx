@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { z } from 'zod';
 import { recordChallengeTask } from '@/app/dashboard/challenges/actions';
 import type { Tables } from '@/types/challenge-database';
+import { trackApplicationEvent } from '@/lib/marketingAnalytics';
 
 const statuses = ['pending', 'completed', 'partial', 'skipped', 'rescheduled', 'planned_rest'] as const;
 const statusSchema = z.enum(statuses);
@@ -23,6 +24,7 @@ export function ChallengeTaskEditor({ task, startDate, endDate, actionable }: {
 	const [pending, startTransition] = useTransition();
 	const running = useRef(false);
 	const request = useRef<{ payload: string; key: string } | null>(null);
+	const reported = useRef<string | null>(null);
 	const hasChanges = status !== task.status ||
 		(status === 'rescheduled' && assignedDate !== task.assigned_date) ||
 		actualMinutes !== (task.actual_minutes === null ? '' : String(task.actual_minutes));
@@ -46,6 +48,10 @@ export function ChallengeTaskEditor({ task, startDate, endDate, actionable }: {
 				if (result.error) {
 					setError(result.error);
 					return;
+				}
+				if (selectedStatus === 'completed' && task.status !== 'completed' && reported.current !== key) {
+					reported.current = key;
+					trackApplicationEvent({ event: 'challenge_task_completed' });
 				}
 				router.refresh();
 			} catch {

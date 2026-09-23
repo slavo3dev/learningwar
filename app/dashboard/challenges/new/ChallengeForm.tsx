@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { z } from 'zod';
 import { addCalendarDays, challengeEndDate } from '@/lib/challengeDomain';
 import { challengeCreationSchema } from '@/lib/challengeValidation';
+import { trackApplicationEvent } from '@/lib/marketingAnalytics';
 import { createChallenge, generateChallengeSchedule } from '../actions';
 
 type Payload = z.infer<typeof challengeCreationSchema>['payload'];
@@ -67,6 +68,7 @@ export function ChallengeForm({ initialDate }: { initialDate: string }) {
 					setError(result.error ?? 'Could not create the challenge.');
 					return;
 				}
+				if (createdId !== result.challengeId) trackApplicationEvent({ event: 'challenge_created' });
 				setCreatedId(result.challengeId);
 				const generationEnd = payload.duration_days <= 366
 					? endDate : addCalendarDays(payload.start_date, 365);

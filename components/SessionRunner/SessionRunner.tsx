@@ -13,6 +13,7 @@ import {
 	type SessionDifficulty,
 } from '@/lib/quizConstants';
 import type { Session } from '@/types/database';
+import { trackApplicationEvent } from '@/lib/marketingAnalytics';
 
 type Stage = 'setup' | 'quiz' | 'results';
 
@@ -58,6 +59,7 @@ export function SessionRunner({
 	secondsLeftRef.current = secondsLeft;
 	const sessionIdRef = useRef(sessionId);
 	sessionIdRef.current = sessionId;
+	const reportedCompletion = useRef<string | null>(null);
 	const questionsRef = useRef(questions);
 	questionsRef.current = questions;
 	const topicRef = useRef(topic);
@@ -145,6 +147,7 @@ export function SessionRunner({
 			setError(result.error ?? 'Something went wrong');
 			return;
 		}
+		trackApplicationEvent({ event: 'knowledge_check_started' });
 		setQuestions(result.questions);
 		setAnswers({});
 		setCurrentIndex(0);
@@ -169,6 +172,7 @@ export function SessionRunner({
 
 	async function handleSubmit() {
 		if (!sessionIdRef.current) return;
+		const submittedSessionId = sessionIdRef.current;
 		setIsLoading(true);
 		const result = await submitSession({
 			sessionId: sessionIdRef.current,
@@ -181,6 +185,10 @@ export function SessionRunner({
 		if (result.error) {
 			setError(result.error);
 			return;
+		}
+		if (reportedCompletion.current !== submittedSessionId) {
+			reportedCompletion.current = submittedSessionId;
+			trackApplicationEvent({ event: 'knowledge_check_completed' });
 		}
 		setScore(result.score ?? 0);
 		setResults(result.results ?? []);
