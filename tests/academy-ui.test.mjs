@@ -10,6 +10,7 @@ import typescript from 'typescript';
 const reactUrl = pathToFileURL(resolve('node_modules/react/index.js')).href;
 const challengeDomainUrl = pathToFileURL(resolve('lib/challengeDomain.ts')).href;
 const documentLinkUrl = pathToFileURL(resolve('components/DocumentLink/DocumentLink.tsx')).href;
+const academyEnvironmentsUrl = pathToFileURL(resolve('lib/academyEnvironments.ts')).href;
 const modules = {
 	'next/link': `import React from '${reactUrl}'; export default function Link({ href, children, ...props }) { return React.createElement('a', { href, ...props }, children); }`,
 	'next/image': `import React from '${reactUrl}'; export default function Image(props) { return React.createElement('img', props); }`,
@@ -21,6 +22,8 @@ const modules = {
 	'challenge-controls-actions': `export async function generateChallengeSchedule() { throw new Error('Unexpected submission'); } export async function setChallengeStatus() { throw new Error('Unexpected submission'); }`,
 	'@/components/AcademyMark/AcademyMark': `import React from '${reactUrl}'; export function AcademyMark() { return React.createElement('svg', { 'aria-hidden': true }); }`,
 	'@/components/DocumentLink/DocumentLink': `export { DocumentLink } from '${documentLinkUrl}';`,
+	'@/lib/academyEnvironments': `export * from '${academyEnvironmentsUrl}';`,
+	'@/app/dashboard/settings/actions': `export async function saveAcademyEnvironment() { throw new Error('Unexpected submission'); }`,
 	'@/lib/challengeRead': `export async function readChallenges() { return globalThis.testChallenges; } export async function challengeReader() { return globalThis.testChallengeReader; } export async function readChallengeTasks() { return globalThis.testChallengeTasks; } export function challengeSummary() { return globalThis.testChallengeSummary; }`,
 	'@/lib/challengeDomain': `export { addCalendarDays, elapsedChallengeDays } from '${challengeDomainUrl}';`,
 	'@/components/ChallengeTaskEditor/ChallengeTaskEditor': `import React from '${reactUrl}'; export function ChallengeTaskEditor({ task }) { return React.createElement('div', null, task.name); }`,
@@ -54,6 +57,7 @@ registerHooks({
 
 const { Sidebar } = await import('../components/Sidebar/Sidebar.tsx');
 const { AuthHeader } = await import('../components/AuthHeader/AuthHeader.tsx');
+const { AcademyEnvironment, AcademyEnvironmentPicker } = await import('../components/AcademyEnvironment/AcademyEnvironment.tsx');
 const { PorchForm } = await import('../components/PorchForm/PorchForm.tsx');
 const { HeatmapGrid } = await import('../components/HeatmapGrid/HeatmapGrid.tsx');
 const { ChallengeToday } = await import('../components/ChallengeToday/ChallengeToday.tsx');
@@ -64,6 +68,17 @@ const { default: ChallengePage } = await import('../app/dashboard/challenges/[id
 test('authentication pages provide a visible link back to the public homepage', () => {
 	const html = renderToStaticMarkup(React.createElement(AuthHeader, { title: 'Welcome back', subtitle: 'Continue learning' }));
 	assert.match(html, /<a href="\/"[^>]*>[\s\S]*?Back to home<\/a>/);
+});
+
+test('appearance picker shows the selected environment and disables unfinished themes', () => {
+	const html = renderToStaticMarkup(React.createElement(AcademyEnvironment, { initial: 'aegean-academy' },
+		React.createElement(AcademyEnvironmentPicker)));
+	assert.match(html, /data-academy-environment="aegean-academy"/);
+	assert.match(html, /name="academy-environment"[^>]*checked=""[^>]*value="aegean-academy"/);
+	const spartan = html.match(/<input[^>]*value="spartan-academy"[^>]*>/)?.[0];
+	assert.ok(spartan);
+	assert.match(spartan, /disabled=""/);
+	assert.match(html, /Not yet available/);
 });
 
 test('academy navigation links to available routes and identifies the current page', () => {

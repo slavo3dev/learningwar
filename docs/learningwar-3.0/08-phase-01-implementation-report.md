@@ -1,5 +1,7 @@
 # Phase 01 implementation report
 
+**Current owner-reported status:** The web database and Challenge Engine are live and working. The hosted database and its migration history have not been independently inspected in this session. The deployment and reconciliation observations below describe earlier investigation, not a request to repeat it.
+
 ## Current increment
 
 - Audited the current calendar, heatmap, streaks, profile time-zone handling, migrations, authorization patterns, and historical architecture/security audit.
@@ -20,7 +22,7 @@
 
 Challenge and future routine editing, task-event notes, richer calendar indicators, and the complete requested dashboard and browser coverage remain incomplete. The acceptance criteria are therefore not yet met.
 
-No production migration was run and no deployment was performed. The proposed migration must not be applied to production as a completed Phase 01 release. `types/database.ts` is intentionally unchanged: the generated `types/challenge-database.ts` describes only the isolated challenge schema, not the full existing application database.
+No production migration or deployment was performed by the assistant during the Phase 01 work. The owner now reports that the web Challenge Engine is live; do not rerun its foundation migrations against the installed schema. `types/database.ts` is intentionally unchanged: the generated `types/challenge-database.ts` describes only the isolated challenge schema, not the full existing application database.
 
 ## Verification
 
@@ -50,7 +52,7 @@ The authenticated dashboard, calendar, and challenge routes now require the chal
 
 The separate local `learningwar-ai` Supabase instance has an incompatible pre-existing `public.challenges` catalogue table and neither challenge migration recorded. It was not modified. The isolated `supabase-challenge-qa` instance has the challenge tables and RPCs for local verification. Hosted schema compatibility remains unverified.
 
-## Phase 01.6 reconciliation investigation
+## Historical Phase 01.6 reconciliation investigation
 
 The running local `learningwar-ai` database is not a copy of this web application's schema. Its recorded migrations match the sibling `learningwar-habit` project. Its `challenges` table is a published curriculum catalogue: `curriculums` and `enrollments` reference it, the mobile database store queries it, and it currently contains three catalogue rows. It must not be replaced with personal challenges.
 

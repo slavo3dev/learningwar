@@ -18,7 +18,7 @@ const knownRoutes = new Set([
 	'/', '/auth/sign-in', '/auth/sign-up', '/auth/forgot-password',
 	'/dashboard', '/dashboard/challenges', '/dashboard/challenges/new',
 	'/dashboard/calendar', '/dashboard/sessions', '/dashboard/prep',
-	'/dashboard/porch', '/dashboard/inbox', '/dashboard/profile',
+	'/dashboard/porch', '/dashboard/inbox', '/dashboard/profile', '/dashboard/settings',
 	'/dashboard/admin',
 ]);
 

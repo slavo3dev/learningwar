@@ -12,6 +12,7 @@ import {
 	Menu,
 	MessageCircle,
 	MessagesSquare,
+	Palette,
 	Swords,
 	UserRound,
 	X,
@@ -45,7 +46,10 @@ const groups = [
 	},
 	{
 		label: 'Account',
-		items: [{ label: 'Profile', href: '/dashboard/profile', icon: UserRound }],
+		items: [
+			{ label: 'Profile', href: '/dashboard/profile', icon: UserRound },
+			{ label: 'Appearance', href: '/dashboard/settings', icon: Palette },
+		],
 	},
 ];
 

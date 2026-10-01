@@ -86,6 +86,7 @@ test('private application events remain blocked even with consent and a data lay
 
 test('page paths use known route patterns and strip query strings and fragments', () => {
 	assert.equal(sanitizeAnalyticsPath('/dashboard/calendar?email=private#section'), '/dashboard/calendar');
+	assert.equal(sanitizeAnalyticsPath('/dashboard/settings'), '/dashboard/settings');
 	assert.equal(sanitizeAnalyticsPath('/dashboard/challenges/new'), '/dashboard/challenges/new');
 	assert.equal(sanitizeAnalyticsPath('/dashboard/challenges/secret-id?token=secret'), '/dashboard/challenges/[id]');
 	assert.equal(sanitizeAnalyticsPath('/dashboard/inbox/secret-id'), '/dashboard/inbox/[studentId]');

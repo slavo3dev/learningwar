@@ -12,7 +12,9 @@
     "test:challenge-db": "sh tests/run-challenge-db-tests.sh",
     "test:challenge-supabase": "node --test tests/challenge-supabase.test.mjs",
     "test:auth-proxy": "node --experimental-test-module-mocks --experimental-strip-types --test tests/auth-proxy.test.mjs",
-    "test:academy-ui": "node --test tests/academy-ui.test.mjs"
+    "test:academy-ui": "node --test tests/academy-ui.test.mjs",
+    "test:academy-environments": "node --experimental-strip-types --test tests/academy-environments.test.mjs",
+    "test:academy-environments-supabase": "node --experimental-strip-types --test tests/academy-environments-supabase.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.79",

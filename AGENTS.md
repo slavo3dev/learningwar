@@ -18,3 +18,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Keep navigation functional and accessible at mobile and desktop sizes; do not expose unfinished features as available.
 - Use semantic theme tokens for new academy components. Do not enable a dark environment until the affected surfaces and controls have been migrated and checked for contrast.
 - Reuse the `--academy-*` tokens and theme-aware Academy mark for first-party branding, surfaces, controls and activity displays; keep semantic status colors distinct and verify contrast.
+- Academy appearance uses validated `academy_environment` user metadata and the shared environment registry. Keep incomplete environments unavailable until their affected surfaces and controls are verified.

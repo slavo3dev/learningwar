@@ -1,6 +1,6 @@
 # LearningWar 3.0 — Phase 01
 
-Phase 01 introduces a Challenge Engine and extends the existing learning calendar. Authenticated users have challenge creation, task-management, Today, and calendar interfaces. The challenge migrations have been tested locally, not applied to a hosted Supabase project; see the implementation report for deployment prerequisites and remaining limitations.
+Phase 01 introduces a Challenge Engine and extends the existing learning calendar. Authenticated users have challenge creation, task-management, Today, and calendar interfaces. The owner reports that the web Challenge Engine is live and working; its hosted schema has not been independently inspected in this session. See the implementation report for historical deployment context and remaining limitations.
 
 1. [Product vision](./01-product-vision.md)
 2. [Challenge Engine design](./02-challenge-engine-design.md)

@@ -1,6 +1,9 @@
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import { createServerSupabaseClient } from '@/lib';
 import { Sidebar } from '@/components/Sidebar/Sidebar';
+import { AcademyEnvironment } from '@/components/AcademyEnvironment/AcademyEnvironment';
+import { defaultAcademyEnvironment, getAvailableAcademyEnvironment } from '@/lib/academyEnvironments';
 import './academy.css';
 
 export default async function DashboardLayout({
@@ -17,12 +20,16 @@ export default async function DashboardLayout({
 		redirect('/auth/sign-in');
 	}
 
+	const initial = getAvailableAcademyEnvironment(user.user_metadata?.academy_environment) ?? defaultAcademyEnvironment;
 	return (
-		<div className='academy-shell'>
+		<AcademyEnvironment initial={initial.id}>
 			<Sidebar userEmail={user.email ?? ''} />
 			<main id='main-content' className='academy-main'>
+				<header className='academy-header'>
+					<Link href='/dashboard/settings'>Appearance settings</Link>
+				</header>
 				{children}
 			</main>
-		</div>
+		</AcademyEnvironment>
 	);
 }
