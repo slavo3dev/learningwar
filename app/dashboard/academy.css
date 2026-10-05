@@ -16,10 +16,15 @@
 	--border: var(--academy-border);
 	--input: var(--academy-border);
 	--ring: var(--academy-focus);
+	--destructive: var(--academy-error);
 	display: flex;
 	min-height: 100dvh;
 	background: var(--academy-background);
 	color: var(--academy-text);
+}
+
+.academy-shell[data-academy-mode='dark'] {
+	color-scheme: dark;
 }
 
 .academy-environment-grid {
@@ -72,8 +77,29 @@
 
 .academy-header {
 	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	justify-content: flex-end;
+	gap: 0 1rem;
 	padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.academy-header-selector {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	font-size: 0.875rem;
+}
+
+.academy-header-selector select {
+	min-height: 44px;
+	max-width: 100%;
+	border: 1px solid var(--academy-border);
+	border-radius: 0.4rem;
+	background: var(--academy-surface);
+	color: var(--academy-text);
+	padding: 0.4rem;
 }
 
 .academy-header a {

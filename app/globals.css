@@ -22,6 +22,7 @@
 	--academy-border: #d8d2c2;
 	--academy-focus: #50563c;
 	--academy-error: #922626;
+	--academy-on-error: #ffffff;
 	--academy-error-surface: #f9e8e5;
 	--academy-error-border: #cf9c96;
 	--academy-success: #28704a;
@@ -157,6 +158,7 @@ body {
 	--color-academy-border: var(--academy-border);
 	--color-academy-focus: var(--academy-focus);
 	--color-academy-error: var(--academy-error);
+	--color-academy-on-error: var(--academy-on-error);
 	--color-academy-error-surface: var(--academy-error-surface);
 	--color-academy-error-border: var(--academy-error-border);
 	--color-academy-success: var(--academy-success);

@@ -70,6 +70,7 @@ export function Sidebar({ userEmail }: { userEmail: string }) {
 	const drawerRef = useRef<HTMLDialogElement>(null);
 	const lastPage = useRef<string | null>(null);
 	const [signOutError, setSignOutError] = useState('');
+	const [drawerOpen, setDrawerOpen] = useState(false);
 
 	useEffect(() => {
 		if (pathname === lastPage.current) return;
@@ -147,12 +148,24 @@ export function Sidebar({ userEmail }: { userEmail: string }) {
 						<span>{label === 'Knowledge Check' ? 'Learn' : label === 'Daily Porch' ? 'Porch' : label}</span>
 					</Link>
 				))}
-				<button type='button' onClick={() => drawerRef.current?.showModal()} aria-haspopup='dialog'>
+				<button type='button' onClick={() => { drawerRef.current?.showModal(); setDrawerOpen(true); }} aria-haspopup='dialog' aria-controls='academy-drawer' aria-expanded={drawerOpen}>
 					<Menu size={20} aria-hidden='true' /><span>More</span>
 				</button>
 			</nav>
 
-			<dialog ref={drawerRef} aria-labelledby='academy-drawer-title' className='academy-drawer'>
+			<dialog
+				id='academy-drawer'
+				ref={drawerRef}
+				aria-labelledby='academy-drawer-title'
+				className='academy-drawer'
+				onKeyDown={(event) => {
+					if (event.key === 'Escape' && !event.defaultPrevented && event.target instanceof Element && event.target.closest('dialog') === event.currentTarget) {
+						event.preventDefault();
+						event.currentTarget.close();
+					}
+				}}
+				onCancel={(event) => { event.preventDefault(); event.currentTarget.close(); }}
+				onClose={() => setDrawerOpen(false)}>
 				<div className='academy-drawer-header'>
 					<div className='flex items-center gap-2'>
 						<AcademyMark size={36} />

@@ -57,7 +57,7 @@ registerHooks({
 
 const { Sidebar } = await import('../components/Sidebar/Sidebar.tsx');
 const { AuthHeader } = await import('../components/AuthHeader/AuthHeader.tsx');
-const { AcademyEnvironment, AcademyEnvironmentPicker } = await import('../components/AcademyEnvironment/AcademyEnvironment.tsx');
+const { AcademyEnvironment, AcademyEnvironmentPicker, AcademyEnvironmentSelector } = await import('../components/AcademyEnvironment/AcademyEnvironment.tsx');
 const { PorchForm } = await import('../components/PorchForm/PorchForm.tsx');
 const { HeatmapGrid } = await import('../components/HeatmapGrid/HeatmapGrid.tsx');
 const { ChallengeToday } = await import('../components/ChallengeToday/ChallengeToday.tsx');
@@ -70,15 +70,23 @@ test('authentication pages provide a visible link back to the public homepage', 
 	assert.match(html, /<a href="\/"[^>]*>[\s\S]*?Back to home<\/a>/);
 });
 
-test('appearance picker shows the selected environment and disables unfinished themes', () => {
+test('appearance picker shows the selected environment and all six choices', () => {
 	const html = renderToStaticMarkup(React.createElement(AcademyEnvironment, { initial: 'aegean-academy' },
 		React.createElement(AcademyEnvironmentPicker)));
 	assert.match(html, /data-academy-environment="aegean-academy"/);
 	assert.match(html, /name="academy-environment"[^>]*checked=""[^>]*value="aegean-academy"/);
 	const spartan = html.match(/<input[^>]*value="spartan-academy"[^>]*>/)?.[0];
 	assert.ok(spartan);
-	assert.match(spartan, /disabled=""/);
-	assert.match(html, /Not yet available/);
+	assert.doesNotMatch(spartan, /disabled=""/);
+	assert.doesNotMatch(html, /Not yet available/);
+	const dark = renderToStaticMarkup(React.createElement(AcademyEnvironment, { initial: 'golden-lion' },
+		React.createElement(AcademyEnvironmentPicker)));
+	assert.match(dark, /data-academy-environment="golden-lion" data-academy-mode="dark"/);
+	assert.match(dark, /name="academy-environment"[^>]*checked=""[^>]*value="golden-lion"/);
+	const header = renderToStaticMarkup(React.createElement(AcademyEnvironment, { initial: 'golden-lion' },
+		React.createElement(AcademyEnvironmentSelector)));
+	assert.match(header, /<label for="academy-header-environment">Academy<\/label>/);
+	assert.match(header, /<option value="golden-lion" selected="">Golden Lion<\/option>/);
 });
 
 test('academy navigation links to available routes and identifies the current page', () => {

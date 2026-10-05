@@ -15,7 +15,12 @@ const EnvironmentContext = createContext<{
 	select: (id: AcademyEnvironmentId) => void;
 	pending: boolean;
 	error: string;
+	portalRoot: HTMLDivElement | null;
 } | null>(null);
+
+export function useAcademyPortal() {
+	return useContext(EnvironmentContext)?.portalRoot;
+}
 
 export function AcademyEnvironment({ initial, children }: {
 	initial: AcademyEnvironmentId;
@@ -23,6 +28,7 @@ export function AcademyEnvironment({ initial, children }: {
 }) {
 	const [selected, setSelected] = useState(initial);
 	const [error, setError] = useState('');
+	const [portalRoot, setPortalRoot] = useState<HTMLDivElement | null>(null);
 	const [pending, startTransition] = useTransition();
 	const router = useRouter();
 	const environment = getAvailableAcademyEnvironment(selected) ?? defaultAcademyEnvironment;
@@ -50,9 +56,10 @@ export function AcademyEnvironment({ initial, children }: {
 	}
 
 	return (
-		<EnvironmentContext.Provider value={{ selected, select, pending, error }}>
-			<div className='academy-shell' style={environment.palette} data-academy-environment={environment.id}>
+		<EnvironmentContext.Provider value={{ selected, select, pending, error, portalRoot }}>
+			<div className='academy-shell' style={environment.palette} data-academy-environment={environment.id} data-academy-mode={environment.appearance}>
 				{children}
+				<div ref={setPortalRoot} />
 			</div>
 		</EnvironmentContext.Provider>
 	);
@@ -74,7 +81,6 @@ export function AcademyEnvironmentPicker() {
 							name='academy-environment'
 							value={environment.id}
 							checked={context.selected === environment.id}
-							disabled={!environment.palette}
 							onChange={() => context.select(environment.id)}
 						/>
 						<span aria-hidden='true' className='academy-environment-preview' style={{ backgroundColor: environment.preview[0], color: environment.preview[1] }}>
@@ -83,7 +89,6 @@ export function AcademyEnvironmentPicker() {
 						<span className='academy-environment-description'>
 							<strong>{environment.name}</strong>
 							<span>{environment.description}</span>
-							{!environment.palette && <span>Not yet available</span>}
 						</span>
 					</label>
 				))}
@@ -91,5 +96,29 @@ export function AcademyEnvironmentPicker() {
 			{context.pending && <p role='status'>Saving appearance…</p>}
 			{context.error && <p role='alert' className='academy-form-error'>{context.error}</p>}
 		</fieldset>
+	);
+}
+
+export function AcademyEnvironmentSelector() {
+	const context = useContext(EnvironmentContext);
+	if (!context) throw new Error('AcademyEnvironmentSelector requires an AcademyEnvironment.');
+
+	return (
+		<div className='academy-header-selector'>
+			<label htmlFor='academy-header-environment'>Academy</label>
+			<select
+				id='academy-header-environment'
+				value={context.selected}
+				disabled={context.pending}
+				onChange={(event) => {
+					const environment = getAvailableAcademyEnvironment(event.target.value);
+					if (environment) context.select(environment.id);
+				}}>
+				{academyEnvironments.map((environment) => (
+					<option key={environment.id} value={environment.id}>{environment.name}</option>
+				))}
+			</select>
+			{context.error && <span role='alert' className='academy-form-error'>{context.error}</span>}
+		</div>
 	);
 }

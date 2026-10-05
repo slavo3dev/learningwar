@@ -6,6 +6,7 @@ import { Dialog as SheetPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
+import { useAcademyPortal } from "@/components/AcademyEnvironment/AcademyEnvironment"
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
@@ -24,9 +25,11 @@ function SheetClose({
 }
 
 function SheetPortal({
+  container,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Portal>) {
-  return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />
+  const academyPortal = useAcademyPortal()
+  return <SheetPrimitive.Portal data-slot="sheet-portal" container={container ?? academyPortal ?? undefined} {...props} />
 }
 
 function SheetOverlay({

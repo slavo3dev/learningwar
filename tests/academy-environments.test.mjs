@@ -35,18 +35,18 @@ function contrast(a, b) {
 	return (values[0] + 0.05) / (values[1] + 0.05);
 }
 
-test('only available environments can be selected', () => {
+test('all six environments can be selected and invalid identifiers are rejected', () => {
 	assert.equal(academyEnvironments.length, 6);
-	assert.equal(getAvailableAcademyEnvironment('athenian-marble')?.name, 'Athenian Marble');
-	assert.equal(getAvailableAcademyEnvironment('spartan-academy'), undefined);
+	for (const environment of academyEnvironments) {
+		assert.equal(getAvailableAcademyEnvironment(environment.id)?.name, environment.name);
+	}
 	assert.equal(getAvailableAcademyEnvironment('unrecognized'), undefined);
 });
 
 test('available palettes meet normal-text contrast on their main surfaces', () => {
 	for (const { id, palette } of academyEnvironments) {
-		if (!palette) continue;
 		for (const surface of ['--academy-background', '--academy-surface', '--academy-surface-muted', '--academy-sidebar']) {
-			for (const foreground of ['--academy-text', '--academy-muted', '--academy-accent']) {
+			for (const foreground of ['--academy-text', '--academy-muted', '--academy-accent', '--academy-error', '--academy-success', '--academy-warning']) {
 				assert.ok(contrast(palette[foreground], palette[surface]) >= 4.5, `${id}: ${foreground} on ${surface}`);
 			}
 			assert.ok(contrast(palette['--academy-focus'], palette[surface]) >= 3, `${id}: focus on ${surface}`);
@@ -54,6 +54,13 @@ test('available palettes meet normal-text contrast on their main surfaces', () =
 		for (const button of ['--academy-accent', '--academy-accent-hover']) {
 			assert.ok(contrast(palette['--academy-on-accent'], palette[button]) >= 4.5, `${id}: button text on ${button}`);
 		}
+		for (const status of ['error', 'success', 'warning']) {
+			assert.ok(contrast(palette[`--academy-${status}`], palette[`--academy-${status}-surface`]) >= 4.5, `${id}: ${status} on status surface`);
+			for (const foreground of ['text', 'muted']) {
+				assert.ok(contrast(palette[`--academy-${foreground}`], palette[`--academy-${status}-surface`]) >= 4.5, `${id}: ${foreground} on ${status} surface`);
+			}
+		}
+		assert.ok(contrast(palette['--academy-on-error'], palette['--academy-error']) >= 4.5, `${id}: error button text`);
 	}
 });
 
@@ -64,7 +71,7 @@ test('appearance changes require an available environment and a signed-in user',
 		updateUser: async () => { updates++; return { error: null }; },
 	} };
 	globalThis.testRevalidate = () => {};
-	assert.match((await saveAcademyEnvironment('spartan-academy')).error, /available/);
+	assert.match((await saveAcademyEnvironment('not-a-theme')).error, /available/);
 	assert.match((await saveAcademyEnvironment('aegean-academy')).error, /sign in/);
 	assert.equal(updates, 0);
 });

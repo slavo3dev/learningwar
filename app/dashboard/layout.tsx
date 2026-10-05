@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { createServerSupabaseClient } from '@/lib';
 import { Sidebar } from '@/components/Sidebar/Sidebar';
-import { AcademyEnvironment } from '@/components/AcademyEnvironment/AcademyEnvironment';
+import { AcademyEnvironment, AcademyEnvironmentSelector } from '@/components/AcademyEnvironment/AcademyEnvironment';
 import { defaultAcademyEnvironment, getAvailableAcademyEnvironment } from '@/lib/academyEnvironments';
 import './academy.css';
 
@@ -26,6 +26,7 @@ export default async function DashboardLayout({
 			<Sidebar userEmail={user.email ?? ''} />
 			<main id='main-content' className='academy-main'>
 				<header className='academy-header'>
+					<AcademyEnvironmentSelector />
 					<Link href='/dashboard/settings'>Appearance settings</Link>
 				</header>
 				{children}

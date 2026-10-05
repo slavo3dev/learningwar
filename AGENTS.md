@@ -16,6 +16,6 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 - Follow `docs/learningwar-3.0/09-academy-design-system.md` when changing the authenticated application design.
 - Keep navigation functional and accessible at mobile and desktop sizes; do not expose unfinished features as available.
-- Use semantic theme tokens for new academy components. Do not enable a dark environment until the affected surfaces and controls have been migrated and checked for contrast.
+- Use semantic theme tokens for all authenticated Academy surfaces, controls, status indicators and activity displays. Check contrast and verify affected surfaces before enabling or changing an environment.
 - Reuse the `--academy-*` tokens and theme-aware Academy mark for first-party branding, surfaces, controls and activity displays; keep semantic status colors distinct and verify contrast.
-- Academy appearance uses validated `academy_environment` user metadata and the shared environment registry. Keep incomplete environments unavailable until their affected surfaces and controls are verified.
+- Academy appearance uses validated `academy_environment` user metadata and the shared environment registry. Portals rendered from the authenticated application must inherit the selected Academy environment; public and authentication pages retain the default branding.

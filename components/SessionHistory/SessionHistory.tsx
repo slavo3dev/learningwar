@@ -130,7 +130,7 @@ export function SessionHistory({
 										<button
 											onClick={() => handleDelete(s.id)}
 											disabled={isPending}
-											className='rounded-md bg-academy-error px-2 py-1 text-xs font-semibold text-academy-on-accent disabled:opacity-50'>
+											className='rounded-md bg-academy-error px-2 py-1 text-xs font-semibold text-academy-on-error disabled:opacity-50'>
 											{isPending ? '…' : 'Yes'}
 										</button>
 										<button
