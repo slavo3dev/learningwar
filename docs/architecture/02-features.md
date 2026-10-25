@@ -77,11 +77,33 @@ Defined in `lib/quizConstants.ts`:
 | `app/dashboard/sessions/session-actions.ts` | `startSession`, `saveSessionProgress`, `getInProgressSession`, `abandonSession`, `submitSession`, `getSessionHistory`, `deleteSession` |
 | `lib/anthropic.ts` | `generateQuizQuestions()` (claude-sonnet-5), `gradeOpenEnded()` (claude-haiku-4-5) |
 | `components/SessionRunner/` | Full interactive quiz UI (client component) |
-| `components/SessionHistory/` | List of completed sessions |
+| `components/SessionHistory/` | Expandable history of completed sessions, with per-session deletion |
 
 ### AI Models Used
 - Question generation: `claude-sonnet-5` (higher quality, more expensive)
 - Answer grading: `claude-haiku-4-5-20251001` (faster, cheaper — per-answer calls)
+
+### Session History
+Session History lets users revisit the results of their completed Knowledge Check quizzes. It appears beside the quiz runner on `/dashboard/sessions` and is limited to the **20 most recent completed sessions** for the signed-in user; entries are ordered newest first. It is a fixed recent-history list, not a paginated archive.
+
+#### Loading and access
+The `/dashboard/sessions` server page loads recent porch topics, the user's session history, and any in-progress quiz in parallel. `getSessionHistory()` requires an authenticated user and selects only that user's rows with `status = 'completed'`, returning the topic, score, difficulty, result details, completion timestamp, and creation timestamp. The query sorts by `created_at` descending and limits the result to 20. In-progress quizzes are handled separately by `getInProgressSession()` and do not appear in this history list.
+
+#### List entries and result details
+Each collapsed entry shows:
+- The quiz topic.
+- The session creation date, formatted for the user's browser locale.
+- A difficulty label when the stored difficulty has matching metadata.
+- The score as a percentage badge: green for scores of 70% or above, amber for lower scores.
+
+Selecting an entry expands or collapses its result details. The expanded view lists the questions in order and shows the user's submitted answer. A correct answer is styled green and an incorrect one red. For incorrect multiple-choice answers, the correct option is included; open-ended answers can include AI grading feedback. A missing answer is displayed as `(none)`. Result content is read from the session's `details.results`, which is written when `submitSession()` completes the quiz.
+
+#### Deleting a history entry
+Each entry has a delete control that first asks for confirmation. Confirming calls `deleteSession()`; the server action requires an authenticated user and scopes the database delete to the session ID and current user's ID. While the request is pending, the confirmation controls are disabled and the delete button indicates progress.
+
+On success, the component hides the deleted row in local UI state and closes its confirmation prompt. If the deleted row was expanded, it also collapses it. If deletion fails, the row remains visible and the returned error is shown above the list so the user can retry. Canceling confirmation leaves the session unchanged.
+
+If the user has no completed sessions—or the history query returns no rows—the component shows an empty-state message instead of the list.
 
 ---
 
@@ -222,8 +244,8 @@ Each student has a "wall" of messages (`mentor_messages`) — threaded (via `par
 - `AuthHero` — hero panel with warrior image (desktop only)
 - `SignInForm`, `SignUpForm`, `ForgotPasswordForm` — form client components
 
-### Middleware
-`middleware.ts` runs `updateSession()` on every request (except static assets, service worker, icons, images). This refreshes the Supabase session token in the cookie so it doesn't expire mid-visit.
+### Proxy
+`proxy.ts` runs `updateSession()` on every matched request (except static assets, service worker, icons, images). It refreshes the Supabase session token in the cookie and leaves `/` publicly accessible while protected dashboard routes require authentication.
 
 ---
 

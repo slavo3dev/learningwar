@@ -24,3 +24,7 @@ Broader product context lives in `internal-docs/`:
 - `learningwar_complete_PRD.md` — full product requirements document
 - `learningwar_market_analysis.md` — market positioning
 - `learningwar_migration.sql` — supplemental SQL reference
+
+## Homepage Redesign
+
+- [`homepage-2.0-audit.md`](./homepage-2.0-audit.md) — current-state audit and homepage redesign scope

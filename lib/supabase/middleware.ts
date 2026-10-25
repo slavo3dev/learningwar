@@ -38,7 +38,8 @@ export async function updateSession(request: NextRequest) {
     "/auth/forgot-password",
     "/auth/callback",
   ];
-  const isPublic = publicRoutes.some((r) => pathname.startsWith(r));
+  const isPublic =
+    pathname === "/" || publicRoutes.some((r) => pathname.startsWith(r));
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();

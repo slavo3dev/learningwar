@@ -89,7 +89,7 @@ learningwar/
 │   ├── supabase/
 │   │   ├── server.ts           # createServerSupabaseClient() — async, uses cookies()
 │   │   ├── client.ts           # createClient() — browser-side Supabase client
-│   │   └── middleware.ts       # updateSession() — refreshes tokens in middleware
+│   │   └── middleware.ts       # updateSession() — refreshes tokens in proxy
 │   ├── anthropic.ts            # generateQuizQuestions(), gradeOpenEnded()
 │   ├── prepAI.ts               # generatePrepQuestions(), evaluatePrepAnswer(), generatePrepGuide()
 │   ├── porchLevels.ts          # PORCH_LEVELS array + getPorchLevel()
@@ -116,7 +116,7 @@ learningwar/
 │   └── icons/, images/
 │
 ├── internal-docs/              # Product docs (PRD, market analysis, migration notes)
-├── middleware.ts               # Supabase session refresh middleware
+├── proxy.ts                    # Supabase session refresh and public-route proxy
 ├── tailwind.config.ts
 ├── tsconfig.json
 └── AGENTS.md / CLAUDE.md       # Agent rules (read before writing any code)
@@ -194,7 +194,7 @@ Browser                    Next.js Server              Supabase
 1. **Sign-up** (`auth/actions.ts::signUp`) — calls `supabase.auth.signUp()` with email + password. Triggers confirmation email. A database trigger (`on_auth_user_created`) auto-creates a `profiles` row with `username = email_prefix + '_' + first4ofUUID`.
 2. **Sign-in** (`signIn`) — `supabase.auth.signInWithPassword()` → redirect to `/dashboard`.
 3. **Password reset** — `forgotPassword()` sends a reset link; the `auth/callback` route handler processes the `?code=` param and calls `exchangeCodeForSession()`.
-4. **Session refresh** — `middleware.ts` runs `updateSession()` on every request to keep the Supabase JWT fresh via cookie.
+4. **Session refresh** — `proxy.ts` runs `updateSession()` on every request to keep the Supabase JWT fresh via cookie. The root route (`/`) is public; dashboard routes remain protected.
 5. **Sign-out** — `signOut()` calls `supabase.auth.signOut()` → redirect to sign-in.
 
 ---

@@ -5,6 +5,7 @@ import { signUp } from "@/app/auth/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 
 export function SignUpForm() {
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +34,13 @@ export function SignUpForm() {
     startTransition(async () => {
       const result = await signUp(formData);
       if (result?.error) setError(result.error);
-      if (result?.success) setSuccess(result.success);
+      if (result?.success) {
+        trackMarketingEvent({
+          event: "registration_conversion",
+          outcome: "confirmation_pending",
+        });
+        setSuccess(result.success);
+      }
     });
   }
 

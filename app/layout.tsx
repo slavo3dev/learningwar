@@ -7,9 +7,15 @@ import { RegisterServiceWorker } from '@/components';
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-	title: 'LearningWar — Learn deliberately',
+	metadataBase: new URL(
+		process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
+	),
+	title: {
+		default: 'LearningWar — Knowledge. Discipline. Mastery.',
+		template: '%s | LearningWar',
+	},
 	description:
-		'The only platform that combines an AI mentor, human mentorship, daily accountability, and career intelligence in one place.',
+		'An AI-powered personal learning and mastery platform built around knowledge, discipline, deliberate practice, consistency, and continuous improvement.',
 	manifest: '/manifest.json',
 	appleWebApp: {
 		capable: true,
