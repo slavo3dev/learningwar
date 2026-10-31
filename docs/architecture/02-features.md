@@ -1,6 +1,7 @@
 # LearningWar — Feature Deep-Dive
 
 > Each section covers: what the feature does, which files own it, the data flow, and any quirks to know.
+> LearningWar 3.0 Challenge Engine work is foundation-only and not yet available to users; see the [Phase 01 documentation](../learningwar-3.0/README.md).
 
 ---
 

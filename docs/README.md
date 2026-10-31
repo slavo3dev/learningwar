@@ -35,6 +35,10 @@ Broader product context:
 
 - [`homepage-2.0-audit.md`](./homepage-2.0-audit.md) — current-state audit and homepage redesign scope
 
+## LearningWar 3.0
+
+- [`learningwar-3.0/README.md`](./learningwar-3.0/README.md) — Phase 01 design, security, roadmap, QA, and implementation status
+
 ## The five things to do first
 
 1. **Verify and close the privilege-escalation holes** — users can potentially set their own `role`; admin RPCs are unguarded (audit F-01, F-02).

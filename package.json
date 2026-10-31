@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:challenge-domain": "node --experimental-strip-types --test tests/challenge-domain.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.79",
