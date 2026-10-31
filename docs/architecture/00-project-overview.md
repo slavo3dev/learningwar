@@ -157,7 +157,8 @@ import { createBrowserSupabaseClient } from '@/lib';
 | `/auth/sign-up` | `SignUpForm` | Unauthenticated |
 | `/auth/forgot-password` | `ForgotPasswordForm` | Unauthenticated |
 | `/auth/callback` | Route handler | Supabase redirect target |
-| `/dashboard` | `PorchFeed` + `LearningCalendar` | Auth required |
+| `/dashboard` | Today page with practice links + `LearningCalendar` | Auth required |
+| `/dashboard/porch` | Daily Porch feed and reflection composer | Auth required |
 | `/dashboard/calendar` | `LearningCalendar` detail | Auth required |
 | `/dashboard/sessions` | `SessionRunner` + `SessionHistory` | Auth required |
 | `/dashboard/prep` | `PrepRunner` + `PrepHistory` | Auth required |
@@ -194,7 +195,7 @@ Browser                    Next.js Server              Supabase
 1. **Sign-up** (`auth/actions.ts::signUp`) — calls `supabase.auth.signUp()` with email + password. Triggers confirmation email. A database trigger (`on_auth_user_created`) auto-creates a `profiles` row with `username = email_prefix + '_' + first4ofUUID`.
 2. **Sign-in** (`signIn`) — `supabase.auth.signInWithPassword()` → redirect to `/dashboard`.
 3. **Password reset** — `forgotPassword()` sends a reset link; the `auth/callback` route handler processes the `?code=` param and calls `exchangeCodeForSession()`.
-4. **Session refresh** — `proxy.ts` runs `updateSession()` on every request to keep the Supabase JWT fresh via cookie. The root route (`/`) is public; dashboard routes remain protected.
+4. **Session refresh** — `proxy.ts` runs `updateSession()` on every request to keep the Supabase JWT fresh via cookie. The root route (`/`) shows the public homepage to signed-out visitors and redirects signed-in users to `/dashboard`; dashboard routes remain protected.
 5. **Sign-out** — `signOut()` calls `supabase.auth.signOut()` → redirect to sign-in.
 
 ---

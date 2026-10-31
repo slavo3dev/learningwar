@@ -1,6 +1,6 @@
 # Data model
 
-`supabase/20261214000000_challenge_engine_foundation.sql` is a proposed, versioned, additive migration. It has only been exercised in a disposable local PostgreSQL container; it has **not** been applied to any Supabase project.
+The foundation migration `supabase/20261214000000_challenge_engine_foundation.sql` and operations migration `supabase/20261214010000_challenge_operations.sql` are proposed, versioned, additive migrations. They have only been exercised in a disposable local PostgreSQL container; they have **not** been applied to any Supabase project.
 
 | Entity | Purpose |
 |---|---|
@@ -10,9 +10,13 @@
 | `challenge_routines` | Versioned routine, lineage, schedule and planned details |
 | `challenge_tasks` | Stable occurrence and reschedulable assigned date, with a snapshot of routine details and current status |
 | `challenge_task_events` | Intended immutable history of status/date/time changes and retry key |
+| `challenge_status_events` | History and idempotency keys for manual lifecycle transitions |
+| `challenge_create_requests` | Private creation payload and retry key mapped to the created challenge |
 
 Composite owner foreign keys prevent child records from referencing another owner's parent. An occurrence is unique by challenge, routine lineage, and original date, including across routine revisions. Event idempotency keys are unique per user. The migration does not write `porch_posts`, `learning_activity`, `streaks`, or any existing table.
 
-**Important:** this migration grants authenticated users only owner-scoped reads, not writes. It does not by itself implement the transaction, append-only guarantees, ownership checks for write operations, valid IANA zone checks, schedule generation, or timestamp/range validation across related rows. Those are release blockers for a usable engine. Generate Supabase types from an isolated migrated schema after the write contract is finalized; do not hand-edit `types/database.ts`.
+The foundation grants authenticated users only owner-scoped reads, not direct writes. The operations migration adds `create_challenge(uuid, jsonb)`, `set_challenge_status(uuid, uuid, text)`, `generate_challenge_tasks(uuid, date, date)`, and `record_challenge_task(uuid, uuid, text, date, integer)` as authenticated transaction entry points. JSON creation accepts `name`, `description`, `objective`, `category`, `start_date`, `duration_days`, `timezone`, and arrays of `goals`, `milestones`, and `routines`. It creates a draft; schedule generation is an explicit separate call. Each request is limited to 128 KiB and at most 100 of each child type.
+
+The database validates the challenge time zone against its installed time-zone database and checks challenge, milestone, and routine date bounds. Generation is bounded to 366-day windows and does not replace existing task snapshots. Event changes and challenge status changes are transactional and use per-user idempotency keys. Direct table writes are still denied. Generated Supabase types, authorized server actions, future-only routine editing and real Supabase integration tests are still required; do not hand-edit `types/database.ts`.
 
 The repository's existing Supabase migrations are not currently a reliable full fresh-database baseline; see audit finding F-08. Test the migration against a verified staging baseline before any deployment.

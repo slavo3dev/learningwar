@@ -151,6 +151,9 @@ export function scheduleOccurrences(
   if (start > end || from > to) {
     throw new RangeError("Start date must not be after end date");
   }
+  if ((to.getTime() - from.getTime()) / DAY_MS + 1 > 366) {
+    throw new RangeError("Generate occurrences in windows of at most 366 days");
+  }
   if (routine.recurrence.frequency === "weekly") {
     const { weekdays } = routine.recurrence;
     if (
@@ -166,9 +169,6 @@ export function scheduleOccurrences(
 
   const first = Math.max(start.getTime(), from.getTime());
   const last = Math.min(end.getTime(), to.getTime());
-  if (last >= first && (last - first) / DAY_MS + 1 > 366) {
-    throw new RangeError("Generate occurrences in windows of at most 366 days");
-  }
   const occurrences: ScheduledOccurrence[] = [];
   for (let time = first; time <= last; time += DAY_MS) {
     const date = new Date(time);

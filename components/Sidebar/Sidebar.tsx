@@ -1,66 +1,149 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { useRef, useState } from 'react';
+import {
+	BookOpenCheck,
+	CalendarDays,
+	Home,
+	LogOut,
+	Menu,
+	MessageCircle,
+	MessagesSquare,
+	Swords,
+	UserRound,
+	X,
+} from 'lucide-react';
 import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 
-const navItems = [
-	{ label: 'Daily Porch', href: '/dashboard' },
-	{ label: 'Knowledge Check', href: '/dashboard/sessions' },
-	{ label: 'Prep Sessions', href: '/dashboard/prep' },
-	{ label: 'Learning Calendar', href: '/dashboard/calendar' },
-	{ label: 'Mentor Inbox', href: '/dashboard/inbox' },
-	{ label: 'Profile', href: '/dashboard/profile' },
+const groups = [
+	{
+		label: 'My journey',
+		items: [
+			{ label: 'Today', href: '/dashboard', icon: Home },
+			{ label: 'Calendar', href: '/dashboard/calendar', icon: CalendarDays },
+		],
+	},
+	{
+		label: 'Practice',
+		items: [
+			{ label: 'Knowledge Check', href: '/dashboard/sessions', icon: BookOpenCheck },
+			{ label: 'Prep Sessions', href: '/dashboard/prep', icon: Swords },
+		],
+	},
+	{
+		label: 'Community',
+		items: [
+			{ label: 'Daily Porch', href: '/dashboard/porch', icon: MessageCircle },
+			{ label: 'Mentor Inbox', href: '/dashboard/inbox', icon: MessagesSquare },
+		],
+	},
+	{
+		label: 'Account',
+		items: [{ label: 'Profile', href: '/dashboard/profile', icon: UserRound }],
+	},
 ];
+
+const mobileItems = [
+	groups[0].items[0],
+	groups[0].items[1],
+	groups[2].items[0],
+	groups[1].items[0],
+];
+
+function isActive(pathname: string, href: string) {
+	return pathname === href || (href !== '/dashboard' && pathname.startsWith(`${href}/`));
+}
 
 export function Sidebar({ userEmail }: { userEmail: string }) {
 	const pathname = usePathname();
 	const router = useRouter();
+	const drawerRef = useRef<HTMLDialogElement>(null);
+	const [signOutError, setSignOutError] = useState('');
 
 	async function handleSignOut() {
+		setSignOutError('');
 		const supabase = createBrowserSupabaseClient();
-		await supabase.auth.signOut();
+		const { error } = await supabase.auth.signOut();
+		if (error) {
+			setSignOutError('Could not sign out. Please try again.');
+			return;
+		}
+		drawerRef.current?.close();
 		router.push('/auth/sign-in');
 		router.refresh();
 	}
 
-	return (
-		<aside className='flex h-screen w-64 shrink-0 flex-col justify-between border-r border-gray-200 bg-white p-4'>
-			<div className='overflow-y-auto'>
-				<div className='mb-8 px-2'>
-					<span className='text-lg font-bold text-[#1a6fca]'>
-						LearningWar
-					</span>
-				</div>
-				<nav className='flex flex-col gap-1'>
-					{navItems.map((item) => {
-						const isActive = pathname === item.href;
-						return (
+	function navigation(closeDrawer = false) {
+		return (
+			<nav aria-label='Academy navigation' className='academy-nav'>
+				{groups.map((group) => (
+					<div key={group.label}>
+						<p className='academy-nav-label'>{group.label}</p>
+						{group.items.map(({ label, href, icon: Icon }) => (
 							<Link
-								key={item.href}
-								href={item.href}
-								className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-									isActive
-										? 'bg-[#1a6fca] text-white'
-										: 'text-gray-700 hover:bg-gray-100'
-								}`}>
-								{item.label}
+								key={href}
+								href={href}
+								aria-current={isActive(pathname, href) ? 'page' : undefined}
+								onClick={closeDrawer ? () => drawerRef.current?.close() : undefined}
+								className='academy-nav-link'>
+								<Icon size={19} aria-hidden='true' />
+								{label}
 							</Link>
-						);
-					})}
-				</nav>
-			</div>
+						))}
+					</div>
+				))}
+			</nav>
+		);
+	}
 
-			<div className='border-t border-gray-200 pt-4'>
-				<p className='truncate px-2 text-xs text-gray-500'>
-					{userEmail}
-				</p>
-				<button
-					onClick={handleSignOut}
-					className='mt-2 w-full rounded-md px-3 py-2 text-left text-sm font-medium text-gray-700 hover:bg-gray-100'>
-					Sign out
+	function account() {
+		return (
+			<div className='academy-account'>
+				<p className='academy-account-email' title={userEmail}>{userEmail}</p>
+				<button type='button' onClick={handleSignOut} className='academy-nav-link w-full'>
+					<LogOut size={19} aria-hidden='true' /> Sign out
 				</button>
+				{signOutError && <p role='alert' className='academy-error'>{signOutError}</p>}
 			</div>
-		</aside>
+		);
+	}
+
+	return (
+		<>
+			<aside className='academy-sidebar'>
+				<Link href='/dashboard' className='academy-brand'>
+					<Image src='/icons/icon-192.png' alt='' width={44} height={44} className='rounded-lg' />
+					<span><strong>LearningWar</strong><small>Knowledge. Discipline. Mastery.</small></span>
+				</Link>
+				{navigation()}
+				{account()}
+			</aside>
+
+			<nav aria-label='Mobile navigation' className='academy-mobile-nav'>
+				{mobileItems.map(({ label, href, icon: Icon }) => (
+					<Link key={href} href={href} aria-current={isActive(pathname, href) ? 'page' : undefined}>
+						<Icon size={20} aria-hidden='true' />
+						<span>{label === 'Knowledge Check' ? 'Learn' : label === 'Daily Porch' ? 'Porch' : label}</span>
+					</Link>
+				))}
+				<button type='button' onClick={() => drawerRef.current?.showModal()} aria-haspopup='dialog'>
+					<Menu size={20} aria-hidden='true' /><span>More</span>
+				</button>
+			</nav>
+
+			<dialog ref={drawerRef} aria-labelledby='academy-drawer-title' className='academy-drawer'>
+				<div className='academy-drawer-header'>
+					<h2 id='academy-drawer-title'>Explore the academy</h2>
+					<button type='button' onClick={() => drawerRef.current?.close()} aria-label='Close navigation'>
+						<X size={22} aria-hidden='true' />
+					</button>
+				</div>
+				{navigation(true)}
+				{account()}
+			</dialog>
+		</>
 	);
 }

@@ -52,7 +52,7 @@ export async function createPost(formData: FormData) {
 
 	if (error) return { error: error.message };
 
-	revalidatePath('/dashboard');
+	revalidatePath('/dashboard', 'layout');
 	return { success: true };
 }
 
@@ -88,7 +88,7 @@ export async function updatePost(postId: string, formData: FormData) {
 
 	if (error) return { error: error.message };
 
-	revalidatePath('/dashboard');
+	revalidatePath('/dashboard', 'layout');
 	return { success: true };
 }
 
@@ -116,7 +116,7 @@ export async function deletePost(postId: string) {
 
 	if (error) return { error: error.message };
 
-	revalidatePath('/dashboard');
+	revalidatePath('/dashboard', 'layout');
 	return { success: true };
 }
 
@@ -150,7 +150,7 @@ export async function createComment(postId: string, formData: FormData) {
 
 	if (error) return { error: error.message };
 
-	revalidatePath('/dashboard');
+	revalidatePath('/dashboard', 'layout');
 	return { success: true };
 }
 
@@ -182,7 +182,7 @@ export async function updateComment(commentId: string, content: string) {
 
 	if (error) return { error: error.message };
 
-	revalidatePath('/dashboard');
+	revalidatePath('/dashboard', 'layout');
 	return { success: true };
 }
 
@@ -210,7 +210,7 @@ export async function deleteComment(commentId: string) {
 
 	if (error) return { error: error.message };
 
-	revalidatePath('/dashboard');
+	revalidatePath('/dashboard', 'layout');
 	return { success: true };
 }
 
@@ -252,7 +252,7 @@ export async function toggleLike(postId: string, reaction: ReactionType) {
 		await supabase.from('porch_likes').insert(payload);
 	}
 
-	revalidatePath('/dashboard');
+	revalidatePath('/dashboard', 'layout');
 	return { success: true };
 }
 

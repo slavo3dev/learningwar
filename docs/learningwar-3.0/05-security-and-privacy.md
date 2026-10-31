@@ -2,13 +2,15 @@
 
 Challenge objectives, routines, activity, and task events can reveal sensitive personal information. They are private to the owner by default; neither mentors nor administrators gain new access through this foundation.
 
-All six new tables enable RLS with owner-only SELECT policies and have direct user writes revoked. Composite foreign keys enforce matching ownership across parent and child rows. This prevents accidental exposure via the current direct-read surface, but it does not establish a safe write API.
+The foundation tables and status-event table enable RLS with owner-only SELECT policies and have direct user writes revoked. The creation-request table is private to the transaction functions. Composite foreign keys enforce matching ownership across parent and child rows.
 
-Before enabling writes:
+The operations migration exposes narrowly scoped `SECURITY DEFINER` functions to authenticated users, with `auth.uid()` checks, a fixed `pg_catalog` search path, ownership checks, transactional updates, and idempotency controls. The database functions are themselves an authorization boundary: they are callable directly by an authenticated client, not only via future server actions. Isolated PostgreSQL tests cover direct-write denial, cross-user access, duplicate requests, and concurrent retries. These tests use mock auth functions, not a running Supabase stack.
+
+Before shipping these writes:
 
 1. Authenticate each server action using `getUser()` and validate all inputs and time zones server-side.
-2. Implement transactional database operations with explicit `auth.uid()` ownership checks, a fixed `search_path`, and the minimum necessary execution grants. Deny anonymous access.
-3. Protect historical snapshots and task events from update/delete; validate transitions, dates, and routine revision boundaries.
+2. Verify transaction grants, ownership checks, RLS, and anonymous denial against an isolated Supabase environment.
+3. Keep historical snapshots and task events protected from update/delete; implement and validate future-only routine revision boundaries.
 4. Test cross-user reads, writes, IDs, retries, concurrent requests, and rescheduling in an isolated Supabase environment. A zero-row update must not be reported as success.
 5. Prevent duplicate occurrence, event, XP, or activity creation; Phase 01 challenge tasks must not generate XP or Porch records.
 

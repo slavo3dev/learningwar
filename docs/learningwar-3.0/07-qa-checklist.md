@@ -2,6 +2,7 @@
 
 - [x] Domain tests cover preset/custom durations, leap day, DST boundary dates, recurrence windows, and adherence excluding future/optional/rest tasks.
 - [x] Isolated PostgreSQL smoke test checks owner-scoped reads, denied direct writes, duplicate occurrence rejection, and cross-owner parent rejection.
+- [x] Isolated PostgreSQL transactions test creation rollback, status changes, rescheduling, correction history, cross-user/anonymous denial, and simultaneous idempotent requests.
 - [ ] Verify all RLS policies and grants with two authenticated Supabase accounts and anonymous requests.
 - [ ] Create challenges with each preset and custom duration; validate goals, milestones, time zone, and routine schedules.
 - [ ] Generate overlapping schedule windows concurrently without duplicates, including routine revisions.
@@ -13,13 +14,4 @@
 - [ ] Verify calendar date selection, historical Porch data, heatmap, streaks, auth, mentoring, and dashboard at mobile and desktop sizes.
 - [ ] Run production build, TypeScript, lint, unit, integration, and browser tests against the finished feature.
 
-The unit tests run with `pnpm run test:challenge-domain` using Node.js 22.6+ with TypeScript stripping. The SQL smoke test uses `tests/challenge-schema.test.sql` and the migration in an isolated PostgreSQL container; it is not a substitute for a Supabase integration or browser test.
-
-To run the SQL smoke test with Docker and a locally available `postgres:latest` image:
-
-```sh
-docker run --rm --network none \
-  -v "$PWD/supabase/20261214000000_challenge_engine_foundation.sql:/workspace/migration.sql:ro" \
-  -v "$PWD/tests/challenge-schema.test.sql:/workspace/test.sql:ro" \
-  postgres:latest bash -c 'set -e; install -d -o postgres -g postgres /tmp/challenge-db; gosu postgres initdb -D /tmp/challenge-db --auth=trust >/dev/null; gosu postgres pg_ctl -D /tmp/challenge-db -l /tmp/challenge-db.log -w start >/dev/null; psql -U postgres -d postgres -f /workspace/test.sql; gosu postgres pg_ctl -D /tmp/challenge-db -m fast -w stop >/dev/null'
-```
+The unit tests run with `pnpm run test:challenge-domain` using Node.js 22.6+ with TypeScript stripping. The database tests run with `pnpm run test:challenge-db`, Docker, and a locally available `postgres:latest` image. The test container has no network and is removed after the run. These checks are not a substitute for a Supabase integration or browser test.

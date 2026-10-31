@@ -13,13 +13,16 @@ export async function updateSession(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet, headers) {
           cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value)
           );
           supabaseResponse = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
+          );
+          Object.entries(headers).forEach(([name, value]) =>
+            supabaseResponse.headers.set(name, value)
           );
         },
       },
@@ -41,21 +44,38 @@ export async function updateSession(request: NextRequest) {
   const isPublic =
     pathname === "/" || publicRoutes.some((r) => pathname.startsWith(r));
 
+  function redirectWithSession(url: URL) {
+    const response = NextResponse.redirect(url);
+    supabaseResponse.cookies.getAll().forEach((cookie) => {
+      response.cookies.set(cookie);
+    });
+    response.headers.set(
+      "Cache-Control",
+      supabaseResponse.headers.get("Cache-Control") ?? "private, no-store"
+    );
+    ["Expires", "Pragma"].forEach((name) => {
+      const value = supabaseResponse.headers.get(name);
+      if (value) response.headers.set(name, value);
+    });
+    return response;
+  }
+
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/auth/sign-in";
     url.searchParams.set("redirectedFrom", pathname);
-    return NextResponse.redirect(url);
+    return redirectWithSession(url);
   }
 
   if (
     user &&
-    (pathname.startsWith("/auth/sign-in") ||
+    (pathname === "/" ||
+      pathname.startsWith("/auth/sign-in") ||
       pathname.startsWith("/auth/sign-up"))
   ) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
-    return NextResponse.redirect(url);
+    return redirectWithSession(url);
   }
 
   return supabaseResponse;

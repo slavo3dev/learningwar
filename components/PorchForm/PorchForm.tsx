@@ -44,10 +44,11 @@ export function PorchForm({ onSuccess }: { onSuccess?: () => void }) {
 
 			<div className='space-y-4'>
 				<div>
-					<label className='mb-1.5 block text-sm font-medium text-gray-700'>
+					<label htmlFor='porch-what-learned' className='mb-1.5 block text-sm font-medium text-gray-700'>
 						What you learned
 					</label>
 					<textarea
+						id='porch-what-learned'
 						name='what_learned'
 						rows={2}
 						required
@@ -58,10 +59,11 @@ export function PorchForm({ onSuccess }: { onSuccess?: () => void }) {
 
 				<div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
 					<div>
-						<label className='mb-1.5 block text-sm font-medium text-gray-700'>
+						<label htmlFor='porch-challenges' className='mb-1.5 block text-sm font-medium text-gray-700'>
 							Challenges
 						</label>
 						<textarea
+							id='porch-challenges'
 							name='challenges'
 							rows={2}
 							placeholder='What tripped you up? (optional)'
@@ -69,10 +71,11 @@ export function PorchForm({ onSuccess }: { onSuccess?: () => void }) {
 						/>
 					</div>
 					<div>
-						<label className='mb-1.5 block text-sm font-medium text-gray-700'>
+						<label htmlFor='porch-tomorrow' className='mb-1.5 block text-sm font-medium text-gray-700'>
 							Plan for tomorrow
 						</label>
 						<textarea
+							id='porch-tomorrow'
 							name='tomorrow'
 							rows={2}
 							placeholder="What's next? (optional)"
@@ -113,7 +116,6 @@ export function PorchForm({ onSuccess }: { onSuccess?: () => void }) {
 						<input
 							type='checkbox'
 							name='is_public'
-							defaultChecked
 							className='h-3.5 w-3.5 rounded border-gray-300 text-[#1a6fca] focus:ring-[#1a6fca]'
 						/>
 						Share publicly

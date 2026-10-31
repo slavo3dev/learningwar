@@ -731,6 +731,31 @@ export function MarketingHome() {
 					</div>
 				</section>
 
+				<section aria-labelledby='membership-title' className='bg-[#f8f6f1] px-5 py-20 sm:px-8 lg:px-10'>
+					<div className='mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center'>
+						<div>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#80602c]'>One academy</p>
+							<h2 id='membership-title' className='mt-4 text-3xl font-semibold tracking-tight sm:text-4xl'>A single membership, designed for your journey.</h2>
+							<p className='mt-5 max-w-xl text-base leading-7 text-[#59636d]'>The planned membership will bring the academy experience together under one price.</p>
+						</div>
+						<div className='rounded-2xl border border-[#d6cbb9] bg-white p-7 shadow-sm sm:p-9'>
+							<p className='text-xs font-bold uppercase tracking-[0.15em] text-[#80602c]'>Planned membership</p>
+							<p className='mt-4 text-4xl font-semibold'>$99 <span className='text-base font-normal text-[#59636d]'>/ month</span></p>
+							<p className='mt-4 text-sm leading-6 text-[#59636d]'>Membership checkout is not available yet. The six academy environments are planned for the same membership.</p>
+						</div>
+					</div>
+				</section>
+
+				<section aria-labelledby='blog-title' className='bg-white px-5 py-16 sm:px-8 lg:px-10'>
+					<div className='mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 sm:flex-row sm:items-center'>
+						<div>
+							<p className='text-xs font-bold uppercase tracking-[0.18em] text-[#80602c]'>Keep exploring</p>
+							<h2 id='blog-title' className='mt-3 text-2xl font-semibold tracking-tight'>Ideas for a lifelong learning practice</h2>
+						</div>
+						<a href='https://slavo.io/blog' className='inline-flex min-h-11 items-center rounded-full border border-[#17212b] px-5 text-sm font-semibold text-[#17212b] hover:bg-[#f3eee5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80602c]'>Visit the Slavo.io blog</a>
+					</div>
+				</section>
+
 				<section
 					id='faq'
 					aria-labelledby='faq-title'

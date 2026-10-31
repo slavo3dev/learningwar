@@ -92,6 +92,10 @@ test("daily and weekly schedules have stable occurrence keys across overlapping 
     RangeError,
   );
   assert.throws(
+    () => scheduleOccurrences(routine, "2024-01-01", "2025-01-01"),
+    RangeError,
+  );
+  assert.throws(
     () =>
       scheduleOccurrences(
         {

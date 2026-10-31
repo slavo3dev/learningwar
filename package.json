@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:challenge-domain": "node --experimental-strip-types --test tests/challenge-domain.test.mjs"
+    "test:challenge-domain": "node --experimental-strip-types --test tests/challenge-domain.test.mjs",
+    "test:challenge-db": "sh tests/run-challenge-db-tests.sh",
+    "test:auth-proxy": "node --experimental-test-module-mocks --experimental-strip-types --test tests/auth-proxy.test.mjs",
+    "test:academy-ui": "node --test tests/academy-ui.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.79",

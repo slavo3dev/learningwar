@@ -13,13 +13,14 @@ The core habit loop. Each day, users write a short journal entry covering:
 - **Challenges** they faced (optional)
 - **Tomorrow's plan** (optional)
 - **Mood** (optional, 1–4 scale)
-- **Visibility** — public (shows in the community feed) or private
+- **Visibility** — private by default; users may choose to share publicly in the community feed
 
 One post per user per day — enforced by a UNIQUE constraint on `(user_id, post_date)`. The upsert pattern means users can edit the day's entry at any time.
 
 ### Files
 | File | Role |
 |---|---|
+| `app/dashboard/porch/page.tsx` | Daily Porch destination |
 | `app/dashboard/porch-actions.ts` | All server actions: `createPost`, `updatePost`, `deletePost`, `createComment`, `toggleLike`, `getPost`, `getMorePosts`, `getFilteredPosts` |
 | `components/PorchFeed/` | Top-level feed container — fetches initial posts server-side |
 | `components/PorchFeedList/` | Paginated list with "Load more" and filter/search |
@@ -31,8 +32,8 @@ One post per user per day — enforced by a UNIQUE constraint on `(user_id, post
 1. User submits `PorchForm` → calls `createPost(formData)` server action
 2. `createPost` upserts into `porch_posts` with today's date as `post_date`
 3. DB trigger `on_porch_post_created` fires → inserts `learning_activity` row + upserts `streaks`
-4. `revalidatePath('/dashboard')` clears the RSC cache
-5. Dashboard re-renders with fresh data
+4. `revalidatePath('/dashboard', 'layout')` invalidates the dashboard layout and nested pages
+5. The Porch feed and activity views can re-render with fresh data
 
 ### Feed Pagination
 - Initial load: 20 posts (server-rendered)
@@ -246,7 +247,7 @@ Each student has a "wall" of messages (`mentor_messages`) — threaded (via `par
 - `SignInForm`, `SignUpForm`, `ForgotPasswordForm` — form client components
 
 ### Proxy
-`proxy.ts` runs `updateSession()` on every matched request (except static assets, service worker, icons, images). It refreshes the Supabase session token in the cookie and leaves `/` publicly accessible while protected dashboard routes require authentication.
+`proxy.ts` runs `updateSession()` on every matched request (except static assets, service worker, icons, images). It refreshes the Supabase session token in the cookie. Signed-out visitors can view `/`; signed-in users visiting `/` are redirected to `/dashboard`, while dashboard routes require authentication.
 
 ---
 

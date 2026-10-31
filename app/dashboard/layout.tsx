@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { createServerSupabaseClient } from '@/lib';
-import { Sidebar } from '@/components';
+import { Sidebar } from '@/components/Sidebar/Sidebar';
+import './academy.css';
 
 export default async function DashboardLayout({
 	children,
@@ -17,9 +18,9 @@ export default async function DashboardLayout({
 	}
 
 	return (
-		<div className='flex h-screen overflow-hidden'>
+		<div className='academy-shell'>
 			<Sidebar userEmail={user.email ?? ''} />
-			<main className='flex-1 overflow-y-auto bg-gray-50'>
+			<main id='main-content' className='academy-main'>
 				{children}
 			</main>
 		</div>

@@ -1,0 +1,344 @@
+.academy-shell {
+	--academy-background: #f5f1e7;
+	--academy-surface: #fbf8f1;
+	--academy-surface-muted: #eae3d4;
+	--academy-text: #292c29;
+	--academy-muted: #555950;
+	--academy-accent: #555d3c;
+	--academy-border: #d8cdb6;
+	--academy-focus: #294c65;
+	--academy-shadow: 0 8px 24px rgb(58 50 38 / 6%);
+	display: flex;
+	min-height: 100dvh;
+	background: var(--academy-background);
+	color: var(--academy-text);
+}
+
+.academy-shell :focus-visible {
+	outline: 3px solid var(--academy-focus);
+	outline-offset: 3px;
+}
+
+.academy-main {
+	min-width: 0;
+	flex: 1;
+	padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.academy-sidebar {
+	display: none;
+}
+
+.academy-brand {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.5rem 0.25rem 1.75rem;
+}
+
+.academy-brand strong,
+.academy-brand small {
+	display: block;
+}
+
+.academy-brand strong {
+	font-family: Georgia, serif;
+	font-size: 1.25rem;
+}
+
+.academy-brand small {
+	margin-top: 0.15rem;
+	color: var(--academy-muted);
+	font-size: 0.625rem;
+}
+
+.academy-nav {
+	display: grid;
+	align-content: start;
+	gap: 1.25rem;
+}
+
+.academy-nav-label,
+.academy-eyebrow {
+	color: var(--academy-accent);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.academy-nav-label {
+	padding: 0 0.75rem 0.4rem;
+}
+
+.academy-nav-link {
+	display: flex;
+	min-height: 44px;
+	align-items: center;
+	gap: 0.75rem;
+	border-radius: 0.5rem;
+	padding: 0.625rem 0.75rem;
+	color: var(--academy-text);
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-align: left;
+}
+
+.academy-nav-link:hover,
+.academy-nav-link[aria-current='page'] {
+	background: var(--academy-surface-muted);
+	color: var(--academy-accent);
+}
+
+.academy-nav-link[aria-current='page'] {
+	font-weight: 700;
+}
+
+.academy-account {
+	margin-top: auto;
+	border-top: 1px solid var(--academy-border);
+	padding-top: 1rem;
+}
+
+.academy-account-email {
+	overflow: hidden;
+	padding: 0 0.75rem;
+	color: var(--academy-muted);
+	font-size: 0.75rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.academy-error {
+	padding: 0.5rem 0.75rem;
+	color: #9b2525;
+	font-size: 0.75rem;
+}
+
+.academy-mobile-nav {
+	position: fixed;
+	z-index: 45;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	border-top: 1px solid var(--academy-border);
+	background: var(--academy-surface);
+	padding: 0.3rem 0 max(0.3rem, env(safe-area-inset-bottom));
+	box-shadow: 0 -4px 20px rgb(58 50 38 / 6%);
+}
+
+.academy-mobile-nav a,
+.academy-mobile-nav button {
+	display: flex;
+	min-height: 48px;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	color: var(--academy-muted);
+	font-size: 0.625rem;
+	font-weight: 600;
+}
+
+.academy-mobile-nav [aria-current='page'] {
+	color: var(--academy-accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.academy-drawer {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: auto;
+	width: min(22rem, 90vw);
+	max-width: none;
+	max-height: 100dvh;
+	margin: 0;
+	border: 0;
+	background: var(--academy-surface);
+	padding: 1.25rem;
+	color: var(--academy-text);
+}
+
+.academy-drawer::backdrop {
+	background: rgb(25 28 24 / 55%);
+}
+
+.academy-drawer-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1rem;
+	font-family: Georgia, serif;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.academy-drawer-header button {
+	display: grid;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+}
+
+.academy-drawer .academy-account {
+	margin-top: 1.5rem;
+}
+
+.academy-page {
+	width: min(100%, 78rem);
+	margin: 0 auto;
+	padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.academy-welcome {
+	border-bottom: 1px solid var(--academy-border);
+	padding-bottom: 1.75rem;
+}
+
+.academy-welcome h1 {
+	margin-top: 0.6rem;
+	font-family: Georgia, serif;
+	font-size: clamp(2.1rem, 4vw, 3.25rem);
+	line-height: 1.1;
+}
+
+.academy-welcome > p:last-child {
+	max-width: 45rem;
+	margin-top: 0.75rem;
+	color: var(--academy-muted);
+	line-height: 1.6;
+}
+
+.academy-section {
+	margin-top: 2rem;
+}
+
+.academy-section-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.academy-section-heading h2 {
+	margin-top: 0.35rem;
+	font-family: Georgia, serif;
+	font-size: 1.5rem;
+}
+
+.academy-activity-grid {
+	display: grid;
+	gap: 1rem;
+}
+
+.academy-activity-card {
+	display: flex;
+	min-height: 12.5rem;
+	flex-direction: column;
+	align-items: start;
+	border: 1px solid var(--academy-border);
+	border-radius: 0.75rem;
+	background: var(--academy-surface);
+	padding: 1.25rem;
+	box-shadow: var(--academy-shadow);
+}
+
+.academy-activity-card:hover {
+	border-color: var(--academy-accent);
+}
+
+.academy-icon {
+	display: grid;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+	border-radius: 0.5rem;
+	background: var(--academy-surface-muted);
+	color: var(--academy-accent);
+}
+
+.academy-activity-card h3 {
+	margin-top: 1rem;
+	font-family: Georgia, serif;
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.academy-activity-card p {
+	margin: 0.5rem 0 1rem;
+	color: var(--academy-muted);
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.academy-card-link,
+.academy-text-link {
+	display: inline-flex;
+	min-height: 44px;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--academy-accent);
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+.academy-card-link {
+	margin-top: auto;
+}
+
+.academy-update-button {
+	bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+	.academy-activity-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.academy-sidebar {
+		position: sticky;
+		top: 0;
+		display: flex;
+		width: 16rem;
+		height: 100dvh;
+		flex: none;
+		flex-direction: column;
+		overflow-y: auto;
+		border-right: 1px solid var(--academy-border);
+		background: var(--academy-surface);
+		padding: 1.25rem;
+	}
+
+	.academy-main {
+		padding-bottom: 0;
+	}
+
+	.academy-mobile-nav {
+		display: none;
+	}
+
+	.academy-update-button {
+		bottom: 1.5rem;
+		right: 1.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.academy-shell *,
+	.academy-shell *::before,
+	.academy-shell *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

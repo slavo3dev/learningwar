@@ -9,4 +9,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Read `docs/learningwar-3.0/README.md` and the linked design and security documents before changing challenge behavior.
 - Challenge dates are civil dates in a fixed per-challenge IANA time zone. Preserve occurrence identity and historical task/event snapshots.
 - Do not write challenge results to Porch activity, streaks, ranks, or XP without an explicitly approved design.
-- The Phase 01 schema foundation is read-only for authenticated users; do not enable writes without transactional authorization, idempotency, and isolation tests.
+- The Phase 01 schema foundation is read-only for authenticated users; only separately tested transactional operations may enable writes. Any new write must include authorization, idempotency, and isolation tests.
+
+## Academy design
+
+- Follow `docs/learningwar-3.0/09-academy-design-system.md` when changing the authenticated application design.
+- Keep navigation functional and accessible at mobile and desktop sizes; do not expose unfinished features as available.
+- Use semantic theme tokens for new academy components. Do not enable a dark environment until the affected surfaces and controls have been migrated and checked for contrast.

@@ -1,31 +1,32 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef } from 'react';
 import { PorchForm } from '@/components/PorchForm/PorchForm';
 
 export function DailyUpdateButton() {
-	const [open, setOpen] = useState(false);
+	const dialogRef = useRef<HTMLDialogElement>(null);
 
 	return (
 		<>
 			<button
-				onClick={() => setOpen(true)}
-				className='fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-[#1a6fca] px-5 py-3 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#1558a3]'>
+				onClick={() => dialogRef.current?.showModal()}
+				aria-haspopup='dialog'
+				className='academy-update-button fixed right-4 z-40 flex min-h-11 items-center gap-2 rounded-full bg-[#1a6fca] px-5 py-3 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#1558a3]'>
 				<span className='text-lg leading-none'>+</span>
 				Daily Update
 			</button>
 
-			{open && (
-				<div
-					className='fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 pt-16'
-					onClick={() => setOpen(false)}>
-					<div
-						className='w-full max-w-xl'
-						onClick={(e) => e.stopPropagation()}>
-						<PorchForm onSuccess={() => setOpen(false)} />
-					</div>
+			<dialog
+				ref={dialogRef}
+				aria-label='Write a daily update'
+				className='fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl bg-transparent p-0 backdrop:bg-black/50'>
+				<div className='flex justify-end rounded-t-xl bg-white px-3 pt-2'>
+					<button type='button' onClick={() => dialogRef.current?.close()} className='min-h-11 rounded px-3 text-sm text-gray-700'>
+						Close
+					</button>
 				</div>
-			)}
+				<PorchForm onSuccess={() => dialogRef.current?.close()} />
+			</dialog>
 		</>
 	);
 }

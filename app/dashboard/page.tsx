@@ -1,31 +1,49 @@
+import Link from 'next/link';
+import { ArrowRight, BookOpenCheck, MessageCircle, Swords } from 'lucide-react';
 import { createServerSupabaseClient } from '@/lib';
-import { PorchFeed, LearningCalendar } from '@/components';
+import { LearningCalendar } from '@/components/LearningCalendar/LearningCalendar';
+
+const activities = [
+	{ title: 'Reflect on the Porch', description: 'Capture what you learned and what comes next.', href: '/dashboard/porch', icon: MessageCircle },
+	{ title: 'Test your knowledge', description: 'Turn what you have learned into understanding.', href: '/dashboard/sessions', icon: BookOpenCheck },
+	{ title: 'Practice a conversation', description: 'Prepare for an interview, sales call, or pitch.', href: '/dashboard/prep', icon: Swords },
+];
 
 export default async function DashboardPage() {
 	const supabase = await createServerSupabaseClient();
-	const {
-		data: { user },
-	} = await supabase.auth.getUser();
+	const { data: { user } } = await supabase.auth.getUser();
 
 	return (
-		<div>
-			<div className='sticky top-0 z-20 space-y-4 border-b border-gray-100 bg-gray-50/95 px-8 pb-4 pt-8 backdrop-blur-sm'>
-				<div>
-					<h1 className='text-2xl font-bold text-gray-900'>
-						Welcome back
-						{user?.email ? `, ${user.email.split('@')[0]}` : ''}
-					</h1>
-					<p className='mt-1 text-sm text-gray-500'>
-						Here is what your porch looks like today.
-					</p>
+		<div className='academy-page'>
+			<header className='academy-welcome'>
+				<p className='academy-eyebrow'>Knowledge. Discipline. Mastery.</p>
+				<h1>Today&apos;s mission</h1>
+				<p>Make space for deliberate practice, reflection, and steady progress.</p>
+			</header>
+
+			<section aria-labelledby='practice-heading' className='academy-section'>
+				<div className='academy-section-heading'>
+					<div><p className='academy-eyebrow'>Your practice</p><h2 id='practice-heading'>Choose your next step</h2></div>
 				</div>
+				<div className='academy-activity-grid'>
+					{activities.map(({ title, description, href, icon: Icon }) => (
+						<Link href={href} key={href} className='academy-activity-card'>
+							<span className='academy-icon'><Icon size={21} aria-hidden='true' /></span>
+							<h3>{title}</h3>
+							<p>{description}</p>
+							<span className='academy-card-link'>Open <ArrowRight size={16} aria-hidden='true' /></span>
+						</Link>
+					))}
+				</div>
+			</section>
 
+			<section aria-labelledby='activity-heading' className='academy-section'>
+				<div className='academy-section-heading'>
+					<div><p className='academy-eyebrow'>Consistency over time</p><h2 id='activity-heading'>Your learning activity</h2></div>
+					<Link href='/dashboard/calendar' className='academy-text-link'>View calendar <ArrowRight size={16} aria-hidden='true' /></Link>
+				</div>
 				{user && <LearningCalendar userId={user.id} />}
-			</div>
-
-			<div className='px-8 pb-8 pt-4'>
-				<PorchFeed />
-			</div>
+			</section>
 		</div>
 	);
 }
