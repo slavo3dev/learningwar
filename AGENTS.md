@@ -19,3 +19,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Use semantic theme tokens for all authenticated Academy surfaces, controls, status indicators and activity displays. Check contrast and verify affected surfaces before enabling or changing an environment.
 - Reuse the `--academy-*` tokens and theme-aware Academy mark for first-party branding, surfaces, controls and activity displays; keep semantic status colors distinct and verify contrast.
 - Academy appearance uses validated `academy_environment` user metadata and the shared environment registry. Portals rendered from the authenticated application must inherit the selected Academy environment; public and authentication pages retain the default branding.
+
+## AI Mentor
+
+- Require explicit provider consent and owner authorization before processing mentor conversations. Keep private reflections and health or fitness data out of context unless the user explicitly permits an appropriate use.
+- Reserve AI requests transactionally before calling a provider; enforce per-user limits and prevent duplicate provider calls on retries. Do not send private content to analytics or log it for usage monitoring.

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import {
 	BookOpenCheck,
+	Bot,
 	CalendarDays,
 	Home,
 	Target,
@@ -20,6 +21,7 @@ import {
 import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 import { AcademyMark } from '@/components/AcademyMark/AcademyMark';
 import { sanitizeAnalyticsPath, trackApplicationEvent } from '@/lib/marketingAnalytics';
+import { AI_MENTOR_NAME } from '@/lib/aiMentor';
 
 const groups = [
 	{
@@ -33,6 +35,7 @@ const groups = [
 	{
 		label: 'Practice',
 		items: [
+			{ label: `AI Mentor · ${AI_MENTOR_NAME}`, href: '/dashboard/ai-mentor', icon: Bot },
 			{ label: 'Knowledge Check', href: '/dashboard/sessions', icon: BookOpenCheck },
 			{ label: 'Prep Sessions', href: '/dashboard/prep', icon: Swords },
 		],

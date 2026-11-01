@@ -10,4 +10,6 @@ Later phases may consume the stable challenge interfaces for onboarding, AI-assi
 
 ## Product backlog after Phase 01
 
-After functional challenges and calendar integration: complete the six academy environments and preference persistence; add privacy-reviewed analytics; then build onboarding, approved AI plans, physical and mental development, an independent Academy Journal, test-mode billing, reporting, and release verification. These are not implemented. Existing users must retain access; production migrations, live billing and deployment require explicit approval.
+The six Academy environments and account preference persistence are implemented. The Socrates AI Mentor page, panel, consent, streaming and owner-scoped conversation storage are implemented locally; see the [current implementation and prerequisites](./README.md#phase-03a2--socrates-ai-mentor). They are not yet approved for production deployment.
+
+Future work includes privacy-reviewed analytics, onboarding, approved AI plans and curricula, physical and mental development, an independent Academy Journal, test-mode billing, reporting, and release verification. These items should not be assumed complete. Existing users must retain access; production migrations, live billing and deployment require explicit approval.
