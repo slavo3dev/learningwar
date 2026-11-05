@@ -16,6 +16,8 @@ The existing [current-state audit](../audit/01-current-state.md) records importa
 
 ## Phase 03A.2 — Socrates AI Mentor
 
+See the [Phase 03A.2 implementation report](./10-phase-03a2-implementation-report.md) for the delivered work, verification, limitations and release prerequisites.
+
 The local implementation adds an authenticated AI Mentor page and shared Academy panel. Users can grant or withdraw Anthropic consent, create, rename and delete conversations, stream responses, stop generation, retry failed attempts and load earlier messages. Responses support Markdown, code and tables; external images are not loaded. This is separate from the human Mentor Inbox. It does not create curricula, maintain durable personal memory or automatically retrieve Porch, fitness, reflection or challenge data.
 
 Conversations remain until deleted; deleting a conversation removes its messages but retains content-free request records so deletion cannot reset the quota. Deleting an account cascades its records. Consent withdrawal prevents new provider requests but does not delete history or necessarily recall an already-started request. Users should avoid sharing unnecessary sensitive information. Provider data handling and privacy notices still require review before release.
