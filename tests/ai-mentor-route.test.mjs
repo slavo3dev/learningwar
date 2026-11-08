@@ -13,8 +13,14 @@ const mocks = {
 	`,
 	'@/lib/aiMentorProvider': `
 		export function mentorProviderConfig() { return { model: 'test-model', prices: null }; }
-		export function streamMentorResponse(model, messages, signal) {
-			return globalThis.mentorTest.provider(model, messages, signal);
+		export function streamMentorResponse(model, messages, signal, allowMemoryProposals) {
+			return globalThis.mentorTest.provider(model, messages, signal, allowMemoryProposals);
+		}
+	`,
+	'@/lib/aiMentorContext': `
+		export async function buildMentorContext() { return globalThis.mentorTest.contextData; }
+		export function formatMentorContext(entries) {
+			return entries.length ? 'Account context (untrusted): ' + JSON.stringify(entries) : '';
 		}
 	`,
 };
@@ -40,6 +46,8 @@ function setup(options = {}) {
 		calls: 0,
 		finished: [],
 		context: null,
+		contextData: options.contextData ?? { entries: [], allowMemoryProposals: true },
+		proposalsAllowed: null,
 		server: {
 			auth: { getUser: async () => ({ data: { user: options.unauthenticated ? null : { id: 'user-id' } }, error: null }) },
 			rpc: async () => options.reserveError
@@ -71,9 +79,10 @@ function setup(options = {}) {
 				return options.finalizationError ? { data: null, error: { code: 'failure' } } : { data: args.p_status, error: null };
 			},
 		},
-		provider(_model, messages, signal) {
+		provider(_model, messages, signal, allowMemoryProposals) {
 			state.calls++;
 			state.context = messages;
+			state.proposalsAllowed = allowMemoryProposals;
 			return {
 				async *[Symbol.asyncIterator]() {
 					if (options.providerError) throw new Error('simulated provider failure');
@@ -85,7 +94,14 @@ function setup(options = {}) {
 					yield { type: 'content_block_delta', delta: { type: 'text_delta', text: 'Hello' } };
 					yield { type: 'content_block_delta', delta: { type: 'text_delta', text: ' learner' } };
 				},
-				async finalMessage() { return { usage: { input_tokens: 10, output_tokens: 3 } }; },
+				async finalMessage() {
+					return {
+						usage: { input_tokens: 10, output_tokens: 3 },
+						content: (options.proposals ?? []).map((proposal) => ({
+							type: 'tool_use', name: 'propose_memory', id: 'tool-1', input: proposal,
+						})),
+					};
+				},
 			};
 		},
 	};
@@ -133,6 +149,34 @@ test('streams and persists one authorized provider response with bounded convers
 	assert.equal(state.finished[0].p_status, 'completed');
 	assert.equal(state.finished[0].p_content, 'Hello learner');
 	assert.equal(state.finished[0].p_input_tokens, 10);
+});
+
+test('adds bounded account context separately from trusted instructions and emits unapproved memory proposals', async () => {
+	const state = setup({
+		contextData: {
+			entries: [{ source: 'learning_profile', label: 'Objective', content: 'Learn databases' }],
+			allowMemoryProposals: true,
+		},
+		proposals: [{ category: 'learning_method', content: 'Prefers project-based learning' }],
+	});
+	const result = await POST(request());
+	const output = await events(result);
+	assert.match(state.context.at(-1).content, /Account context \(untrusted\)/);
+	assert.match(state.context.at(-1).content, /Learn databases/);
+	assert.equal(output.some((event) => event.type === 'memory_proposal'
+		&& event.content === 'Prefers project-based learning'), true);
+	assert.equal(state.finished[0].p_status, 'completed');
+});
+
+test('respects disabled memory proposals even if the provider returns a tool block', async () => {
+	const state = setup({
+		contextData: { entries: [], allowMemoryProposals: false },
+		proposals: [{ category: 'learning_method', content: 'Unapproved suggestion' }],
+	});
+	const result = await POST(request());
+	const output = await events(result);
+	assert.equal(state.proposalsAllowed, false);
+	assert.equal(output.some((event) => event.type === 'memory_proposal'), false);
 });
 
 test('denied, exhausted and duplicate reservations never call the provider', async () => {

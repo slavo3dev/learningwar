@@ -1,3 +1,5 @@
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
 type Conversation = {
 	id: string;
 	user_id: string;
@@ -30,6 +32,76 @@ type Turn = {
 	finished_at: string | null;
 };
 
+export type MentorMemoryCategory =
+	| 'personal_objective'
+	| 'professional_objective'
+	| 'learning_interest'
+	| 'existing_knowledge'
+	| 'experience_level'
+	| 'learning_method'
+	| 'availability'
+	| 'learning_constraint'
+	| 'important_decision'
+	| 'knowledge_gap'
+	| 'long_term_ambition'
+	| 'preference';
+
+export type MentorThoughtCategory =
+	| 'thought'
+	| 'question'
+	| 'idea'
+	| 'discovery'
+	| 'learning_interest'
+	| 'knowledge_gap'
+	| 'project_idea'
+	| 'reflection'
+	| 'future_topic'
+	| 'other';
+
+export type LearningProfile = {
+	user_id: string;
+	primary_objective: string | null;
+	experience_level: 'beginner' | 'intermediate' | 'advanced' | null;
+	learning_interests: string[];
+	preferred_methods: string[];
+	daily_available_minutes: number | null;
+	preferred_session_minutes: number | null;
+	professional_ambitions: string | null;
+	knowledge_gaps: string | null;
+	preferred_formats: string[];
+	learning_constraints: string | null;
+	desired_curriculum_duration_days: number | null;
+	memory_context_enabled: boolean;
+	memory_proposals_enabled: boolean;
+	updated_at: string;
+};
+
+export type MentorMemory = {
+	id: string;
+	user_id: string;
+	category: MentorMemoryCategory;
+	content: string;
+	source_conversation_id: string | null;
+	confirmation_status: 'confirmed';
+	confirmed_at: string;
+	created_at: string;
+	updated_at: string;
+};
+
+export type MentorThought = {
+	id: string;
+	user_id: string;
+	title: string;
+	category: MentorThoughtCategory;
+	content: string;
+	tags: string[];
+	source_conversation_id: string | null;
+	challenge_id: string | null;
+	allow_context: boolean;
+	created_at: string;
+	updated_at: string;
+};
+
 type ReadOnlyTable<Row> = {
 	Row: Row;
 	Insert: never;
@@ -44,6 +116,9 @@ export type MentorDatabase = {
 			ai_mentor_messages: ReadOnlyTable<Message>;
 			ai_mentor_turns: ReadOnlyTable<Turn>;
 			ai_mentor_consents: ReadOnlyTable<{ user_id: string; accepted_at: string }>;
+			ai_mentor_learning_profiles: ReadOnlyTable<LearningProfile>;
+			ai_mentor_memories: ReadOnlyTable<MentorMemory>;
+			ai_mentor_thoughts: ReadOnlyTable<MentorThought>;
 		};
 		Views: Record<string, never>;
 		Functions: {
@@ -73,6 +148,10 @@ export type MentorDatabase = {
 					p_estimated_cost_usd: number | null;
 				};
 				Returns: string;
+			};
+			manage_ai_mentor_data: {
+				Args: { p_request_id: string; p_action: string; p_payload: Json };
+				Returns: Json;
 			};
 		};
 		Enums: Record<string, never>;

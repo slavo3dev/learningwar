@@ -1,5 +1,5 @@
 import { AI_MENTOR_NAME } from '@/lib/aiMentor';
-import { MentorWorkspace } from '@/components/AIMentor/AIMentor';
+import { MentorFullExperience } from '@/components/AIMentor/MentorFullExperience';
 
 export default function AIMentorPage() {
 	return (
@@ -9,7 +9,7 @@ export default function AIMentorPage() {
 				<h1>{AI_MENTOR_NAME} · AI Mentor</h1>
 				<p>Explore ideas, understand concepts and build better learning habits.</p>
 			</header>
-			<MentorWorkspace />
+			<MentorFullExperience />
 		</div>
 	);
 }

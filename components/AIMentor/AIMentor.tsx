@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { AI_MENTOR_NAME, AI_MENTOR_STARTERS } from '@/lib/aiMentor';
+import { saveMentorMemory, saveMentorThought } from '@/app/dashboard/ai-mentor/learning-actions';
 import {
 	createMentorConversation,
 	deleteMentorConversation,
@@ -17,8 +18,29 @@ import {
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import type { MentorMessage } from '@/types/ai-mentor-database';
 
+const MEMORY_CATEGORIES = [
+	{ value: 'personal_objective', label: 'Personal objective' },
+	{ value: 'professional_objective', label: 'Professional objective' },
+	{ value: 'learning_interest', label: 'Learning interest' },
+	{ value: 'existing_knowledge', label: 'Existing knowledge' },
+	{ value: 'experience_level', label: 'Experience level' },
+	{ value: 'learning_method', label: 'Learning method' },
+	{ value: 'availability', label: 'Availability' },
+	{ value: 'learning_constraint', label: 'Learning constraint' },
+	{ value: 'important_decision', label: 'Important decision' },
+	{ value: 'knowledge_gap', label: 'Knowledge gap' },
+	{ value: 'long_term_ambition', label: 'Long-term ambition' },
+	{ value: 'preference', label: 'Preference' },
+] as const;
+
 type View = Extract<Awaited<ReturnType<typeof readMentor>>, { conversations: unknown }>;
 type Generation = { conversationId: string; turnId: string; question: string; text: string };
+type MemoryProposal = {
+	id: string;
+	conversationId: string;
+	category: typeof MEMORY_CATEGORIES[number]['value'];
+	content: string;
+};
 type Context = {
 	view: View | null;
 	loading: boolean;
@@ -26,6 +48,7 @@ type Context = {
 	error: string;
 	generation: Generation | null;
 	lastFailed: { conversationId: string; question: string } | null;
+	proposals: MemoryProposal[];
 	refresh: (id?: string) => Promise<void>;
 	create: () => Promise<void>;
 	rename: (id: string, title: string) => Promise<boolean>;
@@ -34,6 +57,7 @@ type Context = {
 	older: () => Promise<void>;
 	send: (text: string) => Promise<void>;
 	stop: () => void;
+	dismissProposal: (id: string) => void;
 	openPanel: () => void;
 	closePanel: () => void;
 };
@@ -53,11 +77,13 @@ export function AIMentorProvider({ children }: { children: React.ReactNode }) {
 	const [error, setError] = useState('');
 	const [generation, setGeneration] = useState<Generation | null>(null);
 	const [lastFailed, setLastFailed] = useState<Context['lastFailed']>(null);
+	const [proposals, setProposals] = useState<MemoryProposal[]>([]);
 	const [panelOpen, setPanelOpen] = useState(false);
 	const abort = useRef<AbortController | null>(null);
 	const sequence = useRef(0);
 	const selected = useRef<string | null>(null);
 	const router = useRouter();
+	const pathname = usePathname();
 
 	const refresh = useCallback(async (id?: string) => {
 		const current = ++sequence.current;
@@ -181,7 +207,7 @@ export function AIMentorProvider({ children }: { children: React.ReactNode }) {
 			const response = await fetch('/api/ai-mentor', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ conversationId: id, turnId, message: question }),
+				body: JSON.stringify({ conversationId: id, turnId, message: question, currentPath: pathname }),
 				signal: request.signal,
 			});
 			if (!response.ok) {
@@ -199,10 +225,28 @@ export function AIMentorProvider({ children }: { children: React.ReactNode }) {
 				buffer = lines.pop() ?? '';
 				for (const line of lines) {
 					if (!line) continue;
-					const event: { type?: string; text?: string; message?: string } = JSON.parse(line);
+					const event: {
+						type?: string;
+						text?: string;
+						message?: string;
+						category?: string;
+						content?: string;
+						sourceConversationId?: string;
+					} = JSON.parse(line);
 					if (event.type === 'delta' && typeof event.text === 'string') {
 						const text = event.text;
 						setGeneration((current) => current?.conversationId === id ? { ...current, text: current.text + text } : current);
+					} else if (event.type === 'memory_proposal'
+						&& typeof event.category === 'string'
+						&& typeof event.content === 'string'
+						&& typeof event.sourceConversationId === 'string') {
+						const category = MEMORY_CATEGORIES.find((item) => item.value === event.category)?.value;
+						if (category) setProposals((current) => [...current, {
+							id: crypto.randomUUID(),
+							conversationId: event.sourceConversationId!,
+							category,
+							content: event.content!,
+						}]);
 					} else if (event.type === 'completed') completed = true;
 					else if (event.type === 'error') failure = event.message || 'The response could not be completed.';
 				}
@@ -225,6 +269,8 @@ export function AIMentorProvider({ children }: { children: React.ReactNode }) {
 	const value: Context = {
 		view, loading, working, error, generation, lastFailed, refresh, create, rename, remove, consent, older, send,
 		stop: () => abort.current?.abort(),
+		proposals,
+		dismissProposal: (id) => setProposals((current) => current.filter((proposal) => proposal.id !== id)),
 		openPanel: () => setPanelOpen(true),
 		closePanel: () => setPanelOpen(false),
 	};
@@ -320,8 +366,120 @@ function MessageContent({ message }: { message: Pick<MentorMessage, 'role' | 'co
 	);
 }
 
+function SaveMessageToThought({ message, conversationId }: {
+	message: Pick<MentorMessage, 'content'>;
+	conversationId: string;
+}) {
+	const [saved, setSaved] = useState(false);
+	const [error, setError] = useState('');
+	const [pending, setPending] = useState(false);
+	const operation = useRef<{ signature: string; requestId: string; thoughtId: string } | null>(null);
+	if (saved) return <p className='ai-mentor-learning-notice' role='status'>Saved privately to My Thoughts.</p>;
+	if (message.content.length > 10000) return <p className='ai-mentor-learning-meta'>This message is too long to save as one notebook entry.</p>;
+	return (
+		<div className='ai-mentor-save-excerpt'>
+			<button type='button' className='ai-mentor-link' disabled={pending} onClick={async () => {
+				setPending(true);
+				setError('');
+				const input = {
+					title: message.content.trim().slice(0, 80) || 'Saved conversation excerpt',
+					category: 'thought' as const,
+					content: message.content,
+					tags: [],
+					sourceConversationId: conversationId,
+					challengeId: null,
+					allowContext: false,
+				};
+				const signature = JSON.stringify(input);
+				if (!operation.current || operation.current.signature !== signature) {
+					operation.current = { signature, requestId: crypto.randomUUID(), thoughtId: crypto.randomUUID() };
+				}
+				const result = await saveMentorThought(operation.current.requestId, operation.current.thoughtId, 'thought_create', input);
+				setPending(false);
+				if ('error' in result) setError(result.error ?? 'Unable to save this excerpt.');
+				else { operation.current = null; setSaved(true); }
+			}}>{pending ? 'Saving privately…' : 'Save to My Thoughts'}</button>
+			{error && <p role='alert'>{error}</p>}
+		</div>
+	);
+}
+
+function MemoryProposalCard({ proposal }: { proposal: MemoryProposal }) {
+	const { dismissProposal } = useMentor();
+	const [editing, setEditing] = useState(false);
+	const [category, setCategory] = useState<MemoryProposal['category']>(proposal.category);
+	const [content, setContent] = useState(proposal.content);
+	const [pending, setPending] = useState(false);
+	const [error, setError] = useState('');
+	const [saved, setSaved] = useState(false);
+	const operation = useRef<{ signature: string; requestId: string; memoryId: string } | null>(null);
+
+	async function save() {
+		setPending(true);
+		setError('');
+		const input = { category, content, sourceConversationId: proposal.conversationId };
+		const signature = JSON.stringify(input);
+		if (!operation.current || operation.current.signature !== signature) {
+			operation.current = { signature, requestId: crypto.randomUUID(), memoryId: crypto.randomUUID() };
+		}
+		const current = operation.current;
+		const result = await saveMentorMemory(
+			current.requestId,
+			current.memoryId,
+			'memory_create',
+			input,
+		);
+		setPending(false);
+		if ('error' in result) {
+			setError(result.error ?? 'Unable to save this memory.');
+			return;
+		}
+		operation.current = null;
+		setSaved(true);
+	}
+
+	if (saved) return <p className='ai-mentor-memory-saved' role='status'>Saved to What Socrates Remembers.</p>;
+	return (
+		<aside className='ai-mentor-memory-proposal' aria-label='Proposed memory'>
+			<strong>Socrates suggests remembering</strong>
+			{editing ? (
+				<>
+					<label>
+						Category
+						<select value={category} onChange={(event) => {
+							const selected = MEMORY_CATEGORIES.find((item) => item.value === event.target.value)?.value;
+							if (selected) setCategory(selected);
+						}}>
+							{MEMORY_CATEGORIES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+						</select>
+					</label>
+					<label>
+						Memory
+						<textarea value={content} maxLength={1000} onChange={(event) => setContent(event.target.value)} />
+					</label>
+				</>
+			) : <p>{proposal.content}</p>}
+			{error && <p role='alert' className='ai-mentor-error'>{error}</p>}
+			<div className='ai-mentor-actions'>
+				{editing ? (
+					<>
+						<button type='button' className='academy-button' disabled={pending || !content.trim()} onClick={() => void save()}>Save memory</button>
+						<button type='button' className='academy-button-secondary' disabled={pending} onClick={() => setEditing(false)}>Cancel edit</button>
+					</>
+				) : (
+					<>
+						<button type='button' className='academy-button' disabled={pending} onClick={() => void save()}>Remember</button>
+						<button type='button' className='academy-button-secondary' onClick={() => setEditing(true)}>Edit and remember</button>
+						<button type='button' className='ai-mentor-link' onClick={() => dismissProposal(proposal.id)}>Dismiss</button>
+					</>
+				)}
+			</div>
+		</aside>
+	);
+}
+
 export function MentorWorkspace({ compact = false }: { compact?: boolean }) {
-	const { view, loading, working, error, generation, lastFailed, refresh, create, consent, older, send, stop } = useMentor();
+	const { view, loading, working, error, generation, lastFailed, proposals, refresh, create, consent, older, send, stop } = useMentor();
 	const [draft, setDraft] = useState('');
 	const end = useRef<HTMLDivElement>(null);
 	useEffect(() => {
@@ -333,6 +491,7 @@ export function MentorWorkspace({ compact = false }: { compact?: boolean }) {
 
 	if (!view) return <div className='ai-mentor-loading'>{error ? <><p role='alert'>{error}</p><button type='button' onClick={() => void refresh()}>Try again</button></> : 'Loading AI Mentor…'}</div>;
 	const currentGeneration = generation?.conversationId === view.selected ? generation : null;
+	const currentProposals = proposals.filter((proposal) => proposal.conversationId === view.selected);
 	const busy = !!generation;
 	return (
 		<div className={`ai-mentor-workspace${compact ? ' ai-mentor-compact' : ''}`}>
@@ -361,6 +520,7 @@ export function MentorWorkspace({ compact = false }: { compact?: boolean }) {
 							{view.messages.map((message) => (
 								<div key={message.id}>
 									<MessageContent message={message} />
+									{!compact && view.selected && <SaveMessageToThought message={message} conversationId={view.selected} />}
 									{message.role === 'user' && message.turnStatus !== 'completed'
 										&& currentGeneration?.turnId !== message.turn_id && (
 										<div className='ai-mentor-attempt-status'>
@@ -379,6 +539,7 @@ export function MentorWorkspace({ compact = false }: { compact?: boolean }) {
 								{currentGeneration.text && <MessageContent message={{ role: 'assistant', content: currentGeneration.text }} />}
 								<p role='status'>Generating response…</p>
 							</>}
+							{currentProposals.map((proposal) => <MemoryProposalCard key={proposal.id} proposal={proposal} />)}
 							{view.messages.length === 0 && !currentGeneration && (
 								<div className='ai-mentor-starters'>
 									<p>Choose a starting point or write your own message:</p>

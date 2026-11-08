@@ -20,7 +20,7 @@ Each user has 20 generation attempts per UTC day. Failed, cancelled and explicit
 
 Deleting a conversation removes its messages but does not erase its content-free request records. Account deletion cascades its records. Withdrawing consent prevents future requests but does not delete conversation history or necessarily stop a request already in progress. Users should avoid sharing unnecessary sensitive information.
 
-The feature does not create curricula, maintain durable personal memory, or automatically retrieve Porch, fitness, reflection or challenge data.
+At the 03A.2 baseline, the feature did not create curricula, maintain durable personal memory, or automatically retrieve application context. Phase 03B adds user-controlled memory and bounded retrieval; see [the Phase 03B implementation report](./11-phase-03b-implementation-report.md) for its current scope and exclusions.
 
 ## Verification recorded
 

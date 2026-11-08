@@ -14,7 +14,9 @@
     "test:auth-proxy": "node --experimental-test-module-mocks --experimental-strip-types --test tests/auth-proxy.test.mjs",
     "test:academy-ui": "node --test tests/academy-ui.test.mjs",
     "test:academy-environments": "node --experimental-strip-types --test tests/academy-environments.test.mjs",
-    "test:academy-environments-supabase": "node --experimental-strip-types --test tests/academy-environments-supabase.test.mjs"
+    "test:academy-environments-supabase": "node --experimental-strip-types --test tests/academy-environments-supabase.test.mjs",
+    "test:ai-mentor": "node --experimental-strip-types --test tests/ai-mentor-route.test.mjs tests/ai-mentor-context.test.mjs tests/ai-mentor-curriculum.test.mjs",
+    "test:ai-mentor-db": "sh tests/run-ai-mentor-db-tests.sh"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.79",

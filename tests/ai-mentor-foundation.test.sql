@@ -10,6 +10,18 @@ create function auth.uid() returns uuid language sql stable
 grant usage on schema auth to authenticated;
 grant execute on function auth.uid() to authenticated;
 
+create table public.challenges (
+  id uuid primary key,
+  user_id uuid not null,
+  name text not null,
+  objective text not null,
+  status text not null,
+  start_date date not null,
+  duration_days integer not null,
+  timezone text not null,
+  unique (id, user_id)
+);
+
 \i /workspace/migration.sql
 
 insert into auth.users (id) values

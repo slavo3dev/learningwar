@@ -114,3 +114,85 @@ test('only the trusted service can persist an assistant response', async () => {
 	assert.ifError(quota.error);
 	assert.equal(quota.data[0].remaining, 19);
 });
+
+test('real JWTs enforce Phase 03B ownership, idempotency, write restrictions and quota preservation', async () => {
+	const [first, second] = await Promise.all([createUser(), createUser()]);
+	const requestId = randomUUID();
+	const memoryId = randomUUID();
+	const memoryArgs = {
+		p_request_id: requestId,
+		p_action: 'memory_create',
+		p_payload: {
+			id: memoryId,
+			category: 'learning_method',
+			content: 'Prefers project-based learning',
+			source_conversation_id: null,
+		},
+	};
+	const before = await first.rpc('get_ai_mentor_quota');
+	assert.ifError(before.error);
+	let result = await first.rpc('manage_ai_mentor_data', memoryArgs);
+	assert.ifError(result.error);
+	const retry = await first.rpc('manage_ai_mentor_data', memoryArgs);
+	assert.ifError(retry.error);
+	assert.deepEqual(retry.data, result.data);
+	result = await first.rpc('manage_ai_mentor_data', {
+		...memoryArgs,
+		p_payload: { ...memoryArgs.p_payload, content: 'Changed request payload' },
+	});
+	assert.ok(result.error, 'reusing a request ID with another payload must be rejected');
+	const ownMemories = await first.from('ai_mentor_memories').select('id,content');
+	assert.ifError(ownMemories.error);
+	assert.deepEqual(ownMemories.data, [{ id: memoryId, content: 'Prefers project-based learning' }]);
+	const privateMemories = await second.from('ai_mentor_memories').select('id');
+	assert.ifError(privateMemories.error);
+	assert.deepEqual(privateMemories.data, []);
+	assert.ok((await second.from('ai_mentor_memories').insert({
+		id: randomUUID(), user_id: (await second.auth.getUser()).data.user.id,
+		category: 'preference', content: 'Direct write',
+	})).error, 'ordinary users cannot write memory rows directly');
+
+	const profileResult = await first.rpc('manage_ai_mentor_data', {
+		p_request_id: randomUUID(),
+		p_action: 'profile_save',
+		p_payload: {
+			primary_objective: 'Learn SQL', experience_level: 'beginner',
+			learning_interests: ['Databases'], preferred_methods: ['Projects'],
+			daily_available_minutes: 30, preferred_session_minutes: 15,
+			professional_ambitions: '', knowledge_gaps: '', preferred_formats: ['Exercises'],
+			learning_constraints: '', desired_curriculum_duration_days: 90,
+			memory_context_enabled: true, memory_proposals_enabled: false,
+		},
+	});
+	assert.ifError(profileResult.error);
+	const otherProfile = await second.from('ai_mentor_learning_profiles').select('user_id');
+	assert.ifError(otherProfile.error);
+	assert.deepEqual(otherProfile.data, []);
+	const { data: { user: secondUser } } = await second.auth.getUser();
+	assert.ok(secondUser);
+	assert.ok((await second.from('ai_mentor_learning_profiles').insert({
+		user_id: secondUser.id,
+	})).error, 'ordinary users cannot write learning profile rows directly');
+
+	const thoughtId = randomUUID();
+	const thoughtResult = await first.rpc('manage_ai_mentor_data', {
+		p_request_id: randomUUID(),
+		p_action: 'thought_create',
+		p_payload: {
+			id: thoughtId, title: 'Private question', category: 'question',
+			content: 'How do SQL indexes work?', tags: ['sql'],
+			source_conversation_id: null, challenge_id: null, allow_context: false,
+		},
+	});
+	assert.ifError(thoughtResult.error);
+	const otherThoughts = await second.from('ai_mentor_thoughts').select('id');
+	assert.ifError(otherThoughts.error);
+	assert.deepEqual(otherThoughts.data, []);
+	assert.ok((await second.from('ai_mentor_thoughts').insert({
+		id: randomUUID(), user_id: secondUser.id, title: 'Direct', category: 'thought', content: 'Direct write',
+	})).error, 'ordinary users cannot write notebook rows directly');
+
+	const after = await first.rpc('get_ai_mentor_quota');
+	assert.ifError(after.error);
+	assert.equal(after.data[0].used, before.data[0].used, 'memory and notebook operations must not reserve provider usage');
+});

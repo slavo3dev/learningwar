@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type Anthropic from '@anthropic-ai/sdk';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { mentorProviderConfig, streamMentorResponse } from '@/lib/aiMentorProvider';
+import { buildMentorContext, formatMentorContext } from '@/lib/aiMentorContext';
 import type { MentorDatabase } from '@/types/ai-mentor-database';
 
 export const runtime = 'nodejs';
@@ -12,7 +13,16 @@ const requestSchema = z.object({
 	conversationId: z.uuid(),
 	turnId: z.uuid(),
 	message: z.string().trim().min(1).max(8000),
+	currentPath: z.string().max(200).optional(),
 }).strict();
+const memoryProposalSchema = z.object({
+	category: z.enum([
+		'personal_objective', 'professional_objective', 'learning_interest', 'existing_knowledge',
+		'experience_level', 'learning_method', 'availability', 'learning_constraint',
+		'important_decision', 'knowledge_gap', 'long_term_ambition', 'preference',
+	]),
+	content: z.string().trim().min(1).max(1000),
+});
 
 async function readBody(request: Request) {
 	const reader = request.body?.getReader();
@@ -67,7 +77,7 @@ export async function POST(request: Request) {
 	const supabase = await createServerSupabaseClient<MentorDatabase>();
 	const { data: { user }, error: authError } = await supabase.auth.getUser();
 	if (authError || !user) return errorResponse('Please sign in to use the AI Mentor.', 401);
-	const { conversationId, turnId, message } = parsed.data;
+	const { conversationId, turnId, message, currentPath = '/dashboard/ai-mentor' } = parsed.data;
 	const { data: reserved, error: reserveError } = await supabase.rpc('begin_ai_mentor_turn', {
 		p_conversation_id: conversationId, p_turn_id: turnId, p_message: message,
 	});
@@ -102,6 +112,7 @@ export async function POST(request: Request) {
 			let outputTokens: number | null = null;
 			let errorMessage = 'The response could not be completed. You can try again.';
 			let timedOut = false;
+			let memoryProposals: z.infer<typeof memoryProposalSchema>[] = [];
 			const timeout = setTimeout(() => { timedOut = true; abortController.abort(); }, 60000);
 			try {
 				const [consent, history] = await Promise.all([
@@ -117,6 +128,12 @@ export async function POST(request: Request) {
 					throw new Error('Consent withdrawn.');
 				}
 				if (abortController.signal.aborted) throw new Error('Request cancelled.');
+				const context = await buildMentorContext({
+					userId: user.id,
+					currentPath,
+					question: message,
+				});
+				const contextText = formatMentorContext(context.entries);
 				const turnIds = [...new Set(history.data.map((item) => item.turn_id))];
 				const turns = await supabase.from('ai_mentor_turns').select('id, status')
 					.in('id', turnIds);
@@ -125,7 +142,7 @@ export async function POST(request: Request) {
 				const current = history.data.find((item) => item.turn_id === turnId && item.role === 'user');
 				if (!current) throw new Error('Reserved message is unavailable.');
 				const messages: Anthropic.Messages.MessageParam[] = [];
-				let remaining = 24000 - current.content.length;
+				let remaining = 24000 - current.content.length - contextText.length;
 				for (const item of history.data) {
 					if (item.turn_id === turnId || !completed.has(item.turn_id) || item.created_at >= current.created_at) continue;
 					if (remaining <= 0) break;
@@ -135,8 +152,11 @@ export async function POST(request: Request) {
 					remaining -= content.length;
 				}
 				while (messages[0]?.role === 'assistant') messages.shift();
-				messages.push({ role: 'user', content: current.content });
-				const provider = streamMentorResponse(config.model, messages, abortController.signal);
+				messages.push({
+					role: 'user',
+					content: contextText ? `${contextText}\n\nCurrent user message:\n${current.content}` : current.content,
+				});
+				const provider = streamMentorResponse(config.model, messages, abortController.signal, context.allowMemoryProposals);
 				for await (const event of provider) {
 					if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
 						responseText += event.delta.text;
@@ -150,6 +170,12 @@ export async function POST(request: Request) {
 				const final = await provider.finalMessage();
 				inputTokens = final.usage.input_tokens;
 				outputTokens = final.usage.output_tokens;
+				memoryProposals = context.allowMemoryProposals ? final.content
+					.filter((block): block is Anthropic.Messages.ToolUseBlock => block.type === 'tool_use' && block.name === 'propose_memory')
+					.map((block) => memoryProposalSchema.safeParse(block.input))
+					.filter((proposal): proposal is { success: true; data: z.infer<typeof memoryProposalSchema> } => proposal.success)
+					.map((proposal) => proposal.data)
+					.slice(0, 3) : [];
 				if (!responseText.trim()) throw new Error('The provider returned an empty response.');
 				status = 'completed';
 			} catch {
@@ -175,7 +201,17 @@ export async function POST(request: Request) {
 						p_estimated_cost_usd: cost,
 					});
 					if (error || data !== status) throw new Error('Finalization failed.');
-					if (status === 'completed') send({ type: 'completed' });
+					if (status === 'completed') {
+						for (const proposal of memoryProposals) {
+							send({
+								type: 'memory_proposal',
+								category: proposal.category,
+								content: proposal.content,
+								sourceConversationId: conversationId,
+							});
+						}
+						send({ type: 'completed' });
+					}
 					else send({ type: 'error', message: errorMessage });
 				} catch {
 					console.error('AI Mentor finalization failed');
