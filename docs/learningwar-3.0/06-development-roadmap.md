@@ -10,6 +10,6 @@ Later phases may consume the stable challenge interfaces for onboarding, AI-assi
 
 ## Product backlog after Phase 01
 
-The six Academy environments and account preference persistence are implemented. Socrates Phase 03A.2 and Phase 03B are implemented locally; see the [current implementation and prerequisites](./README.md#phase-03a2--socrates-ai-mentor) and the [Phase 03B report](./11-phase-03b-implementation-report.md). The new memory migration, full real-JWT Supabase workflow, browser/accessibility verification and production compatibility are not yet complete; production deployment is not approved.
+The six Academy environments and account preference persistence are implemented. Socrates Phase 03A.2 and Phase 03B are implemented; the user reports applying the AI Mentor migrations manually to Supabase, and screenshots show both sections loading. See the [current implementation and prerequisites](./README.md#phase-03a2--socrates-ai-mentor) and the [Phase 03B report](./11-phase-03b-implementation-report.md). Migration-history reconciliation, full real-JWT Supabase workflow, browser/accessibility verification and end-to-end release checks remain.
 
 Future work includes privacy-reviewed analytics, onboarding, approved AI plans and curricula, physical and mental development, an independent Academy Journal, test-mode billing, reporting, and release verification. These items should not be assumed complete. Existing users must retain access; production migrations, live billing and deployment require explicit approval.

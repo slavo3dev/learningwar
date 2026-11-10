@@ -2,7 +2,11 @@
 
 ## Status
 
-Phase 03B's application code and additive database migration are implemented locally. The migration has not been applied to a hosted database, and no deployment was performed. The hosted Challenge Engine schema has not been independently inspected; test the migration against a compatible, representative staging database before considering release.
+Phase 03B's application code and additive database migration are implemented. On 2026-12-16, the user reported applying the AI Mentor migrations manually to Supabase. Subsequent screenshots show the Conversations and Personal learning workspace sections loading without database errors. This is visual confirmation of page loading, not verification of write operations, provider calls, migration-history tracking or the full authenticated journey.
+
+## Read-only production diagnosis
+
+On 2026-12-16, a read-only inspection of the configured production project found that the AI Mentor tables and `supabase_migrations.schema_migrations` were absent. This explained the initial database errors. The existing Challenge Engine tables were present; the inspected challenge/task columns, `challenges.id` primary key and owner-only SELECT policies matched the expected foundation shape. No SQL changes were applied by this session. The user subsequently reported applying the migrations manually; later screenshots show both AI Mentor sections loading. The migration ledger was not rechecked after that update.
 
 ## Delivered
 
@@ -35,6 +39,7 @@ Memory, profile and notebook edits do not call the provider or reserve quota. Th
 | `node --test tests/academy-ui.test.mjs` | Passed: 9 existing Academy UI regression checks. |
 | Disposable-Supabase tests with real JWTs | Not run; the required disposable local Supabase environment was not provided. |
 | `pnpm exec next build --webpack` | Passed: optimized production build and route generation. |
+| User-provided screenshots after the reported database update | Both AI Mentor sections render without the earlier database errors; data writes, provider requests and navigation beyond the shown views were not verified. |
 | Authenticated browser journey, six-environment visual/accessibility review and live-provider check | Not run for this increment. |
 
 Passing mocked and isolated tests does not establish hosted schema compatibility, full accessibility conformance or release readiness.
@@ -46,7 +51,8 @@ Passing mocked and isolated tests does not establish hosted schema compatibility
 - Verify mobile, keyboard and screen-reader behavior; focus states, responsive overflow and contrast in all six Academy environments before release.
 - Review provider data handling and update privacy notices to explain retrieval and retention of profile, memory and notebook content.
 - Apply `20261216000000_ai_mentor_memory.sql` only after both AI Mentor migrations and the compatible Challenge Engine schema are present. Review migration history, test on a representative non-production copy, back up the target and obtain explicit approval before any production change. Never replace or alter Challenge Engine tables or historical records.
-- The migration depends on `ai_mentor_conversations`, `challenges` and the existing challenge data model. Because the hosted schema has not been inspected, production compatibility remains unverified.
+- The migration depends on `ai_mentor_conversations`, `challenges` and the existing challenge data model. The production Challenge Engine metadata matched the expected core shape in a read-only check, but representative staging verification is still required.
+- The production migration ledger was absent before the user's reported SQL Editor update and has not been rechecked. SQL Editor execution does not register migration IDs. Do not use `supabase db push` until the migration history is reconciled; an empty ledger can cause unrelated migrations to be replayed.
 
 ## Related documentation
 
